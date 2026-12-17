@@ -1,0 +1,13 @@
+# =============================================================================
+# Analisi statica con Larastan (PHPStan per Laravel).
+# Esecuzione: composer analyse
+# Il livello va da 0 (controlli minimi) a 10 (massimo rigore): si parte dal 6,
+# che include la verifica dei tipi di parametri e valori di ritorno.
+# =============================================================================
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - app

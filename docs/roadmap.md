@@ -40,16 +40,16 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-16.
+Ultimo aggiornamento: 2026-12-17.
 
 Fatto nel passo 1:
-- Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node).
-- Container PHP eseguito come `www-data` per evitare problemi di permessi su `storage/` e `bootstrap/cache/`.
-- Laravel 13 installato in `api/`; `api/.env` configurato (MySQL, Redis, Mailpit, lingua it); `/up` risponde.
+- Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
+  container PHP eseguito come `www-data`.
+- Laravel 13 in `api/` con Sanctum, Pest, Larastan e Pint; `api/.env` configurato (MySQL, Redis, Mailpit, lingua it).
+- Struttura modulare: `app/Core/Providers/ModuleServiceProvider` (rotte `/api/v1` e migrazioni dei moduli), `app/Modules/`.
+- Test configurati su MySQL `myerp_test` (in `phpunit.xml`), test architetturali e test del controllo di salute.
+- Pulizia: rimossi pagina di benvenuto, rotte di esempio e asset front-end da `api/`.
 
 Prossime attività:
-1. Verificare che siano installati Sanctum (`install:api`), Pest e Larastan; in caso contrario eseguire i comandi.
-2. Struttura modulare: `app/Core`, `app/Modules`, provider base dei moduli, rotte `/api/v1`.
-3. Configurazione di Pest (`.env.testing` su `myerp_test`) e Larastan.
-4. Pulizia: pagina di benvenuto, rotte web e asset front-end non necessari in `api/`.
-5. Poi: logica di login (modulo Identity e Core/Settings).
+1. Verifica: `composer update --lock`, test, analisi statica e stile.
+2. Logica di login: Core/Settings, formato uniforme degli errori, modulo Identity.
