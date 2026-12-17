@@ -54,6 +54,11 @@ Fatto nel passo 1:
   formato uniforme degli errori (`ApiExceptionRenderer`, `DomainException`), messaggi in `lang/it/errors.php`.
 - Decisioni: blocco login di 15 minuti dopo 5 tentativi; traduzioni italiane con `laravel-lang/common`.
 
+- Modulo Identity: modello `User` con ruolo e stato attivo, tabella `refresh_tokens`, `TokenService`
+  (emissione, rotazione, rilevamento riuso), Actions `LoginUser` / `RefreshSession` / `LogoutUser`,
+  endpoint `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/me`, seeder con credenziali da `.env`, test.
+- Eloquent in modalità strict fuori dalla produzione (lazy loading e attributi mancanti segnalati).
+
 Prossime attività:
-1. Installare `laravel-lang/common` e pubblicare l'italiano; migrazione; test, analisi statica e stile.
-2. Modulo Identity: utenti e ruoli, refresh token, endpoint di autenticazione, seeder, test.
+1. Verifica del modulo Identity: `migrate:fresh`, credenziali dei seeder in `api/.env`, test, analisi statica e stile.
+2. Front-end: scheletro Vue 3 in `web/`, pagina di login, gestione della sessione.

@@ -64,4 +64,39 @@ return [
 
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Cookie del refresh token (ADR 0004)
+    |--------------------------------------------------------------------------
+    |
+    | Valori legati all'ambiente, quindi letti da .env e non dalle impostazioni:
+    | - secure: true in produzione (HTTPS), false in locale (http://localhost);
+    | - domain: necessario solo se front-end e API stanno su sottodomini diversi (ADR 0013).
+    |
+    */
+
+    'refresh_cookie' => [
+        'name' => 'myerp_refresh',
+        'path' => '/api/v1/auth',
+        'secure' => (bool) env('AUTH_COOKIE_SECURE', false),
+        'domain' => env('AUTH_COOKIE_DOMAIN'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Utenti iniziali (seeder del modulo Identity)
+    |--------------------------------------------------------------------------
+    |
+    | Credenziali lette da .env: non sono scritte nel codice né nel repository.
+    | Un utente con email o password vuota non viene creato.
+    |
+    */
+
+    'seed_users' => [
+        'su' => ['email' => env('SEED_SU_EMAIL'), 'password' => env('SEED_SU_PASSWORD')],
+        'admin' => ['email' => env('SEED_ADMIN_EMAIL'), 'password' => env('SEED_ADMIN_PASSWORD')],
+        'agent' => ['email' => env('SEED_AGENT_EMAIL'), 'password' => env('SEED_AGENT_PASSWORD')],
+        'operator' => ['email' => env('SEED_OPERATOR_EMAIL'), 'password' => env('SEED_OPERATOR_PASSWORD')],
+    ],
+
 ];

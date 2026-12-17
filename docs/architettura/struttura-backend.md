@@ -80,4 +80,4 @@ Route → Middleware (auth, ruolo) → Controller → Form Request (validazione)
 | --- | --- |
 | Core – provider base dei moduli | Completato |
 | Core – Settings, formato errori | Completato |
-| Identity | Pianificato – passo 1 |
+| Identity – utenti, ruoli, autenticazione | Completato (in verifica) |

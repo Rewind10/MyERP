@@ -17,4 +17,10 @@ return [
     'too_many_requests' => 'Troppe richieste. Riprova più tardi.',
     'http_error' => 'La richiesta non può essere elaborata.',
     'server_error' => 'Si è verificato un errore imprevisto.',
+
+    // Autenticazione (modulo Identity)
+    'invalid_credentials' => 'Email o password non corrette.',
+    'account_disabled' => 'L\'account è disattivato. Contatta l\'amministratore.',
+    'login_locked' => 'Troppi tentativi di accesso. Riprova tra :minutes minuti.',
+    'invalid_refresh_token' => 'La sessione è scaduta. Effettua di nuovo l\'accesso.',
 ];
