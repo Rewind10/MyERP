@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Http\ApiExceptionRenderer;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,4 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Formato di errore uniforme per tutte le risposte delle API (ADR 0015).
+        $exceptions->render(new ApiExceptionRenderer);
     })->create();

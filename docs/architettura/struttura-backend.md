@@ -9,10 +9,16 @@ Decisioni di riferimento: ADR 0002 (moduli), 0009 (convenzioni), 0015 (API).
 api/
 ├─ app/
 │  ├─ Core/                         Infrastruttura trasversale (non è un modulo di dominio)
-│  │  ├─ Settings/                  SettingsService, modello Setting, default da config (ADR 0012)
-│  │  ├─ Http/                      Formato errori, risposta base, middleware comuni
-│  │  ├─ Exceptions/                Eccezioni di dominio e loro traduzione in HTTP
+│  │  ├─ Settings/                  Impostazioni di sistema (ADR 0012)
+│  │  │  ├─ Contracts/Settings.php     Contratto usato dai moduli
+│  │  │  ├─ DatabaseSettings.php       Implementazione: database + cache, validazione tipo/intervallo
+│  │  │  ├─ Models/Setting.php
+│  │  │  └─ Exceptions/
+│  │  ├─ Http/ApiExceptionRenderer.php  Formato uniforme degli errori (ADR 0015)
+│  │  ├─ Exceptions/DomainException.php Base delle eccezioni di dominio (codice stabile, 409)
+│  │  ├─ Database/Migrations/        Tabella settings
 │  │  └─ Providers/
+│  │     ├─ CoreServiceProvider.php     Binding di Settings, migrazioni del Core
 │  │     └─ ModuleServiceProvider.php   Provider base dei moduli: carica rotte (/api/v1) e migrazioni
 │  └─ Modules/
 │     └─ <Modulo>/                  Identity, Catalog, Customers, Inventory, Replenishment, Fulfillment, Notifications
@@ -36,8 +42,8 @@ api/
 │        ├─ routes.php              Rotte del modulo, montate sotto /api/v1
 │        └─ <Modulo>ServiceProvider.php   Estende ModuleServiceProvider; registra binding, policies, eventi
 ├─ config/
-│  └─ myerp.php                     Valori di default delle impostazioni
-├─ lang/it/                         Messaggi di validazione ed errori (ADR 0009)
+│  └─ myerp.php                     Definizione delle impostazioni: default, tipo, intervallo
+├─ lang/it/                         Traduzioni (laravel-lang) + errors.php con i messaggi degli errori API
 ├─ bootstrap/providers.php          Registrazione dei provider dei moduli
 ├─ routes/web.php                   Nessuna rotta web: l'applicazione espone solo API (/up per il controllo di salute)
 └─ tests/
@@ -73,5 +79,5 @@ Route → Middleware (auth, ruolo) → Controller → Form Request (validazione)
 | Modulo | Stato |
 | --- | --- |
 | Core – provider base dei moduli | Completato |
-| Core – Settings, formato errori | Pianificato – passo 1 |
+| Core – Settings, formato errori | Completato |
 | Identity | Pianificato – passo 1 |

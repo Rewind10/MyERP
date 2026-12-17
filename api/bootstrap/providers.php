@@ -1,7 +1,13 @@
 <?php
 
+use App\Core\Providers\CoreServiceProvider;
 use App\Providers\AppServiceProvider;
 
+/*
+| Provider registrati all'avvio: Core per primo, poi i moduli di dominio
+| (ognuno estende App\Core\Providers\ModuleServiceProvider).
+*/
 return [
     AppServiceProvider::class,
+    CoreServiceProvider::class,
 ];

@@ -74,6 +74,16 @@ della cartella superiore senza conferme:
 Convenzioni: codice in inglese, commenti in italiano, nessun testo nelle view
 (vedi [ADR 0009](docs/adr/0009-convenzioni-codice-i18n.md)).
 
+Messaggi di commit secondo [Conventional Commits](https://www.conventionalcommits.org/),
+con l'ambito della parte modificata:
+
+```
+feat(api): endpoint di login con refresh token
+fix(web): redirect dopo il logout
+docs: nuovo ADR
+chore(docker): aggiornamento immagine PHP
+```
+
 ## Documentazione
 
 Indice completo in [docs/README.md](docs/README.md).

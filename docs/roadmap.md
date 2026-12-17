@@ -50,6 +50,10 @@ Fatto nel passo 1:
 - Test configurati su MySQL `myerp_test` (in `phpunit.xml`), test architetturali e test del controllo di salute.
 - Pulizia: rimossi pagina di benvenuto, rotte di esempio e asset front-end da `api/`.
 
+- Core: impostazioni di sistema (`config/myerp.php`, tabella `settings`, `DatabaseSettings` con cache),
+  formato uniforme degli errori (`ApiExceptionRenderer`, `DomainException`), messaggi in `lang/it/errors.php`.
+- Decisioni: blocco login di 15 minuti dopo 5 tentativi; traduzioni italiane con `laravel-lang/common`.
+
 Prossime attività:
-1. Verifica: `composer update --lock`, test, analisi statica e stile.
-2. Logica di login: Core/Settings, formato uniforme degli errori, modulo Identity.
+1. Installare `laravel-lang/common` e pubblicare l'italiano; migrazione; test, analisi statica e stile.
+2. Modulo Identity: utenti e ruoli, refresh token, endpoint di autenticazione, seeder, test.
