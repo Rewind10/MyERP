@@ -1,0 +1,116 @@
+# =============================================================================
+# MyERP – Ambiente di sviluppo locale
+# -----------------------------------------------------------------------------
+# Avvio:    docker compose up -d --build
+# Arresto:  docker compose down
+# Le porte esposte e le credenziali si configurano nel file .env della radice
+# (copiato da .env.example). In produzione non si usa Docker (ADR 0013).
+# =============================================================================
+
+name: myerp
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # PHP-FPM con Laravel 13: esegue l'applicazione back-end (cartella api/).
+  # Contiene anche Composer, usato per installare le dipendenze.
+  # ---------------------------------------------------------------------------
+  php:
+    build:
+      context: ./infra/docker/php
+    volumes:
+      - ./api:/var/www/api
+    working_dir: /var/www/api
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks: [myerp]
+
+  # ---------------------------------------------------------------------------
+  # Nginx: web server davanti a PHP-FPM. Espone le API su http://localhost:${NGINX_PORT}.
+  # ---------------------------------------------------------------------------
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "${NGINX_PORT:-8080}:80"
+    volumes:
+      - ./api:/var/www/api:ro
+      - ./infra/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    networks: [myerp]
+
+  # ---------------------------------------------------------------------------
+  # MySQL 8.4: database di sviluppo (MYSQL_DATABASE) e database dei test,
+  # creato dallo script in infra/docker/mysql/init al primo avvio.
+  # I dati persistono nel volume "mysql-data".
+  # ---------------------------------------------------------------------------
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_TEST_DATABASE: ${DB_TEST_DATABASE}
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./infra/docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Il container è "sano" solo quando MySQL accetta connessioni:
+      # PHP parte dopo, evitando errori di connessione all'avvio.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [myerp]
+
+  # ---------------------------------------------------------------------------
+  # Redis: cache e impostazioni; dal passo 7 anche code e Horizon.
+  # Non esposto all'esterno: è raggiungibile solo dagli altri container.
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    networks: [myerp]
+
+  # ---------------------------------------------------------------------------
+  # Mailpit: cattura tutte le email inviate dall'applicazione.
+  # Interfaccia web su http://localhost:${MAILPIT_UI_PORT}.
+  # ---------------------------------------------------------------------------
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+    networks: [myerp]
+
+  # ---------------------------------------------------------------------------
+  # Node + Vite: server di sviluppo del front-end (cartella web/) su
+  # http://localhost:${VITE_PORT}. Finché il progetto Vue non esiste
+  # (nessun package.json) il container resta in attesa senza errori.
+  # ---------------------------------------------------------------------------
+  node:
+    image: node:24-alpine
+    working_dir: /var/www/web
+    volumes:
+      - ./web:/var/www/web
+    ports:
+      - "${VITE_PORT:-5173}:5173"
+    command: >
+      sh -c "if [ -f package.json ]; then npm install && npm run dev -- --host 0.0.0.0 --port 5173;
+             else echo 'web/package.json assente: progetto Vue non ancora creato'; sleep infinity; fi"
+    depends_on:
+      - nginx
+    networks: [myerp]
+
+networks:
+  myerp:
+
+volumes:
+  mysql-data:
+  redis-data:

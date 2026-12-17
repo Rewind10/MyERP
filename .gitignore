@@ -1,0 +1,19 @@
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.idea/
+
+# Variabili d'ambiente e segreti
+.env
+.env.*
+!.env.example
+
+# Terraform
+infra/terraform/**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Log
+*.log

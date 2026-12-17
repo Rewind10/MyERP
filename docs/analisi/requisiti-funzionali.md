@@ -1,0 +1,109 @@
+# MyERP – Requisiti funzionali
+
+- **Stato:** Approvato
+- **Data:** 2026-12-16
+
+MyERP gestisce lo stock di una sede centrale e di magazzini (hub) condivisi da più agent,
+con due flussi di ordine: il **rifornimento** (agent → sede) e il **prelievo** (agent → magazzino → customer).
+
+## Autenticazione
+- Login con email e password; access token di breve durata (default 5 minuti) con refresh automatico
+  e refresh token di durata maggiore (default 12 ore). Dettagli in ADR 0004.
+- Tentativi di login limitati (default 5).
+- Il link "Password dimenticata" è presente nella pagina di login ma **non attivo** nella versione base.
+- Tutti i valori sono parametri configurabili (ADR 0012); gli endpoint e la sezione "Impostazioni"
+  per il `su` sono rimandati a un passo successivo.
+
+## Ruoli
+
+| Ruolo | Descrizione |
+| --- | --- |
+| `su` (super admin) | Unico utente che configura le impostazioni di sistema (settings). |
+| `admin` | Sede centrale: anagrafiche, stock centrale, assegnazioni, gestione ordini di rifornimento. |
+| `agent` | Possiede una quota di stock in un magazzino; ordina alla sede e invia prelievi verso i customer. |
+| `operator` | Assegnato a un magazzino; riceve la merce dalla sede e lavora gli ordini di prelievo. |
+
+## Permessi
+
+| Funzione | su | admin | agent | operator |
+| --- | --- | --- | --- | --- |
+| Impostazioni di sistema | ✓ | – | – | – |
+| Utenti, magazzini, articoli | ✓ | ✓ | – | – |
+| Carico stock centrale | – | ✓ | – | – |
+| Assegnazione articoli e quantità massima agli agent | – | ✓ | – | – |
+| Customer | – | vede tutti | crea / vede i propri | – |
+| Giacenza | – | tutte | solo la propria | del proprio magazzino, suddivisa per agent |
+| Ordine di rifornimento | – | accetta / rifiuta / spedisce | crea, invia | conferma il ricevimento |
+| Ordine di prelievo | – | vede tutti | crea, invia | lavora |
+
+## Regole di dominio
+
+### Agent e magazzini
+- Un agent appartiene a **un solo magazzino** (modello predisposto per estenderlo in futuro).
+- Più agent possono condividere lo stesso magazzino; lo stock nel magazzino è **suddiviso per agent**.
+- Un agent vede **solo la propria** giacenza.
+- Un operator è assegnato a **un solo magazzino**.
+
+### Articoli assegnati
+- L'admin assegna a ogni agent gli articoli ordinabili e, per ciascuno, la **giacenza massima**.
+- Limite: `giacenza + in transito + ordini inviati/accettati + quantità richiesta ≤ massimo assegnato`.
+  Il controllo avviene all'invio dell'ordine e di nuovo all'accettazione.
+- Un articolo rimosso dall'assegnazione non è più ordinabile, ma la giacenza residua resta prelevabile.
+
+### Customer
+- Creati dall'agent, che ne diventa automaticamente associato. Relazione molti-a-molti con gli agent.
+- Dati minimi: ragione sociale, P.IVA, indirizzo di spedizione.
+- La P.IVA è **unica**: un inserimento con P.IVA già presente è rifiutato con errore di duplicato.
+- L'associazione di ulteriori agent a un customer esistente è gestita dall'admin.
+
+## Ordini
+
+### Rifornimento (agent → sede centrale)
+
+```
+bozza → inviato → accettato → spedito (in transito) → ricevuto
+                 ↘ rifiutato
+```
+
+- Ogni agent può avere **una sola bozza**; la bozza può essere eliminata.
+- Dopo l'invio l'agent non può più intervenire sull'ordine.
+- L'admin accetta o rifiuta l'ordine intero (nessuna approvazione parziale) e lo spedisce.
+- L'operator del magazzino conferma il **ricevimento**: solo allora la merce entra nella giacenza dell'agent.
+- L'admin vede tutti gli ordini con il relativo stato, filtrabili per agent.
+
+### Prelievo (agent → magazzino → customer)
+
+```
+bozza → inviato → in preparazione → preparato → spedito al customer
+                 ↘ rifiutato
+```
+
+- Ogni agent può avere **una sola bozza**.
+- L'agent indica il **customer** di destinazione.
+- Dopo l'invio l'ordine passa all'operator del magazzino, che lo lavora; può rifiutarlo solo finché è in stato "inviato".
+
+## Modello dello stock
+
+Per ogni combinazione **sede o magazzino + agent + articolo**: giacenza e impegnato
+(`disponibile = giacenza − impegnato`). Ogni variazione genera un **movimento** di magazzino.
+
+| Evento | Effetto |
+| --- | --- |
+| Carico centrale (admin) | sede: giacenza + |
+| Rifornimento accettato | sede: impegnato + |
+| Rifornimento spedito | sede: giacenza − e impegnato −; merce in transito |
+| Rifornimento ricevuto | magazzino/agent: giacenza + |
+| Prelievo inviato | magazzino/agent: impegnato + |
+| Prelievo spedito al customer | magazzino/agent: giacenza − e impegnato − |
+| Prelievo rifiutato | magazzino/agent: impegnato − |
+
+## Notifiche e processi automatici
+- Notifica (in-app ed email di test con Mailpit) a ogni cambio di stato di un ordine.
+- Job schedulato giornaliero: segnala all'admin le spedizioni non ricevute dopo X giorni
+  (default 3, parametro configurabile dal `su`).
+
+## Fuori perimetro nella versione base
+- Approvazione parziale degli ordini.
+- Più magazzini per agent.
+- Gestione fornitori (il carico centrale è manuale).
+- Recupero password (link presente ma non attivo).

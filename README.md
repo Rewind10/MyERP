@@ -1,0 +1,84 @@
+# MyERP
+
+MyERP gestisce lo stock di una sede centrale e di magazzini condivisi da più agent, con due flussi:
+**ordini di rifornimento** (agent → sede) e **ordini di prelievo** (agent → magazzino → customer).
+Dettagli in [requisiti funzionali](docs/analisi/requisiti-funzionali.md).
+
+## Ruoli
+
+| Ruolo | Descrizione |
+| --- | --- |
+| `su` | Super admin: configura le impostazioni di sistema |
+| `admin` | Sede centrale: anagrafiche, stock centrale, gestione ordini di rifornimento |
+| `agent` | Ordina alla sede e invia prelievi verso i customer |
+| `operator` | Riceve la merce e lavora gli ordini di prelievo del proprio magazzino |
+
+## Stack
+
+| Area | Tecnologie |
+| --- | --- |
+| Front-end | Vue 3 (Composition API), TypeScript, PrimeVue, Pinia, vue-i18n |
+| Back-end | Laravel 13, PHP, Sanctum, Horizon |
+| Database e code | MySQL 8.4, Redis (in sviluppo) |
+| Infrastruttura | Docker (sviluppo), GitHub Actions, hosting condiviso Serverplan (demo) |
+| Test | Pest, Vitest |
+
+## Struttura del repository
+
+```
+MyERP/
+├─ api/                  Back-end Laravel (moduli in app/Modules)
+├─ web/                  Front-end Vue 3 + TypeScript (moduli in src/modules)
+├─ infra/
+│  └─ docker/            Dockerfile e configurazioni dei container
+├─ docs/
+│  ├─ adr/               Architecture Decision Records
+│  ├─ analisi/           Requisiti e valutazioni
+│  ├─ architettura/      Schemi, moduli, flussi a eventi
+│  ├─ api/               Catalogo degli endpoint
+│  ├─ database/          Modello dati, indici, piani di esecuzione
+│  └─ roadmap.md         Stato di avanzamento
+└─ .github/workflows/    Pipeline CI/CD
+```
+
+## Avvio rapido (sviluppo)
+
+Requisito: Docker Desktop.
+
+```
+copy .env.example .env
+docker compose up -d --build
+```
+
+| Servizio | Indirizzo |
+| --- | --- |
+| API (Nginx + PHP 8.4) | http://localhost:8080 |
+| Front-end (Vite) | http://localhost:5173 |
+| MySQL 8.4 | localhost:3307 |
+| Mailpit | http://localhost:8025 |
+
+Le porte si modificano nel file `.env` della radice.
+
+## Sviluppo
+
+`api/` e `web/` si aprono in due finestre VS Code separate; il repository Git è unico
+e sta nella cartella principale (vedi [ADR 0001](docs/adr/0001-monorepo.md)).
+
+Impostazione VS Code consigliata (impostazioni utente), per usare il repository
+della cartella superiore senza conferme:
+
+```json
+"git.openRepositoryInParentFolders": "always"
+```
+
+Convenzioni: codice in inglese, commenti in italiano, nessun testo nelle view
+(vedi [ADR 0009](docs/adr/0009-convenzioni-codice-i18n.md)).
+
+## Documentazione
+
+Indice completo in [docs/README.md](docs/README.md).
+
+## Stato del progetto
+
+Passo 0 completato: requisiti, ADR 0001–0016, strutture di back-end e front-end.
+Prossimo blocco: login completo con access token e refresh token. Dettagli in [roadmap](docs/roadmap.md).
