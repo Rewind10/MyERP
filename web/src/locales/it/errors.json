@@ -6,5 +6,7 @@
   "validation_failed": "I dati inviati non sono validi.",
   "network_error": "Impossibile contattare il server. Controlla la connessione.",
   "server_error": "Si è verificato un errore imprevisto.",
-  "unknown_error": "Si è verificato un errore imprevisto."
+  "unknown_error": "Si è verificato un errore imprevisto.",
+  "forbidden": "Non hai i permessi per eseguire questa operazione.",
+  "not_found": "La risorsa richiesta non esiste."
 }

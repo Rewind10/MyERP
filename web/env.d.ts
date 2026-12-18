@@ -14,5 +14,12 @@ declare module 'vue-router' {
     roles?: UserRole[]
     /** Layout in cui mostrare la pagina. */
     layout?: 'auth' | 'app'
+    /** Chiave di traduzione del titolo della pagina, mostrato nel percorso (breadcrumb). */
+    title?: string
   }
+}
+
+declare global {
+  /** Versione dell'applicazione (da package.json), iniettata da Vite. */
+  const __APP_VERSION__: string
 }

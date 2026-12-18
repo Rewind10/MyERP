@@ -46,5 +46,35 @@ Errore 401 `invalid_refresh_token` (cookie assente, scaduto o revocato; il riuso
 
 | Metodo | Percorso | Ruoli | Descrizione | Stato |
 | --- | --- | --- | --- | --- |
-| GET | `/settings` | su | Elenco delle impostazioni | Rimandato |
-| PUT | `/settings/{key}` | su | Modifica di un'impostazione | Rimandato |
+| GET | `/settings` | su | Elenco delle impostazioni con valore, default, limiti e ultima modifica | Implementato |
+| PUT | `/settings/{key}` | su | Modifica di un'impostazione (effetto immediato) | Implementato |
+| DELETE | `/settings/{key}` | su | Ripristino del valore predefinito | Implementato |
+
+### Dettaglio
+
+Permesso `manage-settings` (solo `su`): gli altri ruoli ricevono 403 `forbidden`.
+
+**`GET /settings`** – risposta 200:
+```json
+{
+  "data": [
+    {
+      "key": "auth.access_token_ttl_minutes",
+      "group": "auth",
+      "type": "int",
+      "value": 10,
+      "default": 5,
+      "min": 1,
+      "max": 60,
+      "customized": true,
+      "updated_at": "2026-12-18T10:30:00+00:00",
+      "updated_by": { "id": 1, "name": "Su" }
+    }
+  ]
+}
+```
+
+**`PUT /settings/{key}`** – corpo `{ "value": 10 }`. Risposta 200 con l'impostazione aggiornata.
+Errori: 404 `not_found` (chiave inesistente), 422 `validation_failed` (tipo o intervallo non validi, dettagli in `details.value`).
+
+**`DELETE /settings/{key}`** – risposta 200 con l'impostazione al valore predefinito (`customized: false`).

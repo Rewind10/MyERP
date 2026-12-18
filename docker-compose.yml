@@ -97,6 +97,10 @@ services:
   node:
     image: node:24-alpine
     working_dir: /var/www/web
+    environment:
+      # Su Windows le modifiche ai file condivisi non vengono notificate ai container:
+      # Vite le rileva controllando i file a intervalli (vedi web/vite.config.ts).
+      VITE_USE_POLLING: "true"
     volumes:
       - ./web:/var/www/web
     ports:

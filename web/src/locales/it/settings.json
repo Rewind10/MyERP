@@ -1,0 +1,46 @@
+{
+  "title": "Impostazioni",
+  "subtitle": "Parametri di sistema. Le modifiche hanno effetto immediato.",
+  "groups": {
+    "auth": "Autenticazione",
+    "replenishment": "Ordini di rifornimento"
+  },
+  "items": {
+    "auth_access_token_ttl_minutes": {
+      "label": "Durata dell'access token",
+      "description": "Dopo questo tempo il token viene rinnovato automaticamente."
+    },
+    "auth_refresh_token_ttl_hours": {
+      "label": "Durata della sessione",
+      "description": "Oltre questo tempo è necessario un nuovo accesso."
+    },
+    "auth_max_login_attempts": {
+      "label": "Tentativi di accesso consentiti",
+      "description": "Tentativi falliti prima del blocco temporaneo."
+    },
+    "auth_login_lockout_minutes": {
+      "label": "Durata del blocco",
+      "description": "Attesa dopo aver superato i tentativi consentiti."
+    },
+    "replenishment_unreceived_alert_days": {
+      "label": "Segnalazione spedizioni non ricevute",
+      "description": "Giorni dopo i quali una spedizione non ricevuta viene segnalata."
+    }
+  },
+  "units": {
+    "auth_access_token_ttl_minutes": "minuti",
+    "auth_refresh_token_ttl_hours": "ore",
+    "auth_max_login_attempts": "tentativi",
+    "auth_login_lockout_minutes": "minuti",
+    "replenishment_unreceived_alert_days": "giorni"
+  },
+  "default": "Predefinito: {value}",
+  "customized": "Personalizzato",
+  "lastChange": "Modificato da {name} il {date}",
+  "save": "Salva modifiche",
+  "discard": "Annulla modifiche",
+  "reset": "Ripristina predefinito",
+  "saved": "Impostazioni salvate.",
+  "resetDone": "Valore predefinito ripristinato.",
+  "loadError": "Impossibile caricare le impostazioni."
+}

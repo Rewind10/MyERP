@@ -1,6 +1,8 @@
 import type { App } from 'vue'
 import PrimeVue from 'primevue/config'
 import Aura from '@primeuix/themes/aura'
+import ToastService from 'primevue/toastservice'
+import Tooltip from 'primevue/tooltip'
 
 /**
  * Installazione di PrimeVue 4 con il tema Aura (ADR 0014).
@@ -11,6 +13,8 @@ import Aura from '@primeuix/themes/aura'
  *   dell'applicazione hanno sempre la precedenza senza bisogno di !important.
  *
  * PrimeVue resta alla serie 4 (licenza MIT): dalla 5 la licenza è cambiata.
+ * ToastService abilita i messaggi di conferma (useToast), mostrati da <Toast> in App.vue;
+ * la direttiva v-tooltip mostra i suggerimenti (es. voci del menu compresso).
  */
 export function installPrimeVue(app: App): void {
   app.use(PrimeVue, {
@@ -25,4 +29,6 @@ export function installPrimeVue(app: App): void {
       },
     },
   })
+  app.use(ToastService)
+  app.directive('tooltip', Tooltip)
 }

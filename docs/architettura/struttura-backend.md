@@ -13,6 +13,8 @@ api/
 │  │  │  ├─ Contracts/Settings.php     Contratto usato dai moduli
 │  │  │  ├─ DatabaseSettings.php       Implementazione: database + cache, validazione tipo/intervallo
 │  │  │  ├─ Models/Setting.php
+│  │  │  ├─ Data/SettingData.php       Descrizione completa di un'impostazione
+│  │  │  ├─ Http/                      Controller, Form Request, Resource e rotte /settings
 │  │  │  └─ Exceptions/
 │  │  ├─ Http/ApiExceptionRenderer.php  Formato uniforme degli errori (ADR 0015)
 │  │  ├─ Exceptions/DomainException.php Base delle eccezioni di dominio (codice stabile, 409)
@@ -80,4 +82,5 @@ Route → Middleware (auth, ruolo) → Controller → Form Request (validazione)
 | --- | --- |
 | Core – provider base dei moduli | Completato |
 | Core – Settings, formato errori | Completato |
+| Core – endpoint delle impostazioni (permesso `manage-settings` definito in Identity) | Completato |
 | Identity – utenti, ruoli, autenticazione | Completato |

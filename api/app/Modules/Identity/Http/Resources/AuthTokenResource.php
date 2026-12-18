@@ -26,7 +26,7 @@ class AuthTokenResource extends JsonResource
             'access_token' => $this->resource->accessToken,
             'token_type' => 'Bearer',
             // Secondi di validità residua: il client non dipende dal proprio orologio.
-            'expires_in' => (int) now()->diffInSeconds($this->resource->accessTokenExpiresAt),
+            'expires_in' => (int) round(now()->diffInSeconds($this->resource->accessTokenExpiresAt)),
             'user' => new UserResource($this->resource->user),
         ];
     }

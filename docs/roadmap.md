@@ -3,11 +3,14 @@
 Lo sviluppo procede per blocchi: un blocco inizia solo quando il precedente è completo e funzionante.
 Ogni passo viene approvato prima di scrivere documentazione o codice.
 
+Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilascia la `1.0.0`
+([CHANGELOG](../CHANGELOG.md)).
+
 | Passo | Contenuto | Stato |
 | --- | --- | --- |
 | 0 | Documentazione iniziale, ADR, README, primo commit | Completato |
-| 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | Completato |
-| 2 | Endpoint e sezione "Impostazioni" per il `su` | Da fare |
+| 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | Completato (0.1.0) |
+| 2 | Endpoint e sezione "Impostazioni" per il `su` | Completato (0.2.0) |
 | 3 | Anagrafiche: utenti, magazzini, articoli, customer | Da fare |
 | 4 | Stock e movimenti di magazzino | Da fare |
 | 5 | Ordini di rifornimento | Da fare |
@@ -40,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-18 (passo 1 completato: login funzionante end-to-end).
+Ultimo aggiornamento: 2026-12-18 (versione 0.2.0: passi 1 e 2 completati).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -69,5 +72,16 @@ Fatto nel passo 1:
 - Verifica del front-end: test Vitest, type-check e lint verdi; login, errori, ripristino al
   ricaricamento, tema e logout provati nel browser.
 
+- Passo 2: endpoint `GET/PUT/DELETE /settings` (permesso `manage-settings` per il solo `su`,
+  regole di validazione ricavate da `config/myerp.php`), pagina "Impostazioni" con salvataggio
+  unico delle modifiche e ripristino del predefinito. Nessuno storico delle modifiche (decisione).
+
+- Interfaccia arricchita (0.2.0): barra di avanzamento e skeleton, menu utente con avatar,
+  breadcrumb, menu laterale raggruppato e comprimibile, dashboard con profilo e stato dei moduli,
+  versione dell'app visibile; CHANGELOG introdotto.
+
 Prossime attività:
-1. Passo 2: endpoint e sezione "Impostazioni" per il `su` (da progettare e approvare).
+1. Passo 3: anagrafiche (utenti, magazzini, articoli, customer), da progettare e approvare.
+
+A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
+roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

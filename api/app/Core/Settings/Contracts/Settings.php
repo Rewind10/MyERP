@@ -2,6 +2,7 @@
 
 namespace App\Core\Settings\Contracts;
 
+use App\Core\Settings\Data\SettingData;
 use App\Core\Settings\Exceptions\InvalidSettingValueException;
 use App\Core\Settings\Exceptions\UnknownSettingException;
 
@@ -49,4 +50,33 @@ interface Settings
      * @return array<string, int|bool|string>
      */
     public function all(): array;
+
+    /**
+     * Definizione di un'impostazione: default, tipo e limiti (config/myerp.php).
+     *
+     * @return array{default: int|bool|string, type: string, min?: int, max?: int}
+     *
+     * @throws UnknownSettingException se la chiave non è definita
+     */
+    public function definition(string $key): array;
+
+    /**
+     * Indica se la chiave è un'impostazione definita in config/myerp.php.
+     */
+    public function has(string $key): bool;
+
+    /**
+     * Ripristina il valore predefinito eliminando la personalizzazione.
+     *
+     * @throws UnknownSettingException se la chiave non è definita
+     */
+    public function reset(string $key): void;
+
+    /**
+     * Descrizione completa di ogni impostazione (valore, default, limiti, ultima modifica),
+     * usata dalla sezione "Impostazioni".
+     *
+     * @return list<SettingData>
+     */
+    public function describe(): array;
 }

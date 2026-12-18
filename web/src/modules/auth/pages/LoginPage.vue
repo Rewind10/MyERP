@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import Button from 'primevue/button'
+import InputGroup from 'primevue/inputgroup'
+import InputGroupAddon from 'primevue/inputgroupaddon'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Message from 'primevue/message'
@@ -68,14 +70,18 @@ async function submit(): Promise<void> {
     <form class="form" novalidate @submit.prevent="submit">
       <div class="field">
         <label for="email">{{ t('auth.login.email') }}</label>
-        <InputText
-          id="email"
-          v-model="email"
-          type="email"
-          autocomplete="username"
-          :placeholder="t('auth.login.emailPlaceholder')"
-          fluid
-        />
+        <InputGroup>
+          <InputGroupAddon>
+            <i class="pi pi-envelope" aria-hidden="true" />
+          </InputGroupAddon>
+          <InputText
+            id="email"
+            v-model="email"
+            type="email"
+            autocomplete="username"
+            :placeholder="t('auth.login.emailPlaceholder')"
+          />
+        </InputGroup>
       </div>
 
       <div class="field">
@@ -85,17 +91,28 @@ async function submit(): Promise<void> {
             {{ t('auth.login.forgotPassword') }}
           </span>
         </div>
-        <Password
-          v-model="password"
-          input-id="password"
-          autocomplete="current-password"
-          :feedback="false"
-          toggle-mask
-          fluid
-        />
+        <InputGroup>
+          <InputGroupAddon>
+            <i class="pi pi-lock" aria-hidden="true" />
+          </InputGroupAddon>
+          <Password
+            v-model="password"
+            input-id="password"
+            autocomplete="current-password"
+            :feedback="false"
+            toggle-mask
+          />
+        </InputGroup>
       </div>
 
-      <Button type="submit" :label="t('auth.login.submit')" :loading="loading" fluid />
+      <Button
+        type="submit"
+        :label="t('auth.login.submit')"
+        icon="pi pi-sign-in"
+        icon-pos="right"
+        :loading="loading"
+        fluid
+      />
     </form>
   </div>
 </template>

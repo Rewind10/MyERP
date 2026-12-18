@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import { authRoutes } from '@/modules/auth/routes'
 import { dashboardRoutes } from '@/modules/dashboard/routes'
+import { settingsRoutes } from '@/modules/settings/routes'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
 
 /**
@@ -16,7 +17,12 @@ import { useAuthStore } from '@/modules/auth/stores/authStore'
  */
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [...authRoutes, ...dashboardRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+  routes: [
+    ...authRoutes,
+    ...dashboardRoutes,
+    ...settingsRoutes,
+    { path: '/:pathMatch(.*)*', redirect: '/' },
+  ],
 })
 
 router.beforeEach(async (to) => {

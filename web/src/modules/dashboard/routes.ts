@@ -6,6 +6,6 @@ export const dashboardRoutes: RouteRecordRaw[] = [
     path: '/',
     name: 'dashboard',
     component: () => import('./pages/DashboardPage.vue'),
-    meta: { layout: 'app' },
+    meta: { layout: 'app', title: 'common.menu.dashboard' },
   },
 ]

@@ -18,10 +18,14 @@ export const authApi = {
     return data.data
   },
 
-  /** POST /auth/refresh: il refresh token è letto dal cookie httpOnly. */
+  /**
+   * POST /auth/refresh: il refresh token è letto dal cookie httpOnly.
+   * Chiamata silenziosa: il rinnovo avviene in background e non mostra la barra.
+   */
   async refresh(): Promise<AuthTokenResponse> {
     const { data } = await http.post<{ data: AuthTokenResponse }>('/auth/refresh', null, {
       skipAuthRefresh: true,
+      silent: true,
     })
     return data.data
   },

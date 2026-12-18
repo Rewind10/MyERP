@@ -20,6 +20,18 @@
 
 return [
 
+    /*
+    |--------------------------------------------------------------------------
+    | Versione delle API
+    |--------------------------------------------------------------------------
+    |
+    | Schema 0.<passo della roadmap>.<correzione> fino alla 1.0.0 del rilascio
+    | della demo (CHANGELOG.md). Aggiornata a ogni rilascio del back-end.
+    |
+    */
+
+    'version' => '0.2.0',
+
     'settings' => [
 
         // Durata dell'access token (ADR 0004).

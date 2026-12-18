@@ -27,7 +27,7 @@ abstract class ModuleServiceProvider extends ServiceProvider
     /**
      * Prefisso comune a tutte le rotte delle API, comprensivo della versione (ADR 0015).
      */
-    protected const API_PREFIX = 'api/v1';
+    public const API_PREFIX = 'api/v1';
 
     /**
      * Carica rotte e migrazioni del modulo, se presenti.

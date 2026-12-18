@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 
 import ThemeControls from '@/shared/components/ThemeControls.vue'
+import { APP_VERSION } from '@/app/version'
 
 /** Layout delle pagine pubbliche (login): contenuto centrato, controlli del tema in alto. */
 const { t } = useI18n()
@@ -15,7 +16,9 @@ const { t } = useI18n()
     <main class="content">
       <slot />
     </main>
-    <footer class="footer">{{ t('common.footer') }}</footer>
+    <footer class="footer">
+      {{ t('common.footer') }} · {{ t('common.version', { version: APP_VERSION }) }}
+    </footer>
   </div>
 </template>
 

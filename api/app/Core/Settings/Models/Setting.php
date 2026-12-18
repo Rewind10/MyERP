@@ -3,6 +3,8 @@
 namespace App\Core\Settings\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * Valore personalizzato di un'impostazione di sistema.
@@ -15,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $key
  * @property int|bool|string $value
  * @property int|null $updated_by
+ * @property Carbon|null $updated_at
  */
 class Setting extends Model
 {
@@ -35,5 +38,21 @@ class Setting extends Model
         return [
             'value' => 'json',
         ];
+    }
+
+    /**
+     * Utente che ha eseguito l'ultima modifica.
+     *
+     * Il modello utente è letto dalla configurazione di autenticazione di Laravel
+     * (auth.providers.users.model): il Core non dipende direttamente dal modulo Identity.
+     *
+     * @return BelongsTo<Model, $this>
+     */
+    public function updatedBy(): BelongsTo
+    {
+        /** @var class-string<Model> $userModel */
+        $userModel = config('auth.providers.users.model');
+
+        return $this->belongsTo($userModel, 'updated_by');
     }
 }

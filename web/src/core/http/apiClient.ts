@@ -2,6 +2,7 @@ import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 
 import { getAccessToken } from '@/core/auth/accessToken'
 import { toApiError } from './apiError'
+import { requestFinished, requestStarted } from './requestProgress'
 
 /**
  * Opzioni aggiuntive di una richiesta, lette dagli interceptor.
@@ -14,6 +15,11 @@ declare module 'axios' {
      * a loro volta un refresh (eviterebbe cicli infiniti).
      */
     skipAuthRefresh?: boolean
+    /**
+     * Richiesta in background: non mostra la barra di avanzamento
+     * (es. rinnovo automatico della sessione).
+     */
+    silent?: boolean
   }
 }
 
@@ -48,14 +54,35 @@ export const http = axios.create({
   headers: { Accept: 'application/json' },
 })
 
-// Richiesta: aggiunge l'access token, se presente, nell'header Authorization.
+// Richiesta: aggiunge l'access token, se presente, nell'header Authorization
+// e segnala l'inizio della richiesta alla barra di avanzamento.
 http.interceptors.request.use((config) => {
   const token = getAccessToken()
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
+  if (!config.silent) {
+    requestStarted()
+  }
   return config
 })
+
+// Fine della richiesta per la barra di avanzamento. Registrato PRIMA dell'interceptor
+// del refresh: una richiesta ripetuta dopo il rinnovo conta come una nuova richiesta.
+http.interceptors.response.use(
+  (response) => {
+    if (!response.config.silent) {
+      requestFinished()
+    }
+    return response
+  },
+  (error: AxiosError) => {
+    if (!error.config?.silent) {
+      requestFinished()
+    }
+    return Promise.reject(error)
+  },
+)
 
 // Risposta: su 401 prova UNA volta a rinnovare la sessione e ripete la richiesta;
 // in tutti gli altri casi converte l'errore in ApiError.

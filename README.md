@@ -84,11 +84,16 @@ docs: nuovo ADR
 chore(docker): aggiornamento immagine PHP
 ```
 
+## Versioni
+
+Schema `0.<passo della roadmap>.<correzione>` fino alla `1.0.0` del rilascio della demo.
+Le novità di ogni versione sono nel [CHANGELOG](CHANGELOG.md).
+
 ## Documentazione
 
 Indice completo in [docs/README.md](docs/README.md).
 
 ## Stato del progetto
 
-Passo 0 completato: requisiti, ADR 0001–0017, strutture di back-end e front-end.
-Prossimo blocco: login completo con access token e refresh token. Dettagli in [roadmap](docs/roadmap.md).
+Versione **0.2.0**: login completo e sezione Impostazioni (passi 1 e 2).
+Prossimo blocco: anagrafiche. Dettagli in [roadmap](docs/roadmap.md).

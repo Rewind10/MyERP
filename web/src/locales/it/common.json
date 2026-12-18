@@ -1,7 +1,10 @@
 {
   "appName": "MyERP",
   "footer": "MyERP · versione demo",
+  "version": "v{version}",
+  "loading": "Caricamento in corso…",
   "theme": {
+    "title": "Aspetto",
     "toggleDark": "Passa al tema scuro",
     "toggleLight": "Passa al tema chiaro",
     "accentGroup": "Colore principale",
@@ -17,17 +20,53 @@
     "agent": "Agent",
     "operator": "Operator"
   },
+  "roleDescriptions": {
+    "su": "Configura le impostazioni di sistema dell'applicazione.",
+    "admin": "Gestisce anagrafiche, stock centrale e ordini di rifornimento della sede.",
+    "agent": "Ordina articoli alla sede e invia ordini di prelievo verso i propri customer.",
+    "operator": "Riceve la merce in magazzino e prepara gli ordini di prelievo."
+  },
   "layout": {
     "mainMenu": "Menu principale",
-    "logout": "Esci"
+    "userMenu": "Menu utente",
+    "logout": "Esci",
+    "collapseMenu": "Comprimi il menu",
+    "expandMenu": "Espandi il menu",
+    "breadcrumb": "Percorso",
+    "home": "Home"
   },
   "menu": {
-    "dashboard": "Dashboard"
+    "groups": {
+      "general": "Generale",
+      "administration": "Amministrazione"
+    },
+    "dashboard": "Dashboard",
+    "settings": "Impostazioni"
   },
   "dashboard": {
     "title": "Dashboard",
-    "welcome": "Benvenuto, {name}.",
-    "emptyTitle": "Nessun contenuto",
-    "emptyText": "I riepiloghi del tuo ruolo compariranno qui."
+    "welcome": "Benvenuto, {name}",
+    "today": "Oggi è {date}",
+    "profile": {
+      "title": "Il tuo profilo",
+      "email": "Email",
+      "role": "Ruolo",
+      "permissions": "Cosa puoi fare"
+    },
+    "modules": {
+      "title": "Moduli dell'ERP",
+      "subtitle": "Stato di sviluppo delle aree dell'applicazione.",
+      "available": "Disponibile",
+      "upcoming": "In arrivo",
+      "items": {
+        "auth": "Accesso e sessione",
+        "settings": "Impostazioni di sistema",
+        "registry": "Anagrafiche",
+        "stock": "Stock e movimenti",
+        "replenishment": "Ordini di rifornimento",
+        "fulfillment": "Ordini di prelievo",
+        "notifications": "Notifiche"
+      }
+    }
   }
 }

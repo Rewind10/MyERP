@@ -3,6 +3,7 @@
 namespace App\Core\Settings;
 
 use App\Core\Settings\Contracts\Settings;
+use App\Core\Settings\Data\SettingData;
 use App\Core\Settings\Exceptions\InvalidSettingValueException;
 use App\Core\Settings\Exceptions\UnknownSettingException;
 use App\Core\Settings\Models\Setting;
@@ -90,6 +91,61 @@ class DatabaseSettings implements Settings
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function has(string $key): bool
+    {
+        return array_key_exists($key, $this->definitions());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function reset(string $key): void
+    {
+        $this->definition($key);
+
+        Setting::query()->where('key', $key)->delete();
+
+        // Invalidazione: la lettura successiva torna al valore predefinito.
+        $this->cache->forget(self::CACHE_PREFIX.$key);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * Legge tutte le personalizzazioni con UNA query (più quella dell'utente che le ha
+     * modificate, caricata con eager loading), invece di una lettura per impostazione.
+     */
+    public function describe(): array
+    {
+        $stored = Setting::query()->with('updatedBy')->get()->keyBy('key');
+
+        $items = [];
+        foreach ($this->definitions() as $key => $definition) {
+            /** @var Setting|null $row */
+            $row = $stored->get($key);
+            $updatedBy = $row?->updatedBy;
+
+            $items[] = new SettingData(
+                key: $key,
+                group: strtok($key, '.') ?: $key,
+                type: $definition['type'],
+                value: $this->cast($row !== null ? $row->value : $definition['default'], $definition['type']),
+                default: $definition['default'],
+                min: $definition['min'] ?? null,
+                max: $definition['max'] ?? null,
+                customized: $row !== null,
+                updatedAt: $row?->updated_at,
+                updatedById: $row?->updated_by,
+                updatedByName: $updatedBy !== null ? (string) $updatedBy->getAttribute('name') : null,
+            );
+        }
+
+        return $items;
+    }
+
+    /**
      * Definizioni di tutte le impostazioni (config/myerp.php).
      *
      * @return array<string, array{default: int|bool|string, type: string, min?: int, max?: int}>
@@ -103,13 +159,9 @@ class DatabaseSettings implements Settings
     }
 
     /**
-     * Definizione di una singola impostazione.
-     *
-     * @return array{default: int|bool|string, type: string, min?: int, max?: int}
-     *
-     * @throws UnknownSettingException se la chiave non è definita
+     * {@inheritDoc}
      */
-    private function definition(string $key): array
+    public function definition(string $key): array
     {
         return $this->definitions()[$key] ?? throw new UnknownSettingException($key);
     }

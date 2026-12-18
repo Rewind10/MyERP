@@ -13,15 +13,36 @@ export interface NavigationItem {
   roles?: UserRole[]
 }
 
+/** Gruppo di voci del menu, con un titolo. */
+export interface NavigationGroup {
+  /** Chiave di traduzione del titolo del gruppo. */
+  label: string
+  items: NavigationItem[]
+}
+
 /**
- * Menu principale dell'area riservata.
+ * Menu principale dell'area riservata, diviso in gruppi.
  * Le voci dei moduli verranno aggiunte qui man mano che i moduli saranno sviluppati.
  */
-export const navigation: NavigationItem[] = [
-  { label: 'common.menu.dashboard', icon: 'pi pi-home', to: { name: 'dashboard' } },
+export const navigation: NavigationGroup[] = [
+  {
+    label: 'common.menu.groups.general',
+    items: [{ label: 'common.menu.dashboard', icon: 'pi pi-home', to: { name: 'dashboard' } }],
+  },
+  {
+    label: 'common.menu.groups.administration',
+    items: [
+      { label: 'common.menu.settings', icon: 'pi pi-cog', to: { name: 'settings' }, roles: ['su'] },
+    ],
+  },
 ]
 
-/** Voci visibili per un ruolo. */
-export function navigationFor(role: UserRole): NavigationItem[] {
-  return navigation.filter((item) => !item.roles || item.roles.includes(role))
+/** Gruppi e voci visibili per un ruolo; i gruppi senza voci visibili vengono omessi. */
+export function navigationFor(role: UserRole): NavigationGroup[] {
+  return navigation
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => !item.roles || item.roles.includes(role)),
+    }))
+    .filter((group) => group.items.length > 0)
 }
