@@ -1,6 +1,6 @@
 # 0014 – Libreria UI: PrimeVue
 
-- **Stato:** Accettato
+- **Stato:** Accettato (integrato da 0017)
 - **Data:** 2026-12-16
 
 ## Contesto

@@ -1,0 +1,39 @@
+import { http } from '@/core/http/apiClient'
+import type { AuthTokenResponse, User } from '../types/auth'
+
+/**
+ * Chiamate HTTP del modulo di autenticazione.
+ *
+ * Login e refresh usano skipAuthRefresh: un loro 401 è un errore definitivo
+ * e non deve innescare un altro tentativo di rinnovo.
+ */
+export const authApi = {
+  /** POST /auth/login */
+  async login(email: string, password: string): Promise<AuthTokenResponse> {
+    const { data } = await http.post<{ data: AuthTokenResponse }>(
+      '/auth/login',
+      { email, password },
+      { skipAuthRefresh: true },
+    )
+    return data.data
+  },
+
+  /** POST /auth/refresh: il refresh token è letto dal cookie httpOnly. */
+  async refresh(): Promise<AuthTokenResponse> {
+    const { data } = await http.post<{ data: AuthTokenResponse }>('/auth/refresh', null, {
+      skipAuthRefresh: true,
+    })
+    return data.data
+  },
+
+  /** POST /auth/logout */
+  async logout(): Promise<void> {
+    await http.post('/auth/logout', null, { skipAuthRefresh: true })
+  },
+
+  /** GET /auth/me */
+  async me(): Promise<User> {
+    const { data } = await http.get<{ data: User }>('/auth/me')
+    return data.data
+  },
+}

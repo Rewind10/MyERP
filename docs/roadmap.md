@@ -40,7 +40,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-17.
+Ultimo aggiornamento: 2026-12-18 (front-end del login scritto, da verificare).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -59,6 +59,14 @@ Fatto nel passo 1:
   endpoint `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/me`, seeder con credenziali da `.env`, test.
 - Eloquent in modalità strict fuori dalla produzione (lazy loading e attributi mancanti segnalati).
 
+- Verifica: 26 test verdi, Larastan e Pint senza errori; credenziali dei seeder in `api/.env` (fuori da Git).
+
+- Front-end (2026-12-18): Vue 3 + TypeScript in `web/` con PrimeVue 4 (tema Aura, ADR 0017),
+  modalità chiara/scura e colore principale (verde, blu, indaco) salvati nel browser,
+  client HTTP con refresh automatico, store della sessione, pagina di login, layout dell'area riservata,
+  dashboard vuota, guardie di rotta, traduzioni in `locales/it`, test Vitest dello store.
+
 Prossime attività:
-1. Verifica del modulo Identity: `migrate:fresh`, credenziali dei seeder in `api/.env`, test, analisi statica e stile.
-2. Front-end: scheletro Vue 3 in `web/`, pagina di login, gestione della sessione.
+1. Verifica del front-end: avvio con `docker compose up -d node`, prova del login nel browser,
+   test, controllo dei tipi e lint.
+2. Chiusura del passo 1, poi passo 2 (endpoint e sezione Impostazioni per il `su`).

@@ -17,7 +17,7 @@ Dettagli in [requisiti funzionali](docs/analisi/requisiti-funzionali.md).
 
 | Area | Tecnologie |
 | --- | --- |
-| Front-end | Vue 3 (Composition API), TypeScript, PrimeVue, Pinia, vue-i18n |
+| Front-end | Vue 3 (Composition API), TypeScript, PrimeVue 4 (tema Aura), Pinia, vue-i18n, Axios |
 | Back-end | Laravel 13, PHP, Sanctum, Horizon |
 | Database e code | MySQL 8.4, Redis (in sviluppo) |
 | Infrastruttura | Docker (sviluppo), GitHub Actions, hosting condiviso Serverplan (demo) |
@@ -90,5 +90,5 @@ Indice completo in [docs/README.md](docs/README.md).
 
 ## Stato del progetto
 
-Passo 0 completato: requisiti, ADR 0001–0016, strutture di back-end e front-end.
+Passo 0 completato: requisiti, ADR 0001–0017, strutture di back-end e front-end.
 Prossimo blocco: login completo con access token e refresh token. Dettagli in [roadmap](docs/roadmap.md).

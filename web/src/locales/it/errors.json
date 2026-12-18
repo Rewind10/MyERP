@@ -1,0 +1,10 @@
+{
+  "invalid_credentials": "Email o password non corrette.",
+  "account_disabled": "L'account è disattivato. Contatta l'amministratore.",
+  "login_locked": "Troppi tentativi di accesso. Riprova tra {minutes} minuti.",
+  "invalid_refresh_token": "La sessione è scaduta. Effettua di nuovo l'accesso.",
+  "validation_failed": "I dati inviati non sono validi.",
+  "network_error": "Impossibile contattare il server. Controlla la connessione.",
+  "server_error": "Si è verificato un errore imprevisto.",
+  "unknown_error": "Si è verificato un errore imprevisto."
+}

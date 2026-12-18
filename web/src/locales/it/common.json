@@ -1,0 +1,33 @@
+{
+  "appName": "MyERP",
+  "footer": "MyERP · versione demo",
+  "theme": {
+    "toggleDark": "Passa al tema scuro",
+    "toggleLight": "Passa al tema chiaro",
+    "accentGroup": "Colore principale",
+    "accent": {
+      "green": "Colore verde",
+      "blue": "Colore blu",
+      "indigo": "Colore indaco"
+    }
+  },
+  "roles": {
+    "su": "Super admin",
+    "admin": "Admin",
+    "agent": "Agent",
+    "operator": "Operator"
+  },
+  "layout": {
+    "mainMenu": "Menu principale",
+    "logout": "Esci"
+  },
+  "menu": {
+    "dashboard": "Dashboard"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Benvenuto, {name}.",
+    "emptyTitle": "Nessun contenuto",
+    "emptyText": "I riepiloghi del tuo ruolo compariranno qui."
+  }
+}

@@ -21,6 +21,7 @@ Per crearne uno nuovo: copiare [0000-template.md](0000-template.md) con il numer
 | 0011 | [Tecnologie escluse dalla versione demo](0011-esclusioni-demo.md) | Accettato | 2026-12-16 |
 | 0012 | [Impostazioni di sistema parametrizzate](0012-impostazioni-parametrizzate.md) | Accettato (integrato da 0013) | 2026-12-16 |
 | 0013 | [Deploy della demo su hosting condiviso Serverplan](0013-deploy-hosting-condiviso.md) | Accettato (integrato da 0016) | 2026-12-16 |
-| 0014 | [Libreria UI: PrimeVue](0014-libreria-ui-primevue.md) | Accettato | 2026-12-16 |
+| 0014 | [Libreria UI: PrimeVue](0014-libreria-ui-primevue.md) | Accettato (integrato da 0017) | 2026-12-16 |
 | 0015 | [Convenzioni delle API REST](0015-convenzioni-api.md) | Accettato | 2026-12-16 |
 | 0016 | [Strategia di rilascio: branch separati per API e front-end](0016-strategia-rilascio-branch-separati.md) | Accettato | 2026-12-16 |
+| 0017 | [Tema dell'interfaccia e versione di PrimeVue](0017-tema-interfaccia-primevue-4.md) | Accettato | 2026-12-18 |
