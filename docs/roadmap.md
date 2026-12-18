@@ -6,7 +6,7 @@ Ogni passo viene approvato prima di scrivere documentazione o codice.
 | Passo | Contenuto | Stato |
 | --- | --- | --- |
 | 0 | Documentazione iniziale, ADR, README, primo commit | Completato |
-| 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | In corso (Docker e Laravel installati) |
+| 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | Completato |
 | 2 | Endpoint e sezione "Impostazioni" per il `su` | Da fare |
 | 3 | Anagrafiche: utenti, magazzini, articoli, customer | Da fare |
 | 4 | Stock e movimenti di magazzino | Da fare |
@@ -40,7 +40,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-18 (front-end del login scritto, da verificare).
+Ultimo aggiornamento: 2026-12-18 (passo 1 completato: login funzionante end-to-end).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -66,7 +66,8 @@ Fatto nel passo 1:
   client HTTP con refresh automatico, store della sessione, pagina di login, layout dell'area riservata,
   dashboard vuota, guardie di rotta, traduzioni in `locales/it`, test Vitest dello store.
 
+- Verifica del front-end: test Vitest, type-check e lint verdi; login, errori, ripristino al
+  ricaricamento, tema e logout provati nel browser.
+
 Prossime attività:
-1. Verifica del front-end: avvio con `docker compose up -d node`, prova del login nel browser,
-   test, controllo dei tipi e lint.
-2. Chiusura del passo 1, poi passo 2 (endpoint e sezione Impostazioni per il `su`).
+1. Passo 2: endpoint e sezione "Impostazioni" per il `su` (da progettare e approvare).

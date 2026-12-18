@@ -81,6 +81,6 @@ Login ──► access token in memoria + cookie httpOnly del refresh token
 
 | Modulo | Stato |
 | --- | --- |
-| core (http, auth, theme) | Completato (in verifica) |
-| auth (login, sessione) | Completato (in verifica) |
-| dashboard (vuota) | Completato (in verifica) |
+| core (http, auth, theme) | Completato |
+| auth (login, sessione) | Completato |
+| dashboard (vuota) | Completato |
