@@ -22,7 +22,14 @@ perché si rilasciano separatamente (ADR 0016); la versione minore resta allinea
 - Elenchi paginati lato server riutilizzabili (stato nell'URL) e campi di modulo con gli
   errori di validazione del back-end; testi interni di PrimeVue in italiano.
 
+- Pagine di dettaglio di utenti e magazzini (intestazione con azioni, schede, campi in
+  sola lettura), con la modifica nella pagina stessa; pagine dedicate per la creazione.
+
 ### Modificato
+- Tabelle: righe evidenziate al passaggio del mouse e cliccabili per aprire il dettaglio,
+  intestazioni più marcate, ruoli con icona e colore, stato con indicatore colorato,
+  azioni di riga raccolte nel menu a tre pallini.
+- Percorso (breadcrumb) su più livelli ("Utenti › Mario Rossi").
 - Utenti divisi in account (`users`, con `roles`) e anagrafica (`user_profiles`).
 - La barra superiore mostra nome e cognome, ruolo ed email.
 

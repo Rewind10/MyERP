@@ -62,3 +62,35 @@
 .app-divided > * + * {
   border-top: 1px solid var(--app-border);
 }
+
+// Codice di un elemento (magazzino, articolo…): badge con carattere a spaziatura fissa.
+.app-code {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: $radius-sm;
+  background: var(--p-content-hover-background);
+  border: 1px solid var(--app-border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+// Schede di una pagina di dettaglio: stanno sullo sfondo della pagina,
+// perché il contenuto di ogni scheda è già nei propri riquadri.
+.app-detail-tabs {
+  .p-tablist-tab-list,
+  .p-tabpanels {
+    background: transparent;
+  }
+
+  .p-tabpanels {
+    padding: 1.25rem 0 0;
+  }
+
+  .p-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}

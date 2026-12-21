@@ -15,14 +15,16 @@
     "role": "Ruolo",
     "warehouse": "Magazzino",
     "status": "Stato",
-    "createdAt": "Creato il"
+    "createdAt": "Creato il",
+    "password": "Password"
   },
   "form": {
     "createTitle": "Nuovo utente",
     "editTitle": "Modifica utente",
     "passwordInfo": "Al salvataggio viene generata una password temporanea, da comunicare all'utente: al primo accesso dovrà sceglierne una nuova.",
     "rolePlaceholder": "Scegli un ruolo",
-    "warehousePlaceholder": "Scegli un magazzino"
+    "warehousePlaceholder": "Scegli un magazzino",
+    "createSubtitle": "Inserisci i dati del nuovo utente."
   },
   "created": "Utente creato.",
   "updated": "Utente aggiornato.",
@@ -44,5 +46,13 @@
     "copy": "Copia la password",
     "copyFailed": "Il browser non consente la copia automatica: selezionala e copiala a mano.",
     "done": "Ho preso nota"
+  },
+  "detail": {
+    "title": "Dettaglio utente",
+    "notFound": "L'utente richiesto non esiste o non puoi gestirlo.",
+    "backToList": "Torna all'elenco degli utenti",
+    "loadError": "Impossibile caricare l'utente.",
+    "passwordTemporary": "Temporanea, da cambiare al prossimo accesso",
+    "passwordSet": "Scelta dall'utente"
   }
 }

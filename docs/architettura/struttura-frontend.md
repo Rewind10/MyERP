@@ -30,6 +30,7 @@ web/
 │  │  │  ├─ accessToken.ts          Access token solo in memoria
 │  │  │  ├─ sessionHint.ts          Indicatore "sessione presente" in localStorage (nessun token)
 │  │  │  └─ sessionEvents.ts        Notifica di sessione scaduta
+│  │  ├─ navigation/pageTitle.ts    Titolo dinamico dell'ultimo livello del percorso
 │  │  └─ theme/useTheme.ts          Modalità chiara/scura e colore principale (localStorage)
 │  ├─ layouts/
 │  │  ├─ AuthLayout.vue             Pagine pubbliche (login), con versione nel piè di pagina
@@ -45,9 +46,11 @@ web/
 │  │     ├─ __tests__/              Test Vitest del modulo
 │  │     └─ routes.ts               Rotte del modulo con meta { public, roles, layout }
 │  ├─ shared/components/            Componenti comuni: AppLogo, UserAvatar, PageHeader, SectionCard,
-│  │                                StatusTag, AppDataTable, ThemeControls, TopProgressBar,
-│  │                                forms/ (FormField), skeletons/ (SkeletonForm, SkeletonTable)
-│  ├─ shared/composables/           useServerTable, useDebouncedFilter, useFormErrors, useClipboard
+│  │                                StatusTag, RoleTag, RowActionsMenu, AppDataTable, ThemeControls,
+│  │                                TopProgressBar, forms/ (FormField), detail/ (DetailHeader,
+│  │                                DetailFields), skeletons/ (SkeletonForm, SkeletonTable)
+│  ├─ shared/composables/           useServerTable, useDebouncedFilter, useDetailPage,
+│  │                                useFormErrors, useClipboard
 │  ├─ shared/types/pagination.ts    Tipi degli elenchi paginati e parametri delle richieste
 │  ├─ shared/utils.ts               Funzioni di utilità (es. iniziali per gli avatar)
 │  ├─ locales/it/                   Un file JSON per area: common, auth, errors, settings…
@@ -112,11 +115,26 @@ const table = useServerTable<Warehouse>({ fetch: warehousesApi.list, filterKeys:
 const search = useDebouncedFilter(table, 'search') // ricerca con attesa di 300 ms
 ```
 
-**Moduli (form).** Creazione e modifica avvengono in una finestra (`Dialog`). `FormField`
-mostra etichetta, campo ed errore; `useFormErrors` riporta sui campi gli errori 422 del
-back-end, che resta l'unico responsabile della validazione. Le azioni distruttive o con
-effetti sugli altri utenti (disattivazione, nuova password) chiedono conferma con
-`ConfirmDialog`.
+Righe evidenziate al passaggio del mouse; con `row-to` il clic su una riga apre il
+dettaglio (i clic su link, pulsanti e menu della riga eseguono la propria azione).
+Le azioni di una riga stanno nel menu a tre pallini (`RowActionsMenu`); le azioni comuni
+a elenco e dettaglio di un'entità sono in un composable del modulo
+(es. `useUserActions`, `useWarehouseActions`), che fornisce anche le voci del menu.
+
+**Dettaglio.** Ogni entità ha una pagina di dettaglio (`/users/12`) costruita con
+`useDetailPage` (caricamento dall'id nell'URL, 404/403 come "non trovato", modalità
+modifica in `?edit=1`, nome dell'elemento nel percorso tramite `pageTitle`),
+`DetailHeader` (immagine, titolo, informazioni brevi, azioni) e schede (`Tabs` con
+classe `app-detail-tabs`); i campi in sola lettura sono mostrati da `DetailFields`.
+Le rotte di dettaglio e di creazione indicano la pagina genitore in `meta.parent`
+(percorso "Utenti › Mario Rossi" e voce del menu evidenziata).
+
+**Moduli (form).** La modifica avviene nella pagina di dettaglio, la creazione in una
+pagina dedicata (`/users/new`); entrambe usano lo stesso componente di modulo del modulo
+(es. `UserForm`). `FormField` mostra etichetta, campo ed errore; `useFormErrors` riporta
+sui campi gli errori 422 del back-end, che resta l'unico responsabile della validazione.
+Le azioni distruttive o con effetti sugli altri utenti (disattivazione, nuova password)
+chiedono conferma con `ConfirmDialog`.
 
 ## Stili
 

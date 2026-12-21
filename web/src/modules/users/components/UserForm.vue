@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Button from 'primevue/button'
-import Dialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import Message from 'primevue/message'
 import Select from 'primevue/select'
@@ -17,13 +16,15 @@ import { WAREHOUSE_ROLES } from '../permissions'
 import type { User, UserPayload } from '../types/users'
 
 /**
- * Finestra di creazione e modifica di un utente.
+ * Modulo di creazione e modifica di un utente, usato dalla pagina "Nuovo utente"
+ * e dalla pagina di dettaglio in modalità modifica.
  *
  * - Ruolo: solo tra quelli che chi agisce può gestire; se è uno solo è già scelto.
  * - Magazzino: compare solo per agent e operator (obbligatorio per loro); si sceglie
  *   tra i magazzini attivi, più quello attuale dell'utente se nel frattempo è stato disattivato.
  * - In creazione il back-end genera una password temporanea, restituita una sola volta:
  *   viene passata al chiamante con l'evento "saved" perché la mostri.
+ * - "Annulla" emette "cancel": decide il chiamante dove tornare.
  */
 const props = defineProps<{
   /** Utente da modificare; null per crearne uno nuovo. */
@@ -34,8 +35,7 @@ const props = defineProps<{
   warehouses: Warehouse[]
 }>()
 
-const visible = defineModel<boolean>('visible', { required: true })
-const emit = defineEmits<{ saved: [user: User, temporaryPassword: string | null] }>()
+const emit = defineEmits<{ saved: [user: User, temporaryPassword: string | null]; cancel: [] }>()
 
 const { t, te } = useI18n()
 const { errors, clear, apply } = useFormErrors()
@@ -55,7 +55,21 @@ function emptyForm(): UserForm {
   }
 }
 
-const form = reactive<UserForm>(emptyForm())
+/** Valori iniziali: i dati dell'utente in modifica, o il modulo vuoto. */
+function initialForm(): UserForm {
+  const u = props.user
+  return u
+    ? {
+        first_name: u.first_name ?? '',
+        last_name: u.last_name ?? '',
+        email: u.email,
+        role: u.role,
+        warehouse_id: u.warehouse?.id ?? null,
+      }
+    : emptyForm()
+}
+
+const form = reactive<UserForm>(initialForm())
 const saving = ref(false)
 const error = ref<string | null>(null)
 
@@ -70,26 +84,6 @@ const warehouseOptions = computed(() =>
     .filter((w) => w.is_active || w.id === props.user?.warehouse?.id)
     .map((w) => ({ label: `${w.name} (${w.code})`, value: w.id })),
 )
-
-// All'apertura il modulo riparte dai dati dell'utente (o vuoto), senza errori precedenti.
-watch(visible, (open) => {
-  if (!open) return
-  const u = props.user
-  Object.assign(
-    form,
-    u
-      ? {
-          first_name: u.first_name ?? '',
-          last_name: u.last_name ?? '',
-          email: u.email,
-          role: u.role,
-          warehouse_id: u.warehouse?.id ?? null,
-        }
-      : emptyForm(),
-  )
-  clear()
-  error.value = null
-})
 
 async function submit(): Promise<void> {
   if (form.role === null) {
@@ -114,7 +108,6 @@ async function submit(): Promise<void> {
       const created = await usersApi.create(payload)
       emit('saved', created.user, created.temporaryPassword)
     }
-    visible.value = false
   } catch (e) {
     if (!apply(e)) {
       error.value = errorMessage(e, t, te)
@@ -126,117 +119,108 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <Dialog
-    v-model:visible="visible"
-    modal
-    :header="user ? t('users.form.editTitle') : t('users.form.createTitle')"
-    :style="{ width: 'min(560px, 95vw)' }"
-  >
-    <form id="user-form" class="form" novalidate @submit.prevent="submit">
-      <Message v-if="error" severity="error" role="alert" class="full">{{ error }}</Message>
-      <Message v-if="!user" severity="info" icon="pi pi-info-circle" class="full">
-        {{ t('users.form.passwordInfo') }}
-      </Message>
+  <form class="form" novalidate @submit.prevent="submit">
+    <Message v-if="error" severity="error" role="alert" class="full">{{ error }}</Message>
+    <Message v-if="!user" severity="info" icon="pi pi-info-circle" class="full">
+      {{ t('users.form.passwordInfo') }}
+    </Message>
 
-      <FormField
-        :label="t('users.fields.firstName')"
-        input-id="user-first-name"
-        :error="errors.first_name"
-        required
-      >
-        <InputText
-          id="user-first-name"
-          v-model="form.first_name"
-          :invalid="!!errors.first_name"
-          maxlength="80"
-          fluid
-        />
-      </FormField>
+    <FormField
+      :label="t('users.fields.firstName')"
+      input-id="user-first-name"
+      :error="errors.first_name"
+      required
+    >
+      <InputText
+        id="user-first-name"
+        v-model="form.first_name"
+        :invalid="!!errors.first_name"
+        maxlength="80"
+        fluid
+      />
+    </FormField>
 
-      <FormField
-        :label="t('users.fields.lastName')"
-        input-id="user-last-name"
-        :error="errors.last_name"
-        required
-      >
-        <InputText
-          id="user-last-name"
-          v-model="form.last_name"
-          :invalid="!!errors.last_name"
-          maxlength="80"
-          fluid
-        />
-      </FormField>
+    <FormField
+      :label="t('users.fields.lastName')"
+      input-id="user-last-name"
+      :error="errors.last_name"
+      required
+    >
+      <InputText
+        id="user-last-name"
+        v-model="form.last_name"
+        :invalid="!!errors.last_name"
+        maxlength="80"
+        fluid
+      />
+    </FormField>
 
-      <FormField
-        :label="t('users.fields.email')"
-        input-id="user-email"
-        :error="errors.email"
-        required
-        class="full"
-      >
-        <InputText
-          id="user-email"
-          v-model="form.email"
-          type="email"
-          autocomplete="off"
-          :invalid="!!errors.email"
-          maxlength="255"
-          fluid
-        />
-      </FormField>
+    <FormField
+      :label="t('users.fields.email')"
+      input-id="user-email"
+      :error="errors.email"
+      required
+      class="full"
+    >
+      <InputText
+        id="user-email"
+        v-model="form.email"
+        type="email"
+        autocomplete="off"
+        :invalid="!!errors.email"
+        maxlength="255"
+        fluid
+      />
+    </FormField>
 
-      <FormField :label="t('users.fields.role')" input-id="user-role" :error="errors.role" required>
-        <Select
-          v-model="form.role"
-          input-id="user-role"
-          :options="roleOptions"
-          option-label="label"
-          option-value="value"
-          :placeholder="t('users.form.rolePlaceholder')"
-          :disabled="roles.length === 1"
-          :invalid="!!errors.role"
-          fluid
-        />
-      </FormField>
+    <FormField :label="t('users.fields.role')" input-id="user-role" :error="errors.role" required>
+      <Select
+        v-model="form.role"
+        input-id="user-role"
+        :options="roleOptions"
+        option-label="label"
+        option-value="value"
+        :placeholder="t('users.form.rolePlaceholder')"
+        :disabled="roles.length === 1"
+        :invalid="!!errors.role"
+        fluid
+      />
+    </FormField>
 
-      <FormField
-        v-if="needsWarehouse"
-        :label="t('users.fields.warehouse')"
+    <FormField
+      v-if="needsWarehouse"
+      :label="t('users.fields.warehouse')"
+      input-id="user-warehouse"
+      :error="errors.warehouse_id"
+      required
+    >
+      <Select
+        v-model="form.warehouse_id"
         input-id="user-warehouse"
-        :error="errors.warehouse_id"
-        required
-      >
-        <Select
-          v-model="form.warehouse_id"
-          input-id="user-warehouse"
-          :options="warehouseOptions"
-          option-label="label"
-          option-value="value"
-          :placeholder="t('users.form.warehousePlaceholder')"
-          :invalid="!!errors.warehouse_id"
-          filter
-          fluid
-        />
-      </FormField>
-    </form>
-
-    <template #footer>
+        :options="warehouseOptions"
+        option-label="label"
+        option-value="value"
+        :placeholder="t('users.form.warehousePlaceholder')"
+        :invalid="!!errors.warehouse_id"
+        filter
+        fluid
+      />
+    </FormField>
+    <div class="actions full">
       <Button
         :label="t('common.actions.cancel')"
         severity="secondary"
         variant="outlined"
-        @click="visible = false"
+        @click="emit('cancel')"
       />
       <Button
         type="submit"
-        form="user-form"
         :label="t('common.actions.save')"
         icon="pi pi-check"
         :loading="saving"
       />
-    </template>
-  </Dialog>
+    </div>
+  </form>
 </template>
 
 <style scoped lang="scss">
@@ -249,6 +233,13 @@ async function submit(): Promise<void> {
 
   .full {
     grid-column: 1 / -1;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
   }
 
   @include mobile {

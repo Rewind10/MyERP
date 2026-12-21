@@ -12,7 +12,8 @@ import Tag from 'primevue/tag'
 import AppLogo from '@/shared/components/AppLogo.vue'
 import ThemeControls from '@/shared/components/ThemeControls.vue'
 import UserAvatar from '@/shared/components/UserAvatar.vue'
-import { navigationFor } from '@/app/navigation'
+import { navigationFor, type NavigationItem } from '@/app/navigation'
+import { pageTitle } from '@/core/navigation/pageTitle'
 import { APP_VERSION } from '@/app/version'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
 
@@ -55,15 +56,43 @@ function toggleSidebar(): void {
 
 const menu = computed(() => (auth.user ? navigationFor(auth.user.role) : []))
 
-/** Percorso: Home (dashboard) e, nelle altre pagine, il titolo della pagina corrente. */
+/**
+ * Voce del menu attiva: quella della pagina corrente o della sua pagina genitore
+ * (il dettaglio di un utente tiene evidenziata la voce "Utenti").
+ */
+function isActive(item: NavigationItem): boolean {
+  const name = typeof item.to === 'object' && 'name' in item.to ? item.to.name : undefined
+  return name !== undefined && (name === route.name || name === route.meta.parent)
+}
+
+/**
+ * Percorso: Home (dashboard), l'eventuale pagina genitore (meta.parent, cliccabile)
+ * e la pagina corrente, con il titolo dinamico impostato dalla pagina (pageTitle,
+ * es. il nome dell'utente nel dettaglio) o, in sua assenza, quello della rotta.
+ */
 const breadcrumbHome = computed<MenuItem>(() => ({
   icon: 'pi pi-home',
   label: t('common.layout.home'),
   route: { name: 'dashboard' },
 }))
-const breadcrumbItems = computed<MenuItem[]>(() =>
-  route.name !== 'dashboard' && route.meta.title ? [{ label: t(route.meta.title) }] : [],
-)
+const breadcrumbItems = computed<MenuItem[]>(() => {
+  if (route.name === 'dashboard') {
+    return []
+  }
+  const items: MenuItem[] = []
+  if (route.meta.parent) {
+    const parent = router.resolve({ name: route.meta.parent })
+    items.push({
+      label: parent.meta.title ? t(parent.meta.title) : '',
+      route: { name: route.meta.parent },
+    })
+  }
+  const current = pageTitle.value ?? (route.meta.title ? t(route.meta.title) : null)
+  if (current) {
+    items.push({ label: current })
+  }
+  return items
+})
 
 /** Menu utente a comparsa. */
 const userMenu = ref<InstanceType<typeof Menu> | null>(null)
@@ -155,7 +184,7 @@ async function logout(): Promise<void> {
             v-tooltip.right="collapsed ? t(item.label) : null"
             :to="item.to"
             class="menu-item"
-            active-class="active"
+            :class="{ active: isActive(item) }"
             :aria-label="collapsed ? t(item.label) : undefined"
           >
             <i :class="item.icon" aria-hidden="true" />

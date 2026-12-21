@@ -16,6 +16,11 @@ declare module 'vue-router' {
     layout?: 'auth' | 'app'
     /** Chiave di traduzione del titolo della pagina, mostrato nel percorso (breadcrumb). */
     title?: string
+    /**
+     * Nome della rotta "genitore" nel percorso (es. 'users' per il dettaglio di un utente):
+     * compare come livello intermedio cliccabile, "Utenti › Mario Rossi".
+     */
+    parent?: string
   }
 }
 

@@ -19,6 +19,12 @@ export const usersApi = {
     return data
   },
 
+  /** GET /users/{id} */
+  async get(id: number): Promise<User> {
+    const { data } = await http.get<{ data: User }>(`/users/${id}`)
+    return data.data
+  },
+
   /** POST /users: creazione con password temporanea. */
   async create(payload: UserPayload): Promise<UserWithPassword> {
     const { data } = await http.post<UserPasswordResponse>('/users', payload)

@@ -1,7 +1,8 @@
 <script setup lang="ts" generic="T">
 import { computed } from 'vue'
+import { useRouter, type RouteLocationRaw } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import DataTable from 'primevue/datatable'
+import DataTable, { type DataTableRowClickEvent } from 'primevue/datatable'
 import Message from 'primevue/message'
 
 import { errorMessage } from '@/core/http/errorMessage'
@@ -17,6 +18,9 @@ import SkeletonTable from './skeletons/SkeletonTable.vue'
  * - Paginatore con scelta degli elementi per pagina e riepilogo "1–25 di 120".
  * - Ordinamento su una colonna alla volta; il terzo clic torna all'ordine predefinito.
  * - Errore di caricamento: messaggio sopra la tabella.
+ * - Righe evidenziate al passaggio del mouse; con `rowTo` il clic su una riga apre la
+ *   pagina indicata (di solito il dettaglio). I clic su pulsanti, link e menu della riga
+ *   non contano: eseguono la propria azione.
  */
 const props = withDefaults(
   defineProps<{
@@ -26,11 +30,26 @@ const props = withDefaults(
     dataKey?: string
     /** Colonne dello skeleton durante il primo caricamento. */
     skeletonColumns?: number
+    /** Pagina da aprire al clic su una riga (es. il dettaglio). */
+    rowTo?: (row: T) => RouteLocationRaw
   }>(),
   { dataKey: 'id', skeletonColumns: 5 },
 )
 
 const { t, te } = useI18n()
+const router = useRouter()
+
+/** Elementi interattivi di una riga: il clic su di essi non apre la pagina della riga. */
+const INTERACTIVE = 'a, button, input, select, textarea, [role="menu"], [role="menuitem"]'
+
+/** Clic su una riga: apre la pagina indicata da rowTo, se non si è cliccato un controllo. */
+function onRowClick(event: DataTableRowClickEvent): void {
+  const target = event.originalEvent.target
+  if (!props.rowTo || (target instanceof Element && target.closest(INTERACTIVE))) {
+    return
+  }
+  router.push(props.rowTo(event.data as T))
+}
 
 /**
  * Testo del riepilogo: i segnaposto {first}, {last} e {totalRecords} sono di PrimeVue,
@@ -53,7 +72,7 @@ const loadError = computed(() =>
 
     <SkeletonTable v-if="!table.loaded && !loadError" :columns="skeletonColumns" />
 
-    <div v-else-if="table.loaded" class="app-card">
+    <div v-else-if="table.loaded" class="app-card table-card" :class="{ clickable: !!rowTo }">
       <DataTable
         :value="table.rows"
         :data-key="dataKey"
@@ -68,9 +87,11 @@ const loadError = computed(() =>
         :sort-field="table.sortField"
         :sort-order="table.sortOrder"
         removable-sort
+        row-hover
         scrollable
         @page="table.onPage"
         @sort="table.onSort"
+        @row-click="onRowClick"
       >
         <slot />
         <template #empty>
@@ -85,6 +106,33 @@ const loadError = computed(() =>
 </template>
 
 <style scoped lang="scss">
+.table-card {
+  // Intestazione: sfondo leggermente diverso, testo piccolo in maiuscolo.
+  :deep(.p-datatable-thead > tr > th) {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background: var(--p-content-hover-background);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--p-text-muted-color);
+  }
+
+  :deep(.p-datatable-tbody > tr > td) {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+
+  :deep(.p-datatable-tbody > tr) {
+    transition: background-color 0.15s ease;
+  }
+
+  &.clickable :deep(.p-datatable-tbody > tr) {
+    cursor: pointer;
+  }
+}
+
 .app-data-table {
   display: flex;
   flex-direction: column;

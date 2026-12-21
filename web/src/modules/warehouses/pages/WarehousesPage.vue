@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { useConfirm } from 'primevue/useconfirm'
-import { useToast } from 'primevue/usetoast'
 import Button from 'primevue/button'
 import Column from 'primevue/column'
 import IconField from 'primevue/iconfield'
@@ -10,32 +9,35 @@ import InputIcon from 'primevue/inputicon'
 import InputText from 'primevue/inputtext'
 import Select from 'primevue/select'
 
-import { errorMessage } from '@/core/http/errorMessage'
 import AppDataTable from '@/shared/components/AppDataTable.vue'
 import PageHeader from '@/shared/components/PageHeader.vue'
+import RowActionsMenu from '@/shared/components/RowActionsMenu.vue'
 import StatusTag from '@/shared/components/StatusTag.vue'
 import { useDebouncedFilter } from '@/shared/composables/useDebouncedFilter'
 import { useServerTable } from '@/shared/composables/useServerTable'
 import { warehousesApi } from '../api/warehousesApi'
-import WarehouseFormDialog from '../components/WarehouseFormDialog.vue'
+import { useWarehouseActions } from '../composables/useWarehouseActions'
 import type { Warehouse } from '../types/warehouses'
 
 /**
  * Pagina "Magazzini" (solo admin).
  *
  * Elenco paginato lato server con ricerca (codice, nome, città), filtro per stato
- * e ordinamento per codice, nome e città; creazione e modifica in una finestra;
- * attivazione e disattivazione con conferma. Un magazzino con utenti attivi non si
- * disattiva: il back-end risponde 409 e il messaggio lo spiega.
+ * e ordinamento per codice, nome e città. Il clic su una riga apre il dettaglio;
+ * il menu a tre pallini offre dettaglio, modifica e attivazione/disattivazione.
+ * La creazione avviene in una pagina dedicata.
  */
-const { t, te } = useI18n()
-const toast = useToast()
-const confirm = useConfirm()
+const { t } = useI18n()
+const router = useRouter()
 
 const table = useServerTable<Warehouse>({
   fetch: warehousesApi.list,
   filterKeys: ['search', 'is_active'],
 })
+
+const actions = useWarehouseActions((warehouse) =>
+  table.replaceRow((row) => row.id === warehouse.id, warehouse),
+)
 
 /** Ricerca: il filtro parte dopo una breve pausa nella digitazione. */
 const search = useDebouncedFilter(table, 'search')
@@ -48,63 +50,20 @@ const statusOptions = [
   { label: t('common.status.inactive'), value: '0' },
 ]
 
-const dialogVisible = ref(false)
-const editing = ref<Warehouse | null>(null)
-const busyId = ref<number | null>(null)
-
-function openCreate(): void {
-  editing.value = null
-  dialogVisible.value = true
-}
-
-function openEdit(warehouse: Warehouse): void {
-  editing.value = warehouse
-  dialogVisible.value = true
-}
-
-/** Dopo il salvataggio: un nuovo magazzino ricarica l'elenco, una modifica aggiorna la riga. */
-function onSaved(warehouse: Warehouse): void {
-  if (editing.value) {
-    table.replaceRow((row) => row.id === warehouse.id, warehouse)
-    toast.add({ severity: 'success', summary: t('warehouses.updated'), life: 3000 })
-  } else {
-    table.reload()
-    toast.add({ severity: 'success', summary: t('warehouses.created'), life: 3000 })
+/** Pagina di dettaglio di un magazzino; con edit si apre in modalità modifica. */
+function detailRoute(warehouse: Warehouse, edit = false) {
+  return {
+    name: 'warehouse-detail',
+    params: { id: warehouse.id },
+    query: edit ? { edit: '1' } : {},
   }
 }
 
-/** Attiva o disattiva un magazzino; la disattivazione chiede conferma. */
-function toggleActive(warehouse: Warehouse): void {
-  const run = async () => {
-    busyId.value = warehouse.id
-    try {
-      const updated = warehouse.is_active
-        ? await warehousesApi.deactivate(warehouse.id)
-        : await warehousesApi.activate(warehouse.id)
-      table.replaceRow((row) => row.id === updated.id, updated)
-      toast.add({
-        severity: 'success',
-        summary: updated.is_active ? t('warehouses.activated') : t('warehouses.deactivated'),
-        life: 3000,
-      })
-    } catch (e) {
-      toast.add({ severity: 'error', summary: errorMessage(e, t, te), life: 6000 })
-    } finally {
-      busyId.value = null
-    }
-  }
-
-  if (!warehouse.is_active) {
-    run()
-    return
-  }
-  confirm.require({
-    header: t('warehouses.confirmDeactivate.title'),
-    message: t('warehouses.confirmDeactivate.message', { name: warehouse.name }),
-    icon: 'pi pi-exclamation-triangle',
-    acceptProps: { label: t('common.actions.deactivate'), severity: 'danger' },
-    rejectProps: { label: t('common.actions.cancel'), severity: 'secondary', variant: 'outlined' },
-    accept: run,
+/** Voci del menu a tre pallini di una riga. */
+function rowMenu(warehouse: Warehouse) {
+  return actions.menuItems(warehouse, {
+    open: () => router.push(detailRoute(warehouse)),
+    edit: () => router.push(detailRoute(warehouse, true)),
   })
 }
 </script>
@@ -113,7 +72,11 @@ function toggleActive(warehouse: Warehouse): void {
   <div class="warehouses-page">
     <PageHeader :title="t('warehouses.title')" :subtitle="t('warehouses.subtitle')">
       <template #actions>
-        <Button :label="t('warehouses.new')" icon="pi pi-plus" @click="openCreate" />
+        <Button
+          :label="t('warehouses.new')"
+          icon="pi pi-plus"
+          @click="router.push({ name: 'warehouse-create' })"
+        />
       </template>
     </PageHeader>
 
@@ -139,13 +102,26 @@ function toggleActive(warehouse: Warehouse): void {
       />
     </div>
 
-    <AppDataTable :table="table" :skeleton-columns="5">
+    <AppDataTable
+      :table="table"
+      :skeleton-columns="5"
+      :row-to="(warehouse: Warehouse) => detailRoute(warehouse)"
+    >
       <Column field="code" :header="t('warehouses.fields.code')" sortable>
         <template #body="{ data }">
-          <span class="code">{{ data.code }}</span>
+          <span class="app-code">{{ data.code }}</span>
         </template>
       </Column>
-      <Column field="name" :header="t('warehouses.fields.name')" sortable />
+      <Column field="name" :header="t('warehouses.fields.name')" sortable>
+        <template #body="{ data }">
+          <div class="warehouse">
+            <span class="app-icon-badge app-icon-badge--sm" aria-hidden="true">
+              <i class="pi pi-building" />
+            </span>
+            <RouterLink :to="detailRoute(data)" class="warehouse-name">{{ data.name }}</RouterLink>
+          </div>
+        </template>
+      </Column>
       <Column field="city" :header="t('warehouses.fields.city')" sortable>
         <template #body="{ data }">
           <div class="place">
@@ -159,38 +135,12 @@ function toggleActive(warehouse: Warehouse): void {
           <StatusTag :active="data.is_active" />
         </template>
       </Column>
-      <Column :header="t('common.table.actions')" class="actions-column">
+      <Column class="actions-column">
         <template #body="{ data }">
-          <div class="row-actions">
-            <Button
-              v-tooltip.top="t('common.actions.edit')"
-              icon="pi pi-pencil"
-              :aria-label="t('common.actions.edit')"
-              severity="secondary"
-              variant="text"
-              rounded
-              @click="openEdit(data)"
-            />
-            <Button
-              v-tooltip.top="
-                data.is_active ? t('common.actions.deactivate') : t('common.actions.activate')
-              "
-              :icon="data.is_active ? 'pi pi-ban' : 'pi pi-replay'"
-              :aria-label="
-                data.is_active ? t('common.actions.deactivate') : t('common.actions.activate')
-              "
-              :severity="data.is_active ? 'danger' : 'success'"
-              variant="text"
-              rounded
-              :loading="busyId === data.id"
-              @click="toggleActive(data)"
-            />
-          </div>
+          <RowActionsMenu :items="rowMenu(data)" />
         </template>
       </Column>
     </AppDataTable>
-
-    <WarehouseFormDialog v-model:visible="dialogVisible" :warehouse="editing" @saved="onSaved" />
   </div>
 </template>
 
@@ -216,9 +166,21 @@ function toggleActive(warehouse: Warehouse): void {
   }
 }
 
-.code {
-  font-weight: 600;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+.warehouse {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &-name {
+    font-weight: 600;
+    color: var(--p-text-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--p-primary-color);
+      text-decoration: underline;
+    }
+  }
 }
 
 .place {
@@ -227,15 +189,8 @@ function toggleActive(warehouse: Warehouse): void {
   gap: 0.125rem;
 }
 
-.row-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.25rem;
-}
-
 :deep(.actions-column) {
   width: 1%;
-  white-space: nowrap;
   text-align: right;
 }
 </style>

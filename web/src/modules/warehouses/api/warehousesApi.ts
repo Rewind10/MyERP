@@ -29,6 +29,12 @@ export const warehousesApi = {
     return page.data
   },
 
+  /** GET /warehouses/{id} */
+  async get(id: number): Promise<Warehouse> {
+    const { data } = await http.get<{ data: Warehouse }>(`/warehouses/${id}`)
+    return data.data
+  },
+
   /** POST /warehouses */
   async create(payload: WarehousePayload): Promise<Warehouse> {
     const { data } = await http.post<{ data: Warehouse }>('/warehouses', payload)

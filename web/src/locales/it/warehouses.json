@@ -9,12 +9,14 @@
     "address": "Indirizzo",
     "city": "Città",
     "province": "Provincia",
-    "status": "Stato"
+    "status": "Stato",
+    "createdAt": "Creato il"
   },
   "form": {
     "createTitle": "Nuovo magazzino",
     "editTitle": "Modifica magazzino",
-    "codeHint": "Lettere maiuscole, numeri e trattini (es. MAG-MI)."
+    "codeHint": "Lettere maiuscole, numeri e trattini (es. MAG-MI).",
+    "createSubtitle": "Inserisci i dati del nuovo magazzino."
   },
   "created": "Magazzino creato.",
   "updated": "Magazzino aggiornato.",
@@ -23,5 +25,11 @@
   "confirmDeactivate": {
     "title": "Disattivare il magazzino?",
     "message": "{name} non sarà più assegnabile a nuovi utenti. Potrai riattivarlo in qualsiasi momento."
+  },
+  "detail": {
+    "title": "Dettaglio magazzino",
+    "notFound": "Il magazzino richiesto non esiste.",
+    "backToList": "Torna all'elenco dei magazzini",
+    "loadError": "Impossibile caricare il magazzino."
   }
 }

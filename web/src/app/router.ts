@@ -6,6 +6,7 @@ import { settingsRoutes } from '@/modules/settings/routes'
 import { usersRoutes } from '@/modules/users/routes'
 import { warehousesRoutes } from '@/modules/warehouses/routes'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
+import { setPageTitle } from '@/core/navigation/pageTitle'
 
 /**
  * Router dell'applicazione: unisce le rotte dei moduli e applica un'unica guardia.
@@ -52,4 +53,13 @@ router.beforeEach(async (to) => {
   }
 
   return true
+})
+
+// Il titolo dinamico del percorso appartiene alla pagina che lo ha impostato:
+// a ogni cambio di pagina si azzera e la nuova pagina, se serve, imposta il proprio.
+// Si confronta il percorso senza query: filtri e modalità di modifica non cambiano pagina.
+router.afterEach((to, from) => {
+  if (to.path !== from.path) {
+    setPageTitle(null)
+  }
 })

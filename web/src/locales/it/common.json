@@ -86,7 +86,9 @@
     "activate": "Attiva",
     "deactivate": "Disattiva",
     "confirm": "Conferma",
-    "search": "Cerca"
+    "search": "Cerca",
+    "more": "Altre azioni",
+    "open": "Apri dettaglio"
   },
   "table": {
     "report": "{first}–{last} di {total}",
@@ -97,5 +99,8 @@
   "form": {
     "required": "Campo obbligatorio",
     "saveError": "Impossibile salvare i dati."
+  },
+  "detail": {
+    "general": "Dati generali"
   }
 }

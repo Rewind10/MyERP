@@ -97,6 +97,10 @@ Fatto nel passo 1:
   password temporanea), barra superiore con nome, ruolo ed email, menu "Anagrafiche",
   PrimeVue in italiano con `primelocale`.
 
+- Correzioni 3a (dopo il commit): stile delle tabelle, azioni di riga nel menu a tre pallini,
+  pagine di dettaglio con schede e modifica nella pagina, creazione in pagina dedicata.
+  Regola dei commit: da qui in poi commit separati per `api` e `web`.
+
 Prossime attività:
 1. Verifica di 3a-2 (installazione di `primelocale`, test, type-check, lint, prova nel browser).
 2. 3b: articoli, categorie, unità di misura, assegnazioni con giacenza massima.
