@@ -15,7 +15,7 @@ export interface ErpModule {
 export const erpModules: ErpModule[] = [
   { key: 'auth', icon: 'pi pi-lock', available: true },
   { key: 'settings', icon: 'pi pi-cog', available: true },
-  { key: 'registry', icon: 'pi pi-address-book', available: false },
+  { key: 'registry', icon: 'pi pi-address-book', available: true },
   { key: 'stock', icon: 'pi pi-box', available: false },
   { key: 'replenishment', icon: 'pi pi-truck', available: false },
   { key: 'fulfillment', icon: 'pi pi-send', available: false },
