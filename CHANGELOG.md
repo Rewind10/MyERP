@@ -9,9 +9,13 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
-## [Non rilasciato] – passo 3a
+## [Non rilasciato] – passi 3a e 3b
 
 ### Aggiunto
+- Catalogo (API, solo admin): categorie, unità di misura con i decimali ammessi, articoli con
+  codice a barre EAN-13 verificato, assegnazione degli articoli agli agent con la giacenza
+  massima (`/api/v1/categories`, `/units`, `/articles`, `/article-assignments`); l'agent legge
+  i propri articoli da `/api/v1/me/articles`. Dati demo: catalogo generico di 40 articoli.
 - Gestione utenti (`/api/v1/users`, pagina "Utenti"): su gestisce gli admin, admin gestisce
   agent e operator. Ricerca, filtri, ordinamenti, creazione e modifica, attivazione e
   disattivazione (chiude le sessioni), password temporanea mostrata una sola volta.

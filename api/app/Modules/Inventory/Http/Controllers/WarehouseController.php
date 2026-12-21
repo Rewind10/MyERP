@@ -2,6 +2,7 @@
 
 namespace App\Modules\Inventory\Http\Controllers;
 
+use App\Core\Database\Like;
 use App\Core\Http\PerPage;
 use App\Modules\Identity\Contracts\UserDirectory;
 use App\Modules\Inventory\Exceptions\WarehouseInUseException;
@@ -34,7 +35,7 @@ class WarehouseController
         $warehouses = QueryBuilder::for(Warehouse::class)
             ->allowedFilters(
                 AllowedFilter::callback('search', function (Builder $query, mixed $value) {
-                    $term = '%'.str_replace(['%', '_'], ['\%', '\_'], (string) $value).'%';
+                    $term = Like::contains($value);
                     $query->where(fn (Builder $q) => $q
                         ->where('code', 'like', $term)
                         ->orWhere('name', 'like', $term)

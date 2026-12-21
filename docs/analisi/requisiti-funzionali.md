@@ -28,7 +28,8 @@ con due flussi di ordine: il **rifornimento** (agent → sede) e il **prelievo**
 | Funzione | su | admin | agent | operator |
 | --- | --- | --- | --- | --- |
 | Impostazioni di sistema | ✓ | – | – | – |
-| Utenti, magazzini, articoli | ✓ | ✓ | – | – |
+| Utenti | gestisce gli admin | gestisce agent e operator | – | – |
+| Magazzini, articoli, categorie, unità di misura | – | ✓ | – | – |
 | Carico stock centrale | – | ✓ | – | – |
 | Assegnazione articoli e quantità massima agli agent | – | ✓ | – | – |
 | Customer | – | vede tutti | crea / vede i propri | – |
@@ -56,8 +57,17 @@ con due flussi di ordine: il **rifornimento** (agent → sede) e il **prelievo**
 - Un agent vede **solo la propria** giacenza.
 - Un operator è assegnato a **un solo magazzino**.
 
+### Articoli
+- Ogni articolo ha codice univoco, nome, descrizione, categoria (un solo livello), unità di misura
+  e codice a barre EAN-13 facoltativo (verificato con la cifra di controllo). Niente prezzi.
+- L'unità di misura stabilisce i decimali ammessi nelle quantità (0 per i pezzi, 3 per i chilogrammi);
+  i decimali di un'unità già usata non si possono cambiare, e nemmeno l'unità di un articolo già assegnato.
+- Categorie e unità disattivate restano sugli articoli che le usano ma non sono proponibili per i nuovi.
+
 ### Articoli assegnati
-- L'admin assegna a ogni agent gli articoli ordinabili e, per ciascuno, la **giacenza massima**.
+- L'admin assegna a ogni agent gli articoli ordinabili e, per ciascuno, la **giacenza massima**
+  (un agent alla volta: l'assegnazione multipla non è prevista nella demo).
+- Si assegnano solo articoli attivi ad agent attivi; l'agent vede i propri articoli con il massimo.
 - Limite: `giacenza + in transito + ordini inviati/accettati + quantità richiesta ≤ massimo assegnato`.
   Il controllo avviene all'invio dell'ordine e di nuovo all'accettazione.
 - Un articolo rimosso dall'assegnazione non è più ordinabile, ma la giacenza residua resta prelevabile.

@@ -81,6 +81,35 @@ Esempio di elenco: `GET /warehouses?filter[is_active]=1&sort=-name&page=2&per_pa
 → `{ "data": [...], "links": {...}, "meta": { "current_page", "per_page", "total", "last_page", ... } }`.
 `per_page` è limitato a 100 (`config/myerp.php`).
 
+## Catalogo (modulo Catalog)
+
+Permesso `manage-catalog` (solo `admin`), salvo `/me/articles` (permesso `view-own-articles`, solo `agent`).
+Categorie, unità di misura e articoli non si eliminano: si disattivano.
+
+| Metodo | Percorso | Descrizione | Stato |
+| --- | --- | --- | --- |
+| GET | `/categories` | Elenco con numero di articoli. Filtri: `search`, `is_active`. Ordinamenti: `name`, `articles_count` | Implementato |
+| POST | `/categories` | Creazione (`name` univoco, `description`) (201) | Implementato |
+| PUT | `/categories/{id}` | Modifica | Implementato |
+| POST | `/categories/{id}/activate`, `/deactivate` | Attivazione e disattivazione | Implementato |
+| GET | `/units` | Elenco con numero di articoli. Filtri: `search`, `is_active`. Ordinamenti: `code`, `name` | Implementato |
+| POST | `/units` | Creazione (`code` univoco, `name`, `decimals` da 0 a 3) (201) | Implementato |
+| PUT | `/units/{id}` | Modifica; `decimals` non modificabile se l'unità è usata da un articolo (422) | Implementato |
+| POST | `/units/{id}/activate`, `/deactivate` | Attivazione e disattivazione | Implementato |
+| GET | `/articles` | Elenco con numero di agent assegnati. Filtri: `search` (codice, nome, EAN), `category_id`, `unit_id`, `is_active`. Ordinamenti: `sku`, `name`, `assignments_count`, `created_at` | Implementato |
+| POST | `/articles` | Creazione (`sku`, `name`, `description`, `category_id`, `unit_id`, `barcode` EAN-13 facoltativo) (201) | Implementato |
+| GET | `/articles/{id}` | Dettaglio | Implementato |
+| PUT | `/articles/{id}` | Modifica; `unit_id` non modificabile se l'articolo è assegnato (422) | Implementato |
+| POST | `/articles/{id}/activate`, `/deactivate` | Attivazione e disattivazione | Implementato |
+| GET | `/article-assignments` | Assegnazioni con articolo, agent e magazzino. Filtri: `article_id`, `agent_id`, `search`. Ordinamenti: `article`, `max_stock`, `updated_at` | Implementato |
+| POST | `/article-assignments` | Assegnazione (`article_id` attivo, `agent_id` agent attivo, `max_stock`) (201) | Implementato |
+| PUT | `/article-assignments/{id}` | Modifica di `max_stock` | Implementato |
+| DELETE | `/article-assignments/{id}` | Rimozione (204) | Implementato |
+| GET | `/me/articles` | Articoli assegnati all'agent autenticato (stessi filtri e ordinamenti) | Implementato |
+
+`max_stock` è maggiore di zero, con al più i decimali dell'unità di misura dell'articolo; nelle
+risposte è una stringa con tre decimali (`"50.000"`) per non perdere precisione.
+
 ## Impostazioni (Core)
 
 | Metodo | Percorso | Ruoli | Descrizione | Stato |

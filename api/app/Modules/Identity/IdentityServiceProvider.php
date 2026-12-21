@@ -42,5 +42,11 @@ class IdentityServiceProvider extends ModuleServiceProvider
 
         // Anagrafica dei magazzini: admin (sede centrale).
         Gate::define('manage-warehouses', fn (User $user) => $user->hasRole(UserRole::Admin));
+
+        // Catalogo (articoli, categorie, unità di misura, assegnazioni): admin.
+        Gate::define('manage-catalog', fn (User $user) => $user->hasRole(UserRole::Admin));
+
+        // Articoli assegnati a sé stessi (con la giacenza massima): agent.
+        Gate::define('view-own-articles', fn (User $user) => $user->hasRole(UserRole::Agent));
     }
 }

@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Modules\Catalog\Http\Resources;
+
+use App\Modules\Catalog\Models\ArticleAssignment;
+use App\Modules\Identity\Data\AgentSummary;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * Rappresentazione di un'assegnazione: articolo (con unità di misura), agent
+ * (con il suo magazzino) e giacenza massima.
+ *
+ * I dati dell'agent appartengono al modulo Identity e il nome del magazzino al modulo
+ * Inventory: non si leggono qui (sarebbero query per ogni riga), li fornisce chi crea
+ * la risorsa con withAgent() — ArticleAssignmentCollection per gli elenchi.
+ *
+ * @mixin ArticleAssignment
+ */
+class ArticleAssignmentResource extends JsonResource
+{
+    private ?AgentSummary $agent = null;
+
+    private ?string $warehouseName = null;
+
+    /**
+     * Imposta i dati dell'agent e il nome del suo magazzino.
+     */
+    public function withAgent(?AgentSummary $agent, ?string $warehouseName): static
+    {
+        $this->agent = $agent;
+        $this->warehouseName = $warehouseName;
+
+        return $this;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $article = $this->article;
+
+        return [
+            'id' => $this->id,
+            'article' => [
+                'id' => $article->id,
+                'sku' => $article->sku,
+                'name' => $article->name,
+                'is_active' => $article->is_active,
+                'category' => $article->category->name,
+                'unit' => ['code' => $article->unit->code, 'decimals' => $article->unit->decimals],
+            ],
+            'agent' => [
+                'id' => $this->agent_id,
+                'name' => $this->agent?->name,
+                'is_active' => $this->agent?->isActive,
+                'warehouse' => $this->agent?->warehouseId !== null
+                    ? ['id' => $this->agent->warehouseId, 'name' => $this->warehouseName]
+                    : null,
+            ],
+            'max_stock' => $this->max_stock,
+            'updated_at' => $this->updated_at?->toIso8601String(),
+        ];
+    }
+}

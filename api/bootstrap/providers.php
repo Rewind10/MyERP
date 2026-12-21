@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Providers\CoreServiceProvider;
+use App\Modules\Catalog\CatalogServiceProvider;
 use App\Modules\Identity\IdentityServiceProvider;
 use App\Modules\Inventory\InventoryServiceProvider;
 use App\Providers\AppServiceProvider;
@@ -14,4 +15,5 @@ return [
     CoreServiceProvider::class,
     IdentityServiceProvider::class,
     InventoryServiceProvider::class,
+    CatalogServiceProvider::class,
 ];

@@ -11,7 +11,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 0 | Documentazione iniziale, ADR, README, primo commit | Completato |
 | 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | Completato (0.1.0) |
 | 2 | Endpoint e sezione "Impostazioni" per il `su` | Completato (0.2.0) |
-| 3 | Anagrafiche: utenti, magazzini, articoli, customer | In corso (3a scritto, in verifica) |
+| 3 | Anagrafiche: utenti, magazzini, articoli, customer | In corso (3a fatto, 3b in corso) |
 | 4 | Stock e movimenti di magazzino | Da fare |
 | 5 | Ordini di rifornimento | Da fare |
 | 6 | Ordini di prelievo | Da fare |
@@ -101,9 +101,19 @@ Fatto nel passo 1:
   pagine di dettaglio con schede e modifica nella pagina, creazione in pagina dedicata.
   Regola dei commit: da qui in poi commit separati per `api` e `web`.
 
+- 3a verificato e committato.
+- 3b approvato (2026-12-22): modulo `Catalog` (categorie su un livello, unità di misura gestibili
+  con decimali bloccati se usate, articoli con EAN-13 facoltativo, assegnazioni agli agent con
+  giacenza massima, un agent alla volta), solo admin; l'agent vede i propri articoli.
+  Categorie e unità in finestra, articoli con pagina di dettaglio. Catalogo demo generico.
+- 3b-1 API scritte (modulo Catalog, contratti `UserDirectory` estesi, test).
+
 Prossime attività:
-1. Verifica di 3a-2 (installazione di `primelocale`, test, type-check, lint, prova nel browser).
-2. 3b: articoli, categorie, unità di misura, assegnazioni con giacenza massima.
+1. Verifica di 3b-1 (`migrate:fresh --seed`, test, Larastan, Pint) e commit `api`.
+2. 3b-2 front-end: Articoli (elenco, dettaglio con schede Dati generali e Assegnazioni),
+   Categorie e Unità di misura in finestra, scheda "Articoli assegnati" nel dettaglio agent,
+   pagina "I miei articoli" per l'agent; commit `web`.
+3. 3c: customer.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

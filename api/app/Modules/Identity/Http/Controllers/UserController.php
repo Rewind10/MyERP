@@ -2,6 +2,7 @@
 
 namespace App\Modules\Identity\Http\Controllers;
 
+use App\Core\Database\Like;
 use App\Core\Http\PerPage;
 use App\Modules\Identity\Actions\CreateUser;
 use App\Modules\Identity\Actions\ResetUserPassword;
@@ -50,7 +51,7 @@ class UserController
         $users = QueryBuilder::for(User::query()->whereIn('role_id', $roleIds))
             ->allowedFilters(
                 AllowedFilter::callback('search', function (Builder $query, mixed $value) {
-                    $term = '%'.str_replace(['%', '_'], ['\%', '\_'], (string) $value).'%';
+                    $term = Like::contains($value);
                     $query->where(fn (Builder $q) => $q
                         ->where('email', 'like', $term)
                         ->orWhereHas('profile', fn (Builder $p) => $p
