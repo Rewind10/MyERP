@@ -110,6 +110,27 @@ Categorie, unità di misura e articoli non si eliminano: si disattivano.
 `max_stock` è maggiore di zero, con al più i decimali dell'unità di misura dell'articolo; nelle
 risposte è una stringa con tre decimali (`"50.000"`) per non perdere precisione.
 
+## Customer (modulo Customers)
+
+Permessi: `view-customers` (admin e agent), `create-customers` (agent), `manage-customers` (admin).
+L'admin vede tutti i customer, l'agent solo quelli a cui è associato: un customer non visibile
+risponde 404. I customer non si eliminano: si disattivano (solo admin).
+
+| Metodo | Percorso | Ruoli | Descrizione | Stato |
+| --- | --- | --- | --- | --- |
+| GET | `/customers` | admin, agent | Elenco con numero di agent associati. Filtri: `search` (ragione sociale, P.IVA, città), `is_active`, `agent_id`. Ordinamenti: `business_name`, `city`, `agents_count`, `created_at` | Implementato |
+| POST | `/customers` | agent | Creazione; l'agent ne diventa l'agent associato (201) | Implementato |
+| GET | `/customers/{id}` | admin, agent | Dettaglio; per l'admin con gli agent associati (`agents`, con il magazzino) | Implementato |
+| PUT | `/customers/{id}` | admin, agent associato | Modifica | Implementato |
+| POST | `/customers/{id}/activate`, `/deactivate` | admin | Attivazione e disattivazione | Implementato |
+| POST | `/customers/{id}/agents` | admin | Associa un agent attivo (`agent_id`) | Implementato |
+| DELETE | `/customers/{id}/agents/{agentId}` | admin | Rimuove un'associazione; il customer può restare senza agent (204) | Implementato |
+
+Corpo di creazione/modifica: `business_name`, `vat_number` (partita IVA italiana con cifra di
+controllo; spazi e prefisso `IT` vengono tolti), `address`, `postal_code` (5 cifre), `city`,
+`province` (2 lettere), `email`, `phone`, `notes` (facoltativi). Una partita IVA già presente
+è rifiutata (422) con un messaggio che non rivela il customer esistente.
+
 ## Impostazioni (Core)
 
 | Metodo | Percorso | Ruoli | Descrizione | Stato |

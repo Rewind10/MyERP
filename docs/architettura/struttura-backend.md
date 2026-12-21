@@ -76,8 +76,8 @@ Route → Middleware (auth, ruolo) → Controller → Form Request (validazione)
 | --- | --- | --- | --- |
 | `Core\Settings\Contracts\Settings` | Core | tutti | Impostazioni di sistema |
 | `Inventory\Contracts\WarehouseDirectory` | Inventory | Identity | Magazzino attivo, nomi per id |
-| `Identity\Contracts\UserDirectory` | Identity | Inventory, Catalog | Utenti attivi in un magazzino, agent attivi, dati essenziali degli agent per id (`AgentSummary`) |
-| `Inventory\Contracts\WarehouseDirectory` | Inventory | Catalog | Nomi dei magazzini degli agent nelle assegnazioni |
+| `Identity\Contracts\UserDirectory` | Identity | Inventory, Catalog, Customers | Utenti attivi in un magazzino, agent attivi, dati essenziali degli agent per id (`AgentSummary`) |
+| `Inventory\Contracts\WarehouseDirectory` | Inventory | Catalog, Customers | Nomi dei magazzini degli agent (assegnazioni, agent dei customer) |
 
 Le chiavi esterne tra tabelle di moduli diversi (es. `user_profiles.warehouse_id`,
 `article_assignments.agent_id`) garantiscono
@@ -107,4 +107,5 @@ usano `Core\Database\Like::contains()`, che rende letterali i caratteri jolly di
 | Identity – utenti, ruoli, autenticazione | Completato |
 | Identity – ruoli in tabella, account/profilo separati, password temporanea, gestione utenti | Completato |
 | Inventory – magazzini | Completato |
-| Catalog – categorie, unità di misura, articoli, assegnazioni agli agent | Completato (in verifica) |
+| Catalog – categorie, unità di misura, articoli, assegnazioni agli agent | Completato |
+| Customers – customer, partita IVA, associazione agli agent | Completato (in verifica) |

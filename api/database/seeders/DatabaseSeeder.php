@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Modules\Catalog\Database\Seeders\CatalogSeeder;
+use App\Modules\Customers\Database\Seeders\CustomersSeeder;
 use App\Modules\Identity\Database\Seeders\IdentitySeeder;
 use App\Modules\Inventory\Database\Seeders\InventorySeeder;
 use Illuminate\Database\Seeder;
@@ -10,7 +11,7 @@ use Illuminate\Database\Seeder;
 /**
  * Seeder principale: richiama i seeder dei moduli nell'ordine corretto
  * (i magazzini prima degli utenti, che vi vengono assegnati; il catalogo dopo gli utenti,
- * perché gli articoli vengono assegnati agli agent).
+ * perché gli articoli vengono assegnati agli agent; lo stesso vale per i customer).
  */
 class DatabaseSeeder extends Seeder
 {
@@ -23,6 +24,7 @@ class DatabaseSeeder extends Seeder
             InventorySeeder::class,
             IdentitySeeder::class,
             CatalogSeeder::class,
+            CustomersSeeder::class,
         ]);
     }
 }

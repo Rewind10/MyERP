@@ -112,9 +112,17 @@ Fatto nel passo 1:
   Codice comune estratto: `resourceApi`, `useActivation`, `useDialogRegistry`,
   `useStatusFilter`, `useQuantity`, classi `app-page`, `app-filters`, `app-form-grid`…
 
+- 3b-2 verificato e committato.
+- 3c approvato (2026-12-22): customer creati solo dall'agent, un indirizzo di spedizione,
+  email/telefono/note facoltativi, niente codice fiscale; disattivazione solo admin;
+  un customer può restare senza agent (lo riassegna l'admin).
+- 3c-1 API scritte (modulo Customers, `PartitaIva`, test).
+
 Prossime attività:
-1. Verifica di 3b-2 (test, type-check, lint, prova nel browser) e commit `web`.
-2. 3c: customer.
+1. Verifica di 3c-1 e commit `api`.
+2. 3c-2 front-end: Customer (elenco, creazione, dettaglio con schede Dati generali e Agent
+   associati) e commit `web`.
+3. Chiusura del passo 3: versione 0.3.0 di api e web, CHANGELOG, roadmap, moduli della dashboard.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

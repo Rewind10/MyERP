@@ -73,10 +73,14 @@ con due flussi di ordine: il **rifornimento** (agent → sede) e il **prelievo**
 - Un articolo rimosso dall'assegnazione non è più ordinabile, ma la giacenza residua resta prelevabile.
 
 ### Customer
-- Creati dall'agent, che ne diventa automaticamente associato. Relazione molti-a-molti con gli agent.
-- Dati minimi: ragione sociale, P.IVA, indirizzo di spedizione.
-- La P.IVA è **unica**: un inserimento con P.IVA già presente è rifiutato con errore di duplicato.
-- L'associazione di ulteriori agent a un customer esistente è gestita dall'admin.
+- Creati dall'agent (solo da lui), che ne diventa automaticamente associato. Relazione molti-a-molti con gli agent.
+- Dati: ragione sociale, P.IVA, indirizzo di spedizione (via, CAP, città, provincia); email, telefono
+  e note facoltativi. Un solo indirizzo di spedizione e niente codice fiscale nella demo.
+- La P.IVA è **unica** e verificata con la cifra di controllo: un inserimento con P.IVA già presente
+  è rifiutato con errore di duplicato, senza rivelare il customer esistente.
+- L'agent vede e modifica solo i propri customer; l'admin li vede tutti.
+- L'associazione di ulteriori agent e la rimozione sono gestite dall'admin; un customer può restare
+  senza agent, in attesa che l'admin lo riassegni. Solo l'admin disattiva un customer.
 
 ## Ordini
 

@@ -46,6 +46,12 @@ class IdentityServiceProvider extends ModuleServiceProvider
         // Catalogo (articoli, categorie, unità di misura, assegnazioni): admin.
         Gate::define('manage-catalog', fn (User $user) => $user->hasRole(UserRole::Admin));
 
+        // Customer: l'admin li vede e gestisce tutti (disattivazione, agent associati);
+        // l'agent li crea e vede o modifica solo i propri.
+        Gate::define('view-customers', fn (User $user) => $user->hasRole(UserRole::Admin) || $user->hasRole(UserRole::Agent));
+        Gate::define('create-customers', fn (User $user) => $user->hasRole(UserRole::Agent));
+        Gate::define('manage-customers', fn (User $user) => $user->hasRole(UserRole::Admin));
+
         // Articoli assegnati a sé stessi (con la giacenza massima): agent.
         Gate::define('view-own-articles', fn (User $user) => $user->hasRole(UserRole::Agent));
     }

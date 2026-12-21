@@ -9,13 +9,17 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
-## [Non rilasciato] – passi 3a e 3b
+## [Non rilasciato] – passo 3
 
 ### Aggiunto
 - Catalogo (API, solo admin): categorie, unità di misura con i decimali ammessi, articoli con
   codice a barre EAN-13 verificato, assegnazione degli articoli agli agent con la giacenza
   massima (`/api/v1/categories`, `/units`, `/articles`, `/article-assignments`); l'agent legge
   i propri articoli da `/api/v1/me/articles`. Dati demo: catalogo generico di 40 articoli.
+- Customer (API): creati dall'agent, che ne diventa l'agent associato; partita IVA italiana
+  verificata e univoca (il duplicato non rivela il customer esistente); l'agent vede e modifica
+  solo i propri, l'admin tutti e gestisce disattivazione e agent associati (`/api/v1/customers`).
+  Dati demo: 30 customer, alcuni condivisi tra due agent.
 - Catalogo (interfaccia): pagina Articoli con dettaglio a schede (dati generali e assegnazioni
   agli agent), Categorie e Unità di misura gestite in finestra, scheda "Articoli assegnati" nel
   dettaglio di un agent, pagina "I miei articoli" per l'agent; menu "Catalogo".
