@@ -200,4 +200,4 @@ Regole:
 | users (Utenti: `su` e `admin`) | Completato |
 | warehouses (Magazzini: solo `admin`) | Completato |
 | catalog (Articoli, Categorie, Unità di misura, Assegnazioni: `admin`; I miei articoli: `agent`) | Completato |
-| customers (Customer: `agent` crea e vede i propri, `admin` vede tutti e gestisce stato e agent associati) | In verifica |
+| customers (Customer: `agent` crea e vede i propri, `admin` vede tutti e gestisce stato e agent associati) | Completato |

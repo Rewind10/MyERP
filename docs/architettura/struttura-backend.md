@@ -108,4 +108,4 @@ usano `Core\Database\Like::contains()`, che rende letterali i caratteri jolly di
 | Identity – ruoli in tabella, account/profilo separati, password temporanea, gestione utenti | Completato |
 | Inventory – magazzini | Completato |
 | Catalog – categorie, unità di misura, articoli, assegnazioni agli agent | Completato |
-| Customers – customer, partita IVA, associazione agli agent | Completato (in verifica) |
+| Customers – customer, partita IVA, associazione agli agent | Completato |

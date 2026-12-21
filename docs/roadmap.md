@@ -11,7 +11,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 0 | Documentazione iniziale, ADR, README, primo commit | Completato |
 | 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | Completato (0.1.0) |
 | 2 | Endpoint e sezione "Impostazioni" per il `su` | Completato (0.2.0) |
-| 3 | Anagrafiche: utenti, magazzini, articoli, customer | In corso (3a fatto, 3b in corso) |
+| 3 | Anagrafiche: utenti, magazzini, articoli, customer | Completato (0.3.0) |
 | 4 | Stock e movimenti di magazzino | Da fare |
 | 5 | Ordini di rifornimento | Da fare |
 | 6 | Ordini di prelievo | Da fare |
@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-21 (web 0.2.1, API 0.2.0: passi 1 e 2 completati).
+Ultimo aggiornamento: 2026-12-21 (web 0.3.0, API 0.3.0: passi 1, 2 e 3 completati).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -83,46 +83,27 @@ Fatto nel passo 1:
 - Web 0.2.1 (2026-12-21): stili in SCSS con classi `app-*` e componenti condivisi
   (AppLogo, UserAvatar, PageHeader, SectionCard); login immediato senza sessione (indicatore in localStorage).
 
-- Passo 3 approvato (2026-12-21), diviso in 3a (magazzini e utenti), 3b (articoli, categorie,
-  assegnazioni), 3c (customer). Decisioni: account e anagrafica separati (`roles`, `users`,
-  `user_profiles`), su gestisce admin e admin gestisce agent/operator, password temporanea
-  con cambio obbligatorio, solo disattivazione, P.IVA italiana con codice di controllo,
-  categorie e unità di misura, `spatie/laravel-query-builder` e `primelocale`.
-- 3a-1 back-end verificato: ruoli, profili, cambio password, gestione utenti e magazzini,
-  seeder demo; test, Larastan e Pint verdi. Nota: `spatie/laravel-query-builder` 7 vuole filtri
-  e ordinamenti come argomenti separati, non come array.
-- 3a-2 front-end scritto: `useServerTable` + `AppDataTable` (elenchi lazy con stato nell'URL),
-  `FormField` + `useFormErrors`, pagine Utenti e Magazzini con finestre di modifica,
-  password temporanea mostrata una volta, pagina "Cambia password" (obbligatoria con
-  password temporanea), barra superiore con nome, ruolo ed email, menu "Anagrafiche",
-  PrimeVue in italiano con `primelocale`.
-
-- Correzioni 3a (dopo il commit): stile delle tabelle, azioni di riga nel menu a tre pallini,
-  pagine di dettaglio con schede e modifica nella pagina, creazione in pagina dedicata.
-  Regola dei commit: da qui in poi commit separati per `api` e `web`.
-
-- 3a verificato e committato.
-- 3b approvato (2026-12-22): modulo `Catalog` (categorie su un livello, unità di misura gestibili
-  con decimali bloccati se usate, articoli con EAN-13 facoltativo, assegnazioni agli agent con
-  giacenza massima, un agent alla volta), solo admin; l'agent vede i propri articoli.
-  Categorie e unità in finestra, articoli con pagina di dettaglio. Catalogo demo generico.
-- 3b-1 API verificate e committate (modulo Catalog, contratti `UserDirectory` estesi, test).
-- 3b-2 front-end scritto: modulo `catalog` (Articoli con dettaglio a schede, Categorie e Unità
-  in finestra, pannello Assegnazioni riusato nel dettaglio agent, "I miei articoli").
-  Codice comune estratto: `resourceApi`, `useActivation`, `useDialogRegistry`,
-  `useStatusFilter`, `useQuantity`, classi `app-page`, `app-filters`, `app-form-grid`…
-
-- 3b-2 verificato e committato.
-- 3c approvato (2026-12-22): customer creati solo dall'agent, un indirizzo di spedizione,
-  email/telefono/note facoltativi, niente codice fiscale; disattivazione solo admin;
-  un customer può restare senza agent (lo riassegna l'admin).
-- 3c-1 API verificate (modulo Customers, `PartitaIva`, test).
-- 3c-2 front-end scritto: modulo `customers` (elenco, creazione per l'agent, dettaglio con
-  schede Dati generali e Agent associati per l'admin).
+- Passo 3 (0.3.0), in tre parti con commit separati per `api` e `web`:
+  - 3a utenti e magazzini: account (`users`, `roles`) separato dall'anagrafica (`user_profiles`),
+    su gestisce gli admin e admin gestisce agent/operator, password temporanea con cambio
+    obbligatorio (middleware `EnsurePasswordChanged`), solo disattivazione, modulo Inventory.
+  - 3b catalogo (modulo Catalog, solo admin): categorie, unità di misura con decimali bloccati se
+    usate, articoli con EAN-13 facoltativo, assegnazioni agli agent con giacenza massima nei
+    decimali dell'unità; l'agent vede "I miei articoli".
+  - 3c customer (modulo Customers): creati solo dall'agent, P.IVA italiana verificata e univoca
+    (il duplicato non rivela il customer esistente), visibilità ristretta per l'agent,
+    disattivazione e agent associati gestiti dall'admin, customer anche senza agent.
+  - Front-end: elenchi lazy con stato nell'URL (`useServerTable`, `AppDataTable`), righe cliccabili
+    e menu a tre pallini, pagine di dettaglio a schede con modifica nella pagina, creazione in
+    pagina dedicata, anagrafiche piccole in finestra. Codice comune: `resourceApi`,
+    `useActivation`, `useDetailPage`, `useDialogRegistry`, `useStatusFilter`, `useQuantity`,
+    classi globali `app-*`.
+  - Dati demo solo di fantasia (la demo è pubblica): vedi "Dati demo" nei requisiti.
+  - Note tecniche: `spatie/laravel-query-builder` 7 vuole filtri e ordinamenti come argomenti
+    separati; un ordinamento personalizzato va passato come oggetto anche a `defaultSort()`.
 
 Prossime attività:
-1. Verifica di 3c-2 e commit `web`.
-2. Chiusura del passo 3: versione 0.3.0 di api e web, CHANGELOG, roadmap, moduli della dashboard.
+1. Passo 4 – Stock e movimenti di magazzino: proposta da approvare prima di scrivere codice.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

@@ -9,7 +9,9 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
-## [Non rilasciato] – passo 3
+## [0.3.0] – 2026-12-21
+
+Passo 3: anagrafiche (utenti, magazzini, catalogo, customer). API e web alla 0.3.0.
 
 ### Aggiunto
 - Catalogo (API, solo admin): categorie, unità di misura con i decimali ammessi, articoli con
