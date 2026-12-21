@@ -10,7 +10,8 @@ Regole comuni (prefisso `/api/v1`, formato risposte ed errori): [ADR 0015](../ad
 | POST | `/auth/login` | pubblico | Login: restituisce l'access token e imposta il cookie del refresh token | Implementato |
 | POST | `/auth/refresh` | pubblico (cookie) | Ruota il refresh token e restituisce un nuovo access token | Implementato |
 | POST | `/auth/logout` | autenticato | Revoca l'access token e la famiglia di refresh token; elimina il cookie | Implementato |
-| GET | `/auth/me` | autenticato | Utente corrente con ruolo | Implementato |
+| GET | `/auth/me` | autenticato | Utente corrente con ruolo, profilo e magazzino | Implementato |
+| POST | `/auth/password` | autenticato | Cambio della propria password (`current_password`, `password`, `password_confirmation`) | Implementato |
 
 ### Dettaglio
 
@@ -41,6 +42,44 @@ Errore 401 `invalid_refresh_token` (cookie assente, scaduto o revocato; il riuso
 **`POST /auth/logout`** – header `Authorization: Bearer …`. Risposta 204, cookie eliminato.
 
 **`GET /auth/me`** – header `Authorization: Bearer …`. Risposta 200 `{ "data": { "id", "name", "email", "role" } }`.
+
+Con una password temporanea (`must_change_password: true`) tutte le API diverse da
+`/auth/me`, `/auth/password`, `/auth/refresh` e `/auth/logout` rispondono 403 `password_change_required`.
+
+## Utenti (modulo Identity)
+
+Permessi (UserPolicy): `su` gestisce gli `admin`; `admin` gestisce `agent` e `operator`.
+Nessuno gestisce un `su` né sé stesso. Gli utenti non si eliminano: si disattivano.
+
+| Metodo | Percorso | Descrizione | Stato |
+| --- | --- | --- | --- |
+| GET | `/users` | Elenco paginato. Filtri: `search`, `role`, `is_active`, `warehouse_id`. Ordinamenti: `name`, `email`, `created_at` | Implementato |
+| POST | `/users` | Creazione con password temporanea, restituita una sola volta in `meta.temporary_password` (201) | Implementato |
+| GET | `/users/{id}` | Dettaglio | Implementato |
+| PUT | `/users/{id}` | Modifica di account e profilo | Implementato |
+| POST | `/users/{id}/activate` | Attivazione | Implementato |
+| POST | `/users/{id}/deactivate` | Disattivazione e chiusura di tutte le sessioni | Implementato |
+| POST | `/users/{id}/reset-password` | Nuova password temporanea in `meta.temporary_password` | Implementato |
+
+Corpo di creazione/modifica: `first_name`, `last_name`, `email`, `role`, `warehouse_id`
+(obbligatorio per `agent` e `operator`, vietato per gli altri ruoli; magazzino attivo).
+
+## Magazzini (modulo Inventory)
+
+Permesso `manage-warehouses` (solo `admin`). I magazzini non si eliminano: si disattivano.
+
+| Metodo | Percorso | Descrizione | Stato |
+| --- | --- | --- | --- |
+| GET | `/warehouses` | Elenco paginato. Filtri: `search`, `is_active`, `city`. Ordinamenti: `code`, `name`, `city` | Implementato |
+| POST | `/warehouses` | Creazione (`code`, `name`, `address`, `city`, `province`) (201) | Implementato |
+| GET | `/warehouses/{id}` | Dettaglio | Implementato |
+| PUT | `/warehouses/{id}` | Modifica | Implementato |
+| POST | `/warehouses/{id}/activate` | Attivazione | Implementato |
+| POST | `/warehouses/{id}/deactivate` | Disattivazione; 409 `warehouse_in_use` se ha utenti attivi | Implementato |
+
+Esempio di elenco: `GET /warehouses?filter[is_active]=1&sort=-name&page=2&per_page=25`
+→ `{ "data": [...], "links": {...}, "meta": { "current_page", "per_page", "total", "last_page", ... } }`.
+`per_page` è limitato a 100 (`config/myerp.php`).
 
 ## Impostazioni (Core)
 

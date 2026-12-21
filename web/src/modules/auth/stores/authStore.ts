@@ -126,6 +126,20 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   /**
+   * Cambio della propria password. Con la password temporanea cambiata il back-end
+   * toglie il blocco (must_change_password) e l'utente aggiornato lo riflette.
+   *
+   * @throws ApiError 422 con gli errori per campo
+   */
+  async function changePassword(
+    currentPassword: string,
+    password: string,
+    confirmation: string,
+  ): Promise<void> {
+    user.value = await authApi.changePassword(currentPassword, password, confirmation)
+  }
+
+  /**
    * Prova a ripristinare la sessione al caricamento dell'applicazione.
    * Eseguita una sola volta: chiamate successive attendono la stessa operazione.
    * L'assenza di una sessione valida non è un errore: l'utente resta non autenticato.
@@ -155,6 +169,7 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     logout,
     refresh,
+    changePassword,
     initialize,
     clearSession,
   }

@@ -98,6 +98,16 @@ class TokenService
     }
 
     /**
+     * Chiude tutte le sessioni di un utente: elimina gli access token e revoca
+     * tutti i refresh token attivi (disattivazione o nuova password temporanea).
+     */
+    public function revokeAllForUser(User $user): void
+    {
+        $user->tokens()->delete();
+        $user->refreshTokens()->whereNull('revoked_at')->update(['revoked_at' => now()]);
+    }
+
+    /**
      * Revoca la famiglia a cui appartiene un refresh token in chiaro, se esiste.
      *
      * Usato al logout: un cookie assente o non valido non è un errore.

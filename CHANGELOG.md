@@ -9,6 +9,23 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [Non rilasciato] – passo 3a
+
+### Aggiunto
+- Gestione utenti (`/api/v1/users`, pagina "Utenti"): su gestisce gli admin, admin gestisce
+  agent e operator. Ricerca, filtri, ordinamenti, creazione e modifica, attivazione e
+  disattivazione (chiude le sessioni), password temporanea mostrata una sola volta.
+- Gestione magazzini (`/api/v1/warehouses`, pagina "Magazzini", solo admin); un magazzino
+  con utenti attivi non si disattiva.
+- Cambio password (`POST /api/v1/auth/password`), obbligatorio al primo accesso con una
+  password temporanea: fino ad allora le altre API rispondono 403.
+- Elenchi paginati lato server riutilizzabili (stato nell'URL) e campi di modulo con gli
+  errori di validazione del back-end; testi interni di PrimeVue in italiano.
+
+### Modificato
+- Utenti divisi in account (`users`, con `roles`) e anagrafica (`user_profiles`).
+- La barra superiore mostra nome e cognome, ruolo ed email.
+
 ## [web 0.2.1] – 2026-12-21
 
 ### Modificato

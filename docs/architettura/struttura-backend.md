@@ -70,6 +70,23 @@ Route → Middleware (auth, ruolo) → Controller → Form Request (validazione)
 | Larastan | `phpstan.neon` (livello 6) | `composer analyse` |
 | Pint | `pint.json` (preset laravel) | `composer lint` |
 
+## Contratti tra moduli
+
+| Contratto | Modulo | Usato da | Scopo |
+| --- | --- | --- | --- |
+| `Core\Settings\Contracts\Settings` | Core | tutti | Impostazioni di sistema |
+| `Inventory\Contracts\WarehouseDirectory` | Inventory | Identity | Magazzino attivo, nomi per id |
+| `Identity\Contracts\UserDirectory` | Identity | Inventory | Utenti attivi in un magazzino |
+
+Le chiavi esterne tra tabelle di moduli diversi (es. `user_profiles.warehouse_id`) garantiscono
+l'integrità nel database; nel codice la lettura passa sempre dal contratto.
+
+## Elenchi
+
+Filtri, ordinamenti e paginazione con `spatie/laravel-query-builder`: ogni controller dichiara
+i filtri (`allowedFilters`) e gli ordinamenti (`allowedSorts`) consentiti; qualsiasi altro
+parametro restituisce 400. `per_page` è limitato da `Core\Http\PerPage`.
+
 ## Convenzioni
 - Codice in inglese, commenti PHPDoc dettagliati in italiano su ogni classe e metodo.
 - Controller senza logica di dominio: tutto passa dalle Actions.
@@ -84,3 +101,5 @@ Route → Middleware (auth, ruolo) → Controller → Form Request (validazione)
 | Core – Settings, formato errori | Completato |
 | Core – endpoint delle impostazioni (permesso `manage-settings` definito in Identity) | Completato |
 | Identity – utenti, ruoli, autenticazione | Completato |
+| Identity – ruoli in tabella, account/profilo separati, password temporanea, gestione utenti | Completato (in verifica) |
+| Inventory – magazzini | Completato (in verifica) |

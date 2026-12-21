@@ -3,16 +3,19 @@
 namespace App\Modules\Identity\Http\Controllers;
 
 use App\Core\Http\ApiExceptionRenderer;
+use App\Modules\Identity\Actions\ChangePassword;
 use App\Modules\Identity\Actions\LoginUser;
 use App\Modules\Identity\Actions\LogoutUser;
 use App\Modules\Identity\Actions\RefreshSession;
 use App\Modules\Identity\Data\AuthTokens;
 use App\Modules\Identity\Exceptions\InvalidRefreshTokenException;
+use App\Modules\Identity\Http\Requests\ChangePasswordRequest;
 use App\Modules\Identity\Http\Requests\LoginRequest;
 use App\Modules\Identity\Http\Resources\AuthTokenResource;
 use App\Modules\Identity\Http\Resources\UserResource;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Support\RefreshTokenCookie;
+use App\Modules\Inventory\Contracts\WarehouseDirectory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -83,11 +86,29 @@ class AuthController
     /**
      * GET /api/v1/auth/me
      *
-     * Utente autenticato con il suo ruolo.
+     * Utente autenticato con ruolo, profilo e magazzino.
      */
-    public function me(Request $request): UserResource
+    public function me(Request $request, WarehouseDirectory $warehouses): UserResource
     {
-        return new UserResource($request->user());
+        /** @var User $user */
+        $user = $request->user();
+        $warehouseId = $user->profile?->warehouse_id;
+
+        return (new UserResource($user))
+            ->withWarehouseName($warehouseId !== null ? ($warehouses->namesByIds([$warehouseId])[$warehouseId] ?? null) : null);
+    }
+
+    /**
+     * POST /api/v1/auth/password
+     *
+     * Cambio della propria password (obbligatorio dopo una password temporanea).
+     */
+    public function changePassword(ChangePasswordRequest $request, ChangePassword $change): UserResource
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        return new UserResource($change->execute($user, (string) $request->validated('password')));
     }
 
     /**

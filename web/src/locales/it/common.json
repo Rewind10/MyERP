@@ -33,15 +33,19 @@
     "collapseMenu": "Comprimi il menu",
     "expandMenu": "Espandi il menu",
     "breadcrumb": "Percorso",
-    "home": "Home"
+    "home": "Home",
+    "changePassword": "Cambia password"
   },
   "menu": {
     "groups": {
       "general": "Generale",
+      "registry": "Anagrafiche",
       "administration": "Amministrazione"
     },
     "dashboard": "Dashboard",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "users": "Utenti",
+    "warehouses": "Magazzini"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -68,5 +72,30 @@
         "notifications": "Notifiche"
       }
     }
+  },
+  "status": {
+    "active": "Attivo",
+    "inactive": "Disattivato",
+    "all": "Tutti gli stati"
+  },
+  "actions": {
+    "new": "Nuovo",
+    "edit": "Modifica",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "activate": "Attiva",
+    "deactivate": "Disattiva",
+    "confirm": "Conferma",
+    "search": "Cerca"
+  },
+  "table": {
+    "report": "{first}–{last} di {total}",
+    "empty": "Nessun risultato.",
+    "loadError": "Impossibile caricare l'elenco.",
+    "actions": "Azioni"
+  },
+  "form": {
+    "required": "Campo obbligatorio",
+    "saveError": "Impossibile salvare i dati."
   }
 }

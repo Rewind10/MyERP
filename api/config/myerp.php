@@ -100,15 +100,27 @@ return [
     |--------------------------------------------------------------------------
     |
     | Credenziali lette da .env: non sono scritte nel codice né nel repository.
-    | Un utente con email o password vuota non viene creato.
+    | Nome e cognome sono di fantasia. Un utente con email o password vuota non viene creato.
+    | Agent e operator vengono assegnati al primo magazzino creato dal seeder di Inventory.
     |
     */
 
     'seed_users' => [
-        'su' => ['email' => env('SEED_SU_EMAIL'), 'password' => env('SEED_SU_PASSWORD')],
-        'admin' => ['email' => env('SEED_ADMIN_EMAIL'), 'password' => env('SEED_ADMIN_PASSWORD')],
-        'agent' => ['email' => env('SEED_AGENT_EMAIL'), 'password' => env('SEED_AGENT_PASSWORD')],
-        'operator' => ['email' => env('SEED_OPERATOR_EMAIL'), 'password' => env('SEED_OPERATOR_PASSWORD')],
+        'su' => ['email' => env('SEED_SU_EMAIL'), 'password' => env('SEED_SU_PASSWORD'), 'first_name' => 'Giulia', 'last_name' => 'Ferrari'],
+        'admin' => ['email' => env('SEED_ADMIN_EMAIL'), 'password' => env('SEED_ADMIN_PASSWORD'), 'first_name' => 'Marco', 'last_name' => 'Colombo'],
+        'agent' => ['email' => env('SEED_AGENT_EMAIL'), 'password' => env('SEED_AGENT_PASSWORD'), 'first_name' => 'Luca', 'last_name' => 'Bianchi'],
+        'operator' => ['email' => env('SEED_OPERATOR_EMAIL'), 'password' => env('SEED_OPERATOR_PASSWORD'), 'first_name' => 'Sara', 'last_name' => 'Romano'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Elenchi paginati (ADR 0015)
+    |--------------------------------------------------------------------------
+    */
+
+    'pagination' => [
+        'default_per_page' => 25,
+        'max_per_page' => 100,
     ],
 
 ];

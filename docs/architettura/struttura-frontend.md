@@ -13,11 +13,13 @@ web/
 │  ├─ app/
 │  │  ├─ main.ts                    Avvio: plugin, tema, collegamento client HTTP ↔ sessione, mount
 │  │  ├─ App.vue                    Sceglie il layout dalla rotta (meta.layout)
-│  │  ├─ router.ts                  Rotte dei moduli + guardia unica (sessione, ruoli)
+│  │  ├─ router.ts                  Rotte dei moduli + guardia unica (sessione, password
+│  │                                temporanea, ruoli)
 │  │  ├─ navigation.ts              Menu principale a gruppi, filtrato per ruolo
 │  │  ├─ version.ts                 Versione dell'app (da package.json, iniettata da Vite)
 │  │  ├─ i18n.ts                    vue-i18n: unisce i file di locales/it
-│  │  └─ primevue.ts                PrimeVue 4 con tema Aura, modalità scura, layer CSS
+│  │  └─ primevue.ts                PrimeVue 4: tema Aura, modalità scura, layer CSS, testi
+│  │                                interni in italiano (primelocale), Toast e ConfirmDialog
 │  ├─ core/
 │  │  ├─ http/
 │  │  │  ├─ apiClient.ts            Istanza Axios: Bearer token, refresh su 401, errori in ApiError
@@ -43,7 +45,10 @@ web/
 │  │     ├─ __tests__/              Test Vitest del modulo
 │  │     └─ routes.ts               Rotte del modulo con meta { public, roles, layout }
 │  ├─ shared/components/            Componenti comuni: AppLogo, UserAvatar, PageHeader, SectionCard,
-│  │                                ThemeControls, TopProgressBar, skeletons/ (SkeletonForm, SkeletonTable)
+│  │                                StatusTag, AppDataTable, ThemeControls, TopProgressBar,
+│  │                                forms/ (FormField), skeletons/ (SkeletonForm, SkeletonTable)
+│  ├─ shared/composables/           useServerTable, useDebouncedFilter, useFormErrors, useClipboard
+│  ├─ shared/types/pagination.ts    Tipi degli elenchi paginati e parametri delle richieste
 │  ├─ shared/utils.ts               Funzioni di utilità (es. iniziali per gli avatar)
 │  ├─ locales/it/                   Un file JSON per area: common, auth, errors, settings…
 │  └─ assets/styles/                Stili globali SCSS (vedi "Stili")
@@ -91,6 +96,28 @@ Due meccanismi complementari:
 
 Le azioni puntuali (salvataggi, ripristini) mostrano lo stato sul pulsante (`:loading`).
 
+## Elenchi e moduli
+
+**Elenchi paginati lato server.** `useServerTable` gestisce pagina, elementi per pagina,
+ordinamento e filtri di un elenco e li tiene **nell'URL** (`?page=2&sort=-name&role=agent`):
+ricaricamento, link condivisi e pulsanti avanti/indietro riportano allo stesso elenco.
+Le richieste usano le convenzioni di `spatie/laravel-query-builder` (`filter[x]`, `sort`,
+`per_page`); le risposte arrivate fuori ordine vengono ignorate. `AppDataTable` è il
+`DataTable` di PrimeVue in modalità *lazy* collegato a `useServerTable`: skeleton al primo
+caricamento, paginatore con riepilogo, messaggio per l'elenco vuoto e per gli errori.
+Le colonne si passano nello slot come in un normale `DataTable`.
+
+```ts
+const table = useServerTable<Warehouse>({ fetch: warehousesApi.list, filterKeys: ['search', 'is_active'] })
+const search = useDebouncedFilter(table, 'search') // ricerca con attesa di 300 ms
+```
+
+**Moduli (form).** Creazione e modifica avvengono in una finestra (`Dialog`). `FormField`
+mostra etichetta, campo ed errore; `useFormErrors` riporta sui campi gli errori 422 del
+back-end, che resta l'unico responsabile della validazione. Le azioni distruttive o con
+effetti sugli altri utenti (disattivazione, nuova password) chiedono conferma con
+`ConfirmDialog`.
+
 ## Stili
 
 SCSS (compilatore `sass-embedded`). Il foglio principale `assets/styles/main.scss` è l'unico
@@ -137,3 +164,6 @@ Regole:
 | auth (login, sessione) | Completato |
 | dashboard (vuota) | Completato |
 | settings (Impostazioni, solo `su`) | Completato |
+| auth: cambio password (obbligatorio con password temporanea) | In verifica |
+| users (Utenti: `su` e `admin`) | In verifica |
+| warehouses (Magazzini: solo `admin`) | In verifica |

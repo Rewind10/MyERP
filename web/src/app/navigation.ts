@@ -30,6 +30,23 @@ export const navigation: NavigationGroup[] = [
     items: [{ label: 'common.menu.dashboard', icon: 'pi pi-home', to: { name: 'dashboard' } }],
   },
   {
+    label: 'common.menu.groups.registry',
+    items: [
+      {
+        label: 'common.menu.users',
+        icon: 'pi pi-users',
+        to: { name: 'users' },
+        roles: ['su', 'admin'],
+      },
+      {
+        label: 'common.menu.warehouses',
+        icon: 'pi pi-building',
+        to: { name: 'warehouses' },
+        roles: ['admin'],
+      },
+    ],
+  },
+  {
     label: 'common.menu.groups.administration',
     items: [
       { label: 'common.menu.settings', icon: 'pi pi-cog', to: { name: 'settings' }, roles: ['su'] },

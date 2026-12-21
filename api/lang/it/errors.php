@@ -23,4 +23,8 @@ return [
     'account_disabled' => 'L\'account è disattivato. Contatta l\'amministratore.',
     'login_locked' => 'Troppi tentativi di accesso. Riprova tra :minutes minuti.',
     'invalid_refresh_token' => 'La sessione è scaduta. Effettua di nuovo l\'accesso.',
+    'password_change_required' => 'Devi cambiare la password temporanea prima di continuare.',
+
+    // Anagrafiche
+    'warehouse_in_use' => 'Il magazzino ha :count utenti attivi assegnati: spostali o disattivali prima di disattivarlo.',
 ];

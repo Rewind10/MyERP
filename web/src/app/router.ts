@@ -3,6 +3,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { authRoutes } from '@/modules/auth/routes'
 import { dashboardRoutes } from '@/modules/dashboard/routes'
 import { settingsRoutes } from '@/modules/settings/routes'
+import { usersRoutes } from '@/modules/users/routes'
+import { warehousesRoutes } from '@/modules/warehouses/routes'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
 
 /**
@@ -13,6 +15,8 @@ import { useAuthStore } from '@/modules/auth/stores/authStore'
  * - rotta pubblica (meta.public): sempre accessibile; il login rimanda alla dashboard
  *   se l'utente è già autenticato;
  * - rotta protetta senza sessione: rimando al login, con la pagina richiesta in "redirect";
+ * - password temporanea (must_change_password): ogni rotta rimanda al cambio password,
+ *   che è anche l'unica che il back-end consente (middleware EnsurePasswordChanged);
  * - meta.roles presente e ruolo non incluso: rimando alla dashboard.
  */
 export const router = createRouter({
@@ -21,6 +25,8 @@ export const router = createRouter({
     ...authRoutes,
     ...dashboardRoutes,
     ...settingsRoutes,
+    ...usersRoutes,
+    ...warehousesRoutes,
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
@@ -35,6 +41,10 @@ router.beforeEach(async (to) => {
 
   if (!auth.isAuthenticated || !auth.user) {
     return { name: 'login', query: { redirect: to.fullPath } }
+  }
+
+  if (auth.user.must_change_password && to.name !== 'change-password') {
+    return { name: 'change-password', query: { redirect: to.fullPath } }
   }
 
   if (to.meta.roles && !to.meta.roles.includes(auth.user.role)) {

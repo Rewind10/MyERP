@@ -29,7 +29,18 @@ const tokens: AuthTokenResponse = {
   access_token: 'nuovo-token',
   token_type: 'Bearer',
   expires_in: 300,
-  user: { id: 1, name: 'Mario Rossi', email: 'mario@example.com', role: 'agent' },
+  user: {
+    id: 1,
+    first_name: 'Mario',
+    last_name: 'Rossi',
+    name: 'Mario Rossi',
+    email: 'mario@example.com',
+    role: 'agent',
+    is_active: true,
+    must_change_password: false,
+    warehouse: { id: 1, name: 'Magazzino Milano' },
+    created_at: '2026-12-21T10:00:00+00:00',
+  },
 }
 
 describe('authStore', () => {

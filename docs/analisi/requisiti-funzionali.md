@@ -36,6 +36,18 @@ con due flussi di ordine: il **rifornimento** (agent → sede) e il **prelievo**
 | Ordine di rifornimento | – | accetta / rifiuta / spedisce | crea, invia | conferma il ricevimento |
 | Ordine di prelievo | – | vede tutti | crea, invia | lavora |
 
+## Utenti e anagrafiche
+
+- Account (accesso: email, password, ruolo, stato) separato dall'anagrafica della persona
+  (nome, cognome, magazzino).
+- Il `su` gestisce gli `admin`; l'`admin` gestisce `agent` e `operator`. Nessuno crea un `su`.
+- Alla creazione il sistema genera una **password temporanea**, mostrata una sola volta a chi
+  crea l'utente; al primo accesso l'utente deve sceglierne una nuova. L'email di benvenuto
+  (senza password) nella demo non viene inviata realmente.
+- Utenti, magazzini e articoli **non si eliminano: si disattivano**. L'eliminazione da parte del
+  `su` è prevista ma non sviluppata nella demo.
+- Un magazzino con utenti attivi assegnati non può essere disattivato.
+
 ## Regole di dominio
 
 ### Agent e magazzini

@@ -2,6 +2,7 @@
 
 use App\Core\Providers\CoreServiceProvider;
 use App\Modules\Identity\IdentityServiceProvider;
+use App\Modules\Inventory\InventoryServiceProvider;
 use App\Providers\AppServiceProvider;
 
 /*
@@ -12,4 +13,5 @@ return [
     AppServiceProvider::class,
     CoreServiceProvider::class,
     IdentityServiceProvider::class,
+    InventoryServiceProvider::class,
 ];

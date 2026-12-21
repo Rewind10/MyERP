@@ -1,0 +1,48 @@
+{
+  "title": "Utenti",
+  "subtitle": "Account e anagrafica degli utenti che puoi gestire.",
+  "new": "Nuovo utente",
+  "searchPlaceholder": "Cerca per nome, cognome o email",
+  "allRoles": "Tutti i ruoli",
+  "allWarehouses": "Tutti i magazzini",
+  "temporaryPasswordTag": "Password temporanea",
+  "resetPassword": "Nuova password temporanea",
+  "fields": {
+    "name": "Nome",
+    "firstName": "Nome",
+    "lastName": "Cognome",
+    "email": "Email",
+    "role": "Ruolo",
+    "warehouse": "Magazzino",
+    "status": "Stato",
+    "createdAt": "Creato il"
+  },
+  "form": {
+    "createTitle": "Nuovo utente",
+    "editTitle": "Modifica utente",
+    "passwordInfo": "Al salvataggio viene generata una password temporanea, da comunicare all'utente: al primo accesso dovrà sceglierne una nuova.",
+    "rolePlaceholder": "Scegli un ruolo",
+    "warehousePlaceholder": "Scegli un magazzino"
+  },
+  "created": "Utente creato.",
+  "updated": "Utente aggiornato.",
+  "activated": "Utente attivato.",
+  "deactivated": "Utente disattivato.",
+  "passwordReset": "Nuova password temporanea generata.",
+  "confirmDeactivate": {
+    "title": "Disattivare l'utente?",
+    "message": "{name} non potrà più accedere e le sue sessioni aperte verranno chiuse. Potrai riattivarlo in qualsiasi momento."
+  },
+  "confirmReset": {
+    "title": "Generare una nuova password?",
+    "message": "La password attuale di {name} non sarà più valida: al prossimo accesso dovrà usare quella temporanea e poi sceglierne una nuova."
+  },
+  "temporaryPassword": {
+    "title": "Password temporanea",
+    "intro": "Comunica questa password a {email}: al primo accesso gli verrà chiesto di sceglierne una nuova.",
+    "warning": "La password viene mostrata una sola volta: dopo aver chiuso questa finestra non sarà più visibile.",
+    "copy": "Copia la password",
+    "copyFailed": "Il browser non consente la copia automatica: selezionala e copiala a mano.",
+    "done": "Ho preso nota"
+  }
+}

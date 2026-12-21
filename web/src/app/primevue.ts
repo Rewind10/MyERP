@@ -1,7 +1,9 @@
 import type { App } from 'vue'
 import PrimeVue from 'primevue/config'
 import Aura from '@primeuix/themes/aura'
+import ConfirmationService from 'primevue/confirmationservice'
 import ToastService from 'primevue/toastservice'
+import { it } from 'primelocale/js/it.js'
 import Tooltip from 'primevue/tooltip'
 
 /**
@@ -13,11 +15,15 @@ import Tooltip from 'primevue/tooltip'
  *   dell'applicazione hanno sempre la precedenza senza bisogno di !important.
  *
  * PrimeVue resta alla serie 4 (licenza MIT): dalla 5 la licenza è cambiata.
- * ToastService abilita i messaggi di conferma (useToast), mostrati da <Toast> in App.vue;
- * la direttiva v-tooltip mostra i suggerimenti (es. voci del menu compresso).
+ * - locale: testi interni dei componenti (calendario, paginatore, filtri…) in italiano,
+ *   dal pacchetto primelocale; i testi dell'applicazione restano in vue-i18n.
+ * - ToastService abilita i messaggi di conferma (useToast), mostrati da <Toast> in App.vue;
+ *   ConfirmationService le richieste di conferma (useConfirm), mostrate da <ConfirmDialog>.
+ * - La direttiva v-tooltip mostra i suggerimenti (es. voci del menu compresso).
  */
 export function installPrimeVue(app: App): void {
   app.use(PrimeVue, {
+    locale: it,
     theme: {
       preset: Aura,
       options: {
@@ -30,5 +36,6 @@ export function installPrimeVue(app: App): void {
     },
   })
   app.use(ToastService)
+  app.use(ConfirmationService)
   app.directive('tooltip', Tooltip)
 }

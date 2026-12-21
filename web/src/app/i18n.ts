@@ -4,6 +4,8 @@ import common from '@/locales/it/common.json'
 import auth from '@/locales/it/auth.json'
 import errors from '@/locales/it/errors.json'
 import settings from '@/locales/it/settings.json'
+import users from '@/locales/it/users.json'
+import warehouses from '@/locales/it/warehouses.json'
 
 /**
  * Traduzioni dell'interfaccia (ADR 0009).
@@ -14,18 +16,19 @@ import settings from '@/locales/it/settings.json'
  * Per ora l'unica lingua è l'italiano; aggiungerne una significa aggiungere
  * una cartella in locales/ e registrarla in "messages".
  *
- * datetimeFormats definisce i formati delle date usati con d(data, 'long').
+ * datetimeFormats definisce i formati delle date usati con d(data, 'long'|'short'|'dateLong').
  */
 export const i18n = createI18n({
   legacy: false,
   locale: 'it',
   fallbackLocale: 'it',
   messages: {
-    it: { common, auth, errors, settings },
+    it: { common, auth, errors, settings, users, warehouses },
   },
   datetimeFormats: {
     it: {
       long: { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' },
+      short: { day: '2-digit', month: '2-digit', year: 'numeric' },
       dateLong: { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' },
     },
   },

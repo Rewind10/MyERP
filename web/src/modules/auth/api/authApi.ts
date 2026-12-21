@@ -35,6 +35,24 @@ export const authApi = {
     await http.post('/auth/logout', null, { skipAuthRefresh: true })
   },
 
+  /**
+   * POST /auth/password: cambio della propria password.
+   *
+   * @throws ApiError 422 validation_failed con gli errori per campo
+   */
+  async changePassword(
+    currentPassword: string,
+    password: string,
+    confirmation: string,
+  ): Promise<User> {
+    const { data } = await http.post<{ data: User }>('/auth/password', {
+      current_password: currentPassword,
+      password,
+      password_confirmation: confirmation,
+    })
+    return data.data
+  },
+
   /** GET /auth/me */
   async me(): Promise<User> {
     const { data } = await http.get<{ data: User }>('/auth/me')

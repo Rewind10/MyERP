@@ -5,7 +5,7 @@ import { ApiError } from './apiError'
  *
  * Si cerca la traduzione del front-end per il codice dell'errore
  * (locales/it/errors.json, chiave errors.<code>); se manca si usa il messaggio
- * già tradotto dal back-end. I parametri (es. minuti di attesa) arrivano dai dettagli.
+ * già tradotto dal back-end. I parametri del messaggio arrivano dai dettagli dell'errore.
  */
 export function errorMessage(
   error: unknown,
@@ -22,7 +22,8 @@ export function errorMessage(
     return apiError.message
   }
 
+  // I dettagli dell'errore sono i parametri del messaggio (es. active_users per warehouse_in_use).
   // login_locked: il back-end indica i secondi di attesa, il messaggio mostra i minuti.
   const seconds = Number(apiError.details.retry_after_seconds ?? 0)
-  return t(key, { minutes: Math.max(1, Math.ceil(seconds / 60)) })
+  return t(key, { ...apiError.details, minutes: Math.max(1, Math.ceil(seconds / 60)) })
 }

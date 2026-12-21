@@ -11,7 +11,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 0 | Documentazione iniziale, ADR, README, primo commit | Completato |
 | 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | Completato (0.1.0) |
 | 2 | Endpoint e sezione "Impostazioni" per il `su` | Completato (0.2.0) |
-| 3 | Anagrafiche: utenti, magazzini, articoli, customer | Da fare |
+| 3 | Anagrafiche: utenti, magazzini, articoli, customer | In corso (3a scritto, in verifica) |
 | 4 | Stock e movimenti di magazzino | Da fare |
 | 5 | Ordini di rifornimento | Da fare |
 | 6 | Ordini di prelievo | Da fare |
@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-18 (versione 0.2.0: passi 1 e 2 completati).
+Ultimo aggiornamento: 2026-12-21 (web 0.2.1, API 0.2.0: passi 1 e 2 completati).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -80,8 +80,26 @@ Fatto nel passo 1:
   breadcrumb, menu laterale raggruppato e comprimibile, dashboard con profilo e stato dei moduli,
   versione dell'app visibile; CHANGELOG introdotto.
 
+- Web 0.2.1 (2026-12-21): stili in SCSS con classi `app-*` e componenti condivisi
+  (AppLogo, UserAvatar, PageHeader, SectionCard); login immediato senza sessione (indicatore in localStorage).
+
+- Passo 3 approvato (2026-12-21), diviso in 3a (magazzini e utenti), 3b (articoli, categorie,
+  assegnazioni), 3c (customer). Decisioni: account e anagrafica separati (`roles`, `users`,
+  `user_profiles`), su gestisce admin e admin gestisce agent/operator, password temporanea
+  con cambio obbligatorio, solo disattivazione, P.IVA italiana con codice di controllo,
+  categorie e unità di misura, `spatie/laravel-query-builder` e `primelocale`.
+- 3a-1 back-end verificato: ruoli, profili, cambio password, gestione utenti e magazzini,
+  seeder demo; test, Larastan e Pint verdi. Nota: `spatie/laravel-query-builder` 7 vuole filtri
+  e ordinamenti come argomenti separati, non come array.
+- 3a-2 front-end scritto: `useServerTable` + `AppDataTable` (elenchi lazy con stato nell'URL),
+  `FormField` + `useFormErrors`, pagine Utenti e Magazzini con finestre di modifica,
+  password temporanea mostrata una volta, pagina "Cambia password" (obbligatoria con
+  password temporanea), barra superiore con nome, ruolo ed email, menu "Anagrafiche",
+  PrimeVue in italiano con `primelocale`.
+
 Prossime attività:
-1. Passo 3: anagrafiche (utenti, magazzini, articoli, customer), da progettare e approvare.
+1. Verifica di 3a-2 (installazione di `primelocale`, test, type-check, lint, prova nel browser).
+2. 3b: articoli, categorie, unità di misura, assegnazioni con giacenza massima.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

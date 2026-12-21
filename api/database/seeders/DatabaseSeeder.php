@@ -3,10 +3,12 @@
 namespace Database\Seeders;
 
 use App\Modules\Identity\Database\Seeders\IdentitySeeder;
+use App\Modules\Inventory\Database\Seeders\InventorySeeder;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeder principale: richiama i seeder dei moduli nell'ordine corretto.
+ * Seeder principale: richiama i seeder dei moduli nell'ordine corretto
+ * (i magazzini prima degli utenti, che vi vengono assegnati).
  */
 class DatabaseSeeder extends Seeder
 {
@@ -16,6 +18,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            InventorySeeder::class,
             IdentitySeeder::class,
         ]);
     }

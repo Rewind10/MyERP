@@ -5,14 +5,14 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Tabella degli utenti (modulo Identity).
+ * Tabella degli account (modulo Identity): solo i dati di accesso.
  *
- * Sostituisce la migrazione di default di Laravel: le tabelle "sessions" e
- * "password_reset_tokens" non servono, perché le API sono stateless e il
- * recupero password è fuori dalla versione base.
+ * L'anagrafica della persona (nome, cognome, magazzino) sta in user_profiles:
+ * l'account serve ad autenticarsi, il profilo descrive la persona.
+ * L'email resta qui perché è l'identificativo del login; il ruolo perché decide i permessi.
  *
- * La data "0001_01_01" garantisce che venga eseguita prima delle tabelle
- * che fanno riferimento agli utenti (es. settings).
+ * La data "0001_01_01" garantisce che venga eseguita prima delle tabelle che fanno
+ * riferimento agli utenti (es. settings); viene dopo "roles" per ordine alfabetico.
  */
 return new class extends Migration
 {
@@ -23,13 +23,14 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            // Valori dell'enum UserRole: su, admin, agent, operator.
-            $table->string('role', 20)->index();
-            // Un utente disattivato non può effettuare il login.
+            // Ruolo: non eliminabile finché assegnato (restrictOnDelete).
+            $table->foreignId('role_id')->constrained('roles')->restrictOnDelete();
+            // Un account disattivato non può effettuare il login.
             $table->boolean('is_active')->default(true);
+            // Password temporanea: al prossimo accesso va cambiata.
+            $table->boolean('must_change_password')->default(false);
             $table->timestamps();
         });
     }

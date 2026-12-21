@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Http\ApiExceptionRenderer;
+use App\Modules\Identity\Http\Middleware\EnsurePasswordChanged;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,7 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Con una password temporanea si possono usare solo le rotte per cambiarla.
+        $middleware->appendToGroup('api', EnsurePasswordChanged::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

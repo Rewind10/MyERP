@@ -6,12 +6,31 @@
 /** Ruoli degli utenti (ADR 0005). */
 export type UserRole = 'su' | 'admin' | 'agent' | 'operator'
 
-/** Utente autenticato, come restituito da /auth/me e dal login. */
+/** Magazzino di riferimento di un agent o di un operator. */
+export interface WarehouseRef {
+  id: number
+  name: string | null
+}
+
+/**
+ * Utente come restituito dalle API (/auth/me, login, gestione utenti):
+ * account (email, ruolo, stato) e anagrafica (nome, cognome, magazzino).
+ */
 export interface User {
   id: number
+  first_name: string | null
+  last_name: string | null
+  /** Nome completo ("nome cognome"), già composto dal back-end. */
   name: string
   email: string
   role: UserRole
+  is_active: boolean
+  /** Password temporanea da cambiare: finché è vero le altre API rispondono 403. */
+  must_change_password: boolean
+  /** Solo per agent e operator. */
+  warehouse: WarehouseRef | null
+  /** Data di creazione in formato ISO 8601. */
+  created_at: string | null
 }
 
 /** Risposta di login e refresh: il refresh token non compare, viaggia nel cookie. */

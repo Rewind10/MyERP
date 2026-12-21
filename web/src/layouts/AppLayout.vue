@@ -19,8 +19,8 @@ import { useAuthStore } from '@/modules/auth/stores/authStore'
 /**
  * Layout dell'area riservata.
  *
- * - Barra superiore: pulsante per comprimere il menu, logo, avatar con il menu utente
- *   (profilo, aspetto, logout).
+ * - Barra superiore: pulsante per comprimere il menu, logo, utente (nome, ruolo ed email)
+ *   con il menu utente (profilo, aspetto, cambio password, logout).
  * - Menu laterale: voci raggruppate e filtrate per ruolo; compresso mostra solo le icone
  *   (con suggerimento al passaggio del mouse). In fondo la versione dell'applicazione.
  * - Percorso (breadcrumb) sopra il contenuto, dal titolo della rotta (meta.title).
@@ -68,6 +68,11 @@ const breadcrumbItems = computed<MenuItem[]>(() =>
 /** Menu utente a comparsa. */
 const userMenu = ref<InstanceType<typeof Menu> | null>(null)
 const userMenuItems = computed<MenuItem[]>(() => [
+  {
+    label: t('common.layout.changePassword'),
+    icon: 'pi pi-key',
+    command: () => router.push({ name: 'change-password' }),
+  },
   { label: t('common.layout.logout'), icon: 'pi pi-sign-out', command: logout },
 ])
 
@@ -113,7 +118,9 @@ async function logout(): Promise<void> {
         <UserAvatar :name="auth.user.name" />
         <span class="user-text">
           <span class="user-name">{{ auth.user.name }}</span>
-          <span class="user-role">{{ t(`common.roles.${auth.user.role}`) }}</span>
+          <span class="user-detail">
+            {{ t(`common.roles.${auth.user.role}`) }} · {{ auth.user.email }}
+          </span>
         </span>
         <i class="pi pi-chevron-down chevron" aria-hidden="true" />
       </button>
@@ -244,7 +251,7 @@ async function logout(): Promise<void> {
     font-weight: 600;
   }
 
-  .user-role {
+  .user-detail {
     font-size: 0.75rem;
     color: var(--p-text-muted-color);
   }

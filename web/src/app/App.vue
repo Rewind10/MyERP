@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import ConfirmDialog from 'primevue/confirmdialog'
 import ProgressSpinner from 'primevue/progressspinner'
 import Toast from 'primevue/toast'
 
@@ -26,6 +27,7 @@ const layout = computed(() => (route.meta.layout === 'auth' ? AuthLayout : AppLa
 <template>
   <TopProgressBar />
   <Toast position="top-right" />
+  <ConfirmDialog :style="{ width: 'min(440px, 95vw)' }" />
   <component :is="layout" v-if="route.matched.length">
     <RouterView />
   </component>
