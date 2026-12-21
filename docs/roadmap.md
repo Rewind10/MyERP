@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-21 (web 0.3.0, API 0.3.0: passi 1, 2 e 3 completati).
+Ultimo aggiornamento: 2026-12-21 (web 0.3.2, API 0.3.0: passi 1, 2 e 3 completati, grafica rivista).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -106,7 +106,8 @@ Fatto nel passo 1:
   tabelle con filtri nel riquadro, stati come etichette tenui); colore principale, icone
   PrimeIcons e schede numeriche invariate (le schede arriveranno con stock e ordini).
 - Web 0.3.2: titoli marcati, icone in piastrelle con una tonalità per area, ombre più morbide,
-  campi dei dettagli con icona, filtri compatti con "Reimposta filtri" e aggiornamento.
+  campi dei dettagli con icona, filtri compatti con "Reimposta filtri" e aggiornamento,
+  nuova schermata di avvio; il server di Vite si riavvia da solo quando cambia `package.json`.
 
 Prossime attività:
 1. Passo 4 – Stock e movimenti di magazzino: proposta da approvare prima di scrivere codice.

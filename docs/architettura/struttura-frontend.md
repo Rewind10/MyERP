@@ -172,7 +172,7 @@ Regole:
 - Colori solo tramite variabili del tema (`--p-*`) e dell'app (`--app-*`), mai valori fissi.
 
 
-**Aspetto (web 0.3.1).** Layout "a pannelli": menu laterale e barra superiore sono riquadri
+**Aspetto (web 0.3.1 e 0.3.2).** Layout "a pannelli": menu laterale e barra superiore sono riquadri
 separati (bordo `--app-border`, ombra `--app-shadow`, raggio 8 px) su sfondo `--app-background`;
 titoli nel colore `--app-heading`. Font Geist variabile (`@fontsource-variable/geist`, licenza
 OFL), testo di base a 14 px. Le tabelle ricevono ricerca e filtri nello slot `toolbar` di
@@ -181,6 +181,8 @@ OFL), testo di base a 14 px. Le tabelle ricevono ricerca e filtri nello slot `to
 (`.app-tone-blue|orange|purple|teal|green|red|slate`): `PageHeader` e `SectionCard`
 accettano le proprietà `icon` e `tone`. I filtri a scelta usano `useTableFilter`, un valore
 calcolato sullo stato dell'elenco: seguono sempre l'URL e si azzerano con "Reimposta filtri".
+Durante il ripristino della sessione compare `SplashScreen` (schermata di avvio animata, statica
+con "riduci movimento"); negli altri caricamenti restano la barra in alto e gli skeleton.
 
 ## Convenzioni
 - Codice in inglese, commenti TSDoc dettagliati in italiano su ogni funzione, composable e store.
