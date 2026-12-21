@@ -39,6 +39,12 @@ export const navigation: NavigationGroup[] = [
         roles: ['su', 'admin'],
       },
       {
+        label: 'common.menu.customers',
+        icon: 'pi pi-briefcase',
+        to: { name: 'customers' },
+        roles: ['admin', 'agent'],
+      },
+      {
         label: 'common.menu.warehouses',
         icon: 'pi pi-building',
         to: { name: 'warehouses' },

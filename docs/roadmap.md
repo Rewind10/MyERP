@@ -116,13 +116,13 @@ Fatto nel passo 1:
 - 3c approvato (2026-12-22): customer creati solo dall'agent, un indirizzo di spedizione,
   email/telefono/note facoltativi, niente codice fiscale; disattivazione solo admin;
   un customer può restare senza agent (lo riassegna l'admin).
-- 3c-1 API scritte (modulo Customers, `PartitaIva`, test).
+- 3c-1 API verificate (modulo Customers, `PartitaIva`, test).
+- 3c-2 front-end scritto: modulo `customers` (elenco, creazione per l'agent, dettaglio con
+  schede Dati generali e Agent associati per l'admin).
 
 Prossime attività:
-1. Verifica di 3c-1 e commit `api`.
-2. 3c-2 front-end: Customer (elenco, creazione, dettaglio con schede Dati generali e Agent
-   associati) e commit `web`.
-3. Chiusura del passo 3: versione 0.3.0 di api e web, CHANGELOG, roadmap, moduli della dashboard.
+1. Verifica di 3c-2 e commit `web`.
+2. Chiusura del passo 3: versione 0.3.0 di api e web, CHANGELOG, roadmap, moduli della dashboard.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

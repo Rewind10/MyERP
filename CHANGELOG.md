@@ -20,6 +20,9 @@ perché si rilasciano separatamente (ADR 0016); la versione minore resta allinea
   verificata e univoca (il duplicato non rivela il customer esistente); l'agent vede e modifica
   solo i propri, l'admin tutti e gestisce disattivazione e agent associati (`/api/v1/customers`).
   Dati demo: 30 customer, alcuni condivisi tra due agent.
+- Customer (interfaccia): elenco con ricerca e filtri (per l'admin anche per agent, con i customer
+  senza agent evidenziati), creazione da parte dell'agent, dettaglio con dati generali modificabili
+  e, per l'admin, scheda "Agent associati" con associazione e rimozione.
 - Catalogo (interfaccia): pagina Articoli con dettaglio a schede (dati generali e assegnazioni
   agli agent), Categorie e Unità di misura gestite in finestra, scheda "Articoli assegnati" nel
   dettaglio di un agent, pagina "I miei articoli" per l'agent; menu "Catalogo".

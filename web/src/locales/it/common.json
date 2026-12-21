@@ -50,7 +50,8 @@
     "articles": "Articoli",
     "categories": "Categorie",
     "units": "Unità di misura",
-    "myArticles": "I miei articoli"
+    "myArticles": "I miei articoli",
+    "customers": "Customer"
   },
   "dashboard": {
     "title": "Dashboard",
