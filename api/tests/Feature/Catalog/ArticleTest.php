@@ -30,7 +30,7 @@ function articlePayload(array $overrides = []): array
         'name' => 'Penna gel nera',
         'category_id' => Category::factory()->create()->id,
         'unit_id' => Unit::factory()->create()->id,
-        'barcode' => '4006381333931',
+        'barcode' => '2001234567893',
         ...$overrides,
     ];
 }
@@ -39,13 +39,13 @@ it('crea un articolo normalizzando il codice', function () {
     $this->postJson('/api/v1/articles', articlePayload())
         ->assertCreated()
         ->assertJsonPath('data.sku', 'CAN-0100')
-        ->assertJsonPath('data.barcode', '4006381333931')
+        ->assertJsonPath('data.barcode', '2001234567893')
         ->assertJsonPath('data.assignments_count', 0);
 });
 
 it('rifiuta un EAN non valido e una categoria disattivata', function () {
     $payload = articlePayload([
-        'barcode' => '4006381333932',
+        'barcode' => '2001234567890',
         'category_id' => Category::factory()->inactive()->create()->id,
     ]);
 

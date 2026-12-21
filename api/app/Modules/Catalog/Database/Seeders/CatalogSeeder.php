@@ -14,6 +14,9 @@ use Illuminate\Database\Seeder;
  * Catalogo di esempio per la demo: unità di misura, categorie e articoli di un
  * catalogo generico, più le assegnazioni agli agent attivi.
  *
+ * La demo è pubblica: gli articoli hanno nomi generici, senza marchi registrati, e codici
+ * a barre con prefisso 200, riservato da GS1 all'uso interno (nessun prodotto reale).
+ *
  * Unità, categorie e articoli sono idempotenti (aggiornati per codice o nome);
  * le assegnazioni si creano solo se non ce n'è ancora nessuna.
  * Va eseguito dopo IdentitySeeder (servono gli agent).
@@ -44,7 +47,7 @@ class CatalogSeeder extends Seeder
             'description' => 'Carta, scrittura e archiviazione per l\'ufficio.',
             'articles' => [
                 ['Risma carta A4 80 g', 'CF'], ['Penna a sfera blu', 'PZ'], ['Evidenziatore giallo', 'PZ'],
-                ['Quaderno a righe A5', 'PZ'], ['Raccoglitore ad anelli', 'PZ'], ['Post-it 76x76 mm', 'CF'],
+                ['Quaderno a righe A5', 'PZ'], ['Raccoglitore ad anelli', 'PZ'], ['Foglietti adesivi 76x76 mm', 'CF'],
                 ['Cucitrice da scrivania', 'PZ'], ['Punti metallici 6/4', 'CF'],
             ],
         ],
@@ -52,9 +55,9 @@ class CatalogSeeder extends Seeder
             'prefix' => 'ELE',
             'description' => 'Accessori e piccoli dispositivi elettronici.',
             'articles' => [
-                ['Cavo USB-C 1 m', 'PZ'], ['Caricatore USB 20 W', 'PZ'], ['Mouse wireless', 'PZ'],
-                ['Tastiera USB', 'PZ'], ['Pile alcaline AA', 'CF'], ['Chiavetta USB 64 GB', 'PZ'],
-                ['Cavo di rete Cat6', 'MT'], ['Ciabatta 6 prese', 'PZ'],
+                ['Cavo dati e ricarica 1 m', 'PZ'], ['Caricatore da parete 20 W', 'PZ'], ['Mouse wireless', 'PZ'],
+                ['Tastiera USB', 'PZ'], ['Pile alcaline AA', 'CF'], ['Chiavetta di memoria 64 GB', 'PZ'],
+                ['Cavo di rete', 'MT'], ['Ciabatta 6 prese', 'PZ'],
             ],
         ],
         'Casa' => [
@@ -114,7 +117,7 @@ class CatalogSeeder extends Seeder
 
     /**
      * Articoli con codici progressivi per categoria (es. CAN-0001) e codice a barre
-     * EAN-13 valido, costruito da un progressivo globale.
+     * EAN-13 valido con prefisso 200 (uso interno), costruito da un progressivo globale.
      *
      * @param  array<string, Unit>  $units
      */
@@ -136,7 +139,7 @@ class CatalogSeeder extends Seeder
                         'description' => null,
                         'category_id' => $category->id,
                         'unit_id' => $units[$unitCode]->id,
-                        'barcode' => Ean13::fromDigits(sprintf('8001234%05d', $progressive)),
+                        'barcode' => Ean13::fromDigits(sprintf('2001234%05d', $progressive)),
                         'is_active' => true,
                     ],
                 );

@@ -20,11 +20,11 @@ use Laravel\Sanctum\Sanctum;
 function customerPayload(array $overrides = []): array
 {
     return [
-        'business_name' => 'Rossi Forniture S.r.l.',
+        'business_name' => 'Alfa Demo Forniture S.r.l.',
         'vat_number' => 'IT 01234567897',
         'address' => 'Via Roma 1',
-        'postal_code' => '23848',
-        'city' => 'Oggiono',
+        'postal_code' => '23900',
+        'city' => 'Lecco',
         'province' => 'lc',
         ...$overrides,
     ];

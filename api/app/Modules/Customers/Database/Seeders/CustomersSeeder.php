@@ -2,6 +2,7 @@
 
 namespace App\Modules\Customers\Database\Seeders;
 
+use App\Modules\Customers\Database\Factories\DemoData;
 use App\Modules\Customers\Models\Customer;
 use App\Modules\Customers\Models\CustomerAgent;
 use App\Modules\Customers\Support\PartitaIva;
@@ -9,16 +10,13 @@ use App\Modules\Identity\Contracts\UserDirectory;
 use Illuminate\Database\Seeder;
 
 /**
- * Customer di esempio per la demo: 30 aziende con partita IVA valida, create dagli
+ * Customer di esempio per la demo: 30 aziende di fantasia (DemoData), create dagli
  * agent attivi e associate a chi le ha create; circa un customer su cinque è condiviso
  * con un secondo agent. Eseguito solo se non ci sono ancora customer.
  * Va eseguito dopo IdentitySeeder (servono gli agent).
  */
 class CustomersSeeder extends Seeder
 {
-    /** Numero di customer di esempio. */
-    private const COUNT = 30;
-
     /**
      * Esegue il seeder.
      */
@@ -29,11 +27,13 @@ class CustomersSeeder extends Seeder
             return;
         }
 
-        for ($i = 1; $i <= self::COUNT; $i++) {
+        foreach (DemoData::BUSINESS_NAMES as $index => $name) {
             $creator = $this->pick($agentIds);
             $customer = Customer::factory()->create([
-                // Partite IVA progressive e valide, riconoscibili come dati demo.
-                'vat_number' => PartitaIva::fromDigits(sprintf('0990000%03d', $i)),
+                'business_name' => $name,
+                'email' => DemoData::email($name),
+                // Partite IVA progressive, valide ma con codice d'ufficio mai assegnato.
+                'vat_number' => PartitaIva::fromDigits(DemoData::vatDigits($index + 1)),
                 'created_by' => $creator,
             ]);
             CustomerAgent::query()->create(['customer_id' => $customer->id, 'agent_id' => $creator, 'assigned_by' => $creator]);

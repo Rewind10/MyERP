@@ -6,10 +6,9 @@ use App\Modules\Customers\Models\Customer;
 use App\Modules\Customers\Models\CustomerAgent;
 use App\Modules\Customers\Support\PartitaIva;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Str;
 
 /**
- * Factory dei customer per test e dati di esempio.
+ * Factory dei customer per test e dati di esempio, con soli dati di fantasia (DemoData).
  *
  * @extends Factory<Customer>
  */
@@ -25,14 +24,17 @@ class CustomerFactory extends Factory
      */
     public function definition(): array
     {
+        $name = fake()->randomElement(DemoData::BUSINESS_NAMES);
+        [$city, $province, $postalCode] = fake()->randomElement(DemoData::CITIES);
+
         return [
-            'business_name' => fake()->company(),
-            'vat_number' => PartitaIva::fromDigits(fake()->unique()->numerify('##########')),
-            'address' => fake()->streetAddress(),
-            'postal_code' => fake()->numerify('#####'),
-            'city' => fake()->city(),
-            'province' => Str::upper(fake()->lexify('??')),
-            'email' => fake()->companyEmail(),
+            'business_name' => $name,
+            'vat_number' => PartitaIva::fromDigits(DemoData::vatDigits(fake()->unique()->numberBetween(1, 9999999))),
+            'address' => fake()->randomElement(DemoData::STREETS).' '.fake()->numberBetween(1, 150),
+            'postal_code' => $postalCode,
+            'city' => $city,
+            'province' => $province,
+            'email' => DemoData::email($name),
             'phone' => null,
             'notes' => null,
             'is_active' => true,

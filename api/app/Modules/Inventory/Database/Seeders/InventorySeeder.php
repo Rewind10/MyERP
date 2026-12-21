@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Magazzini di esempio per la demo. Idempotente: rieseguito aggiorna gli stessi codici.
+ * Indirizzi generici di fantasia: la demo è pubblica e non deve indicare luoghi reali.
  */
 class InventorySeeder extends Seeder
 {
@@ -16,9 +17,9 @@ class InventorySeeder extends Seeder
     public function run(): void
     {
         $warehouses = [
-            ['code' => 'MAG-MI', 'name' => 'Magazzino Milano', 'address' => 'Via Mecenate 76', 'city' => 'Milano', 'province' => 'MI'],
-            ['code' => 'MAG-BG', 'name' => 'Magazzino Bergamo', 'address' => 'Via Zanica 22', 'city' => 'Bergamo', 'province' => 'BG'],
-            ['code' => 'MAG-LC', 'name' => 'Magazzino Lecco', 'address' => 'Corso Carlo Alberto 41', 'city' => 'Lecco', 'province' => 'LC'],
+            ['code' => 'MAG-MI', 'name' => 'Magazzino Milano', 'address' => 'Via della Logistica 1', 'city' => 'Milano', 'province' => 'MI'],
+            ['code' => 'MAG-BG', 'name' => 'Magazzino Bergamo', 'address' => 'Via della Logistica 2', 'city' => 'Bergamo', 'province' => 'BG'],
+            ['code' => 'MAG-LC', 'name' => 'Magazzino Lecco', 'address' => 'Via della Logistica 3', 'city' => 'Lecco', 'province' => 'LC'],
         ];
 
         foreach ($warehouses as $warehouse) {

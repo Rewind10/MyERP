@@ -133,3 +133,11 @@ Per ogni combinazione **sede o magazzino + agent + articolo**: giacenza e impegn
 - Più magazzini per agent.
 - Gestione fornitori (il carico centrale è manuale).
 - Recupero password (link presente ma non attivo).
+
+## Dati demo
+
+La demo è pubblica: i dati di esempio non devono poter corrispondere a persone, aziende,
+domini, partite IVA o prodotti reali. Ragioni sociali inventate (con "Demo" nel nome), email
+sul dominio riservato `.test`, partite IVA con codice d'ufficio `000` (mai assegnato), articoli
+con nomi generici senza marchi e codici a barre con prefisso 200 (riservato da GS1 all'uso
+interno), indirizzi generici.

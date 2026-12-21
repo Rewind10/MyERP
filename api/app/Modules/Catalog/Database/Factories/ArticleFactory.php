@@ -31,7 +31,8 @@ class ArticleFactory extends Factory
             'description' => fake()->sentence(),
             'category_id' => Category::factory(),
             'unit_id' => Unit::factory(),
-            'barcode' => Ean13::fromDigits('800'.fake()->unique()->numerify('#########')),
+            // Prefisso 200: riservato da GS1 all'uso interno, mai assegnato a prodotti in commercio.
+            'barcode' => Ean13::fromDigits('200'.fake()->unique()->numerify('#########')),
             'is_active' => true,
         ];
     }

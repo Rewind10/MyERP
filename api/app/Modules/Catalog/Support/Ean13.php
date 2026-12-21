@@ -8,7 +8,7 @@ namespace App\Modules\Catalog\Support;
  * La cifra di controllo si calcola sulle prime 12 cifre: quelle in posizione dispari
  * (da sinistra, partendo da 1) pesano 1, quelle in posizione pari pesano 3; la cifra
  * di controllo è ciò che manca alla somma per arrivare al multiplo di 10 successivo.
- * Esempio: 800123456789 → somma pesata 103 → cifra di controllo 7 → 8001234567897.
+ * Esempio: 200123456789 → somma pesata 97 → cifra di controllo 3 → 2001234567893.
  */
 final class Ean13
 {

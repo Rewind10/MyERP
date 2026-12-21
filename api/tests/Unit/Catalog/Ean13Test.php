@@ -9,15 +9,15 @@ use App\Modules\Catalog\Support\Ean13;
 */
 
 it('calcola la cifra di controllo', function () {
-    expect(Ean13::checkDigit('800123456789'))->toBe(7)
-        ->and(Ean13::fromDigits('400638133393'))->toBe('4006381333931');
+    expect(Ean13::checkDigit('200123456789'))->toBe(3)
+        ->and(Ean13::fromDigits('200987654321'))->toBe('2009876543213');
 });
 
 it('riconosce i codici validi e rifiuta quelli errati', function (string $code, bool $valid) {
     expect(Ean13::isValid($code))->toBe($valid);
 })->with([
-    'valido' => ['4006381333931', true],
-    'cifra di controllo errata' => ['4006381333932', false],
-    'troppo corto' => ['400638133393', false],
-    'con lettere' => ['40063813339A1', false],
+    'valido' => ['2009876543213', true],
+    'cifra di controllo errata' => ['2009876543210', false],
+    'troppo corto' => ['200987654321', false],
+    'con lettere' => ['20098765432A3', false],
 ]);

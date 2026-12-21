@@ -40,6 +40,10 @@ perché si rilasciano separatamente (ADR 0016); la versione minore resta allinea
   sola lettura), con la modifica nella pagina stessa; pagine dedicate per la creazione.
 
 ### Modificato
+- Dati demo solo di fantasia (la demo è pubblica): customer con ragioni sociali inventate,
+  email sul dominio riservato `.test` e partite IVA con codice d'ufficio mai assegnato;
+  articoli senza marchi registrati e con codici a barre a prefisso 200 (uso interno GS1);
+  indirizzi dei magazzini generici.
 - Tabelle: righe evidenziate al passaggio del mouse e cliccabili per aprire il dettaglio,
   intestazioni più marcate, ruoli con icona e colore, stato con indicatore colorato,
   azioni di riga raccolte nel menu a tre pallini.
