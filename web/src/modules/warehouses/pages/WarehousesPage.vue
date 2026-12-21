@@ -75,33 +75,35 @@ function rowMenu(warehouse: Warehouse) {
       </template>
     </PageHeader>
 
-    <div class="app-filters">
-      <IconField class="search">
-        <InputIcon class="pi pi-search" />
-        <InputText
-          v-model="search"
-          :placeholder="t('warehouses.searchPlaceholder')"
-          :aria-label="t('common.actions.search')"
-          fluid
-        />
-      </IconField>
-      <Select
-        v-model="status"
-        :options="statusOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('common.status.all')"
-        :aria-label="t('common.status.all')"
-        show-clear
-        class="filter"
-      />
-    </div>
-
     <AppDataTable
       :table="table"
       :skeleton-columns="5"
       :row-to="(warehouse: Warehouse) => detailRoute(warehouse)"
     >
+      <template #toolbar>
+        <div class="app-filters">
+          <IconField class="search">
+            <InputIcon class="pi pi-search" />
+            <InputText
+              v-model="search"
+              :placeholder="t('warehouses.searchPlaceholder')"
+              :aria-label="t('common.actions.search')"
+              fluid
+            />
+          </IconField>
+          <Select
+            v-model="status"
+            :options="statusOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('common.status.all')"
+            :aria-label="t('common.status.all')"
+            show-clear
+            class="filter"
+          />
+        </div>
+      </template>
+
       <Column field="code" :header="t('warehouses.fields.code')" sortable>
         <template #body="{ data }">
           <span class="app-code">{{ data.code }}</span>

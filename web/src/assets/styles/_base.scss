@@ -2,8 +2,10 @@
 // Stili di base del documento.
 // =============================================================================
 
+// Font Geist (variabile, licenza OFL), installato con @fontsource-variable/geist
+// e importato in src/app/main.ts; i font di sistema fanno da ripiego.
 :root {
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 *,
@@ -16,4 +18,25 @@ body {
   margin: 0;
   background: var(--app-background);
   color: var(--p-text-color);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+// Titoli in un tono più scuro del testo, per una gerarchia più netta.
+h1,
+h2,
+h3,
+h4 {
+  color: var(--app-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+// I componenti di PrimeVue usano lo stesso font dell'applicazione.
+.p-component,
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }

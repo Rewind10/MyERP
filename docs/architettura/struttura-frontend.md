@@ -171,6 +171,13 @@ Regole:
   e `@use '@/assets/styles/mixins' as *`.
 - Colori solo tramite variabili del tema (`--p-*`) e dell'app (`--app-*`), mai valori fissi.
 
+
+**Aspetto (web 0.3.1).** Layout "a pannelli": menu laterale e barra superiore sono riquadri
+separati (bordo `--app-border`, ombra `--app-shadow`, raggio 8 px) su sfondo `--app-background`;
+titoli nel colore `--app-heading`. Font Geist variabile (`@fontsource-variable/geist`, licenza
+OFL), testo di base a 14 px. Le tabelle ricevono ricerca e filtri nello slot `toolbar` di
+`AppDataTable`, dentro il riquadro.
+
 ## Convenzioni
 - Codice in inglese, commenti TSDoc dettagliati in italiano su ogni funzione, composable e store.
 - Componenti in PascalCase, composable `useXxx`, store `useXxxStore`.

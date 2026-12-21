@@ -102,6 +102,10 @@ Fatto nel passo 1:
   - Note tecniche: `spatie/laravel-query-builder` 7 vuole filtri e ordinamenti come argomenti
     separati; un ordinamento personalizzato va passato come oggetto anche a `defaultSort()`.
 
+- Web 0.3.1: grafica rivista prendendo spunto da un template ERP (layout a pannelli, font Geist,
+  tabelle con filtri nel riquadro, stati come etichette tenui); colore principale, icone
+  PrimeIcons e schede numeriche invariate (le schede arriveranno con stock e ordini).
+
 Prossime attività:
 1. Passo 4 – Stock e movimenti di magazzino: proposta da approvare prima di scrivere codice.
 

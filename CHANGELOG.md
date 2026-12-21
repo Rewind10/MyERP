@@ -9,6 +9,18 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.3.1] – 2026-12-21
+
+### Modificato
+- Nuova grafica "a pannelli": menu laterale e barra superiore in riquadri separati su sfondo
+  grigio chiaro, ombre leggere, angoli più contenuti; font Geist (licenza OFL).
+- Menu laterale a tutta altezza con logo e pulsante per comprimerlo; percorso (breadcrumb)
+  spostato nella barra superiore, con il passaggio chiaro/scuro e l'utente.
+- Tabelle: ricerca e filtri dentro il riquadro della tabella, intestazione in grassetto senza
+  sfondo, stati come etichette tenui, azioni in un pulsantino quadrato con i tre pallini,
+  paginatore con elementi per pagina e riepilogo a sinistra e pagine a destra.
+- Dashboard con saluto personale secondo l'ora del giorno.
+
 ## [0.3.0] – 2026-12-21
 
 Passo 3: anagrafiche (utenti, magazzini, catalogo, customer). API e web alla 0.3.0.

@@ -13,9 +13,11 @@ import SkeletonTable from './skeletons/SkeletonTable.vue'
  * Tabella di un elenco paginato lato server, da usare con useServerTable.
  *
  * - Le colonne (<Column>) si passano nello slot predefinito, come in un DataTable.
+ * - Ricerca e filtri si passano nello slot "toolbar": stanno dentro il riquadro, sopra
+ *   la tabella, e restano visibili anche durante il primo caricamento.
  * - Primo caricamento: skeleton; caricamenti successivi: restano i dati precedenti
  *   e l'avanzamento è segnalato dalla barra in cima alla pagina (nessun overlay).
- * - Paginatore con scelta degli elementi per pagina e riepilogo "1–25 di 120".
+ * - Paginatore: a sinistra elementi per pagina e riepilogo "1–25 di 120", a destra le pagine.
  * - Ordinamento su una colonna alla volta; il terzo clic torna all'ordine predefinito.
  * - Errore di caricamento: messaggio sopra la tabella.
  * - Righe evidenziate al passaggio del mouse; con `rowTo` il clic su una riga apre la
@@ -70,10 +72,15 @@ const loadError = computed(() =>
       {{ t('common.table.loadError') }} {{ loadError }}
     </Message>
 
-    <SkeletonTable v-if="!table.loaded && !loadError" :columns="skeletonColumns" />
+    <div class="app-card table-card" :class="{ clickable: !!rowTo }">
+      <div v-if="$slots.toolbar" class="toolbar">
+        <slot name="toolbar" />
+      </div>
 
-    <div v-else-if="table.loaded" class="app-card table-card" :class="{ clickable: !!rowTo }">
+      <SkeletonTable v-if="!table.loaded && !loadError" :columns="skeletonColumns" bare />
+
       <DataTable
+        v-else-if="table.loaded"
         :value="table.rows"
         :data-key="dataKey"
         lazy
@@ -82,7 +89,7 @@ const loadError = computed(() =>
         :rows="table.query.perPage"
         :total-records="table.total"
         :rows-per-page-options="PER_PAGE_OPTIONS"
-        paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
+        paginator-template="RowsPerPageDropdown CurrentPageReport FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink"
         :current-page-report-template="reportTemplate"
         :sort-field="table.sortField"
         :sort-order="table.sortOrder"
@@ -106,22 +113,44 @@ const loadError = computed(() =>
 </template>
 
 <style scoped lang="scss">
+@use '@/assets/styles/variables' as *;
+
+.app-data-table {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 .table-card {
-  // Intestazione: sfondo leggermente diverso, testo piccolo in maiuscolo.
+  .toolbar {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  // Intestazione senza sfondo, in grassetto scuro; righe separate da linee sottili.
   :deep(.p-datatable-thead > tr > th) {
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-    background: var(--p-content-hover-background);
-    font-size: 0.75rem;
+    padding: 0.875rem 1rem;
+    background: transparent;
+    border-color: var(--app-border);
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--p-text-muted-color);
+    color: var(--app-heading);
+  }
+
+  :deep(.p-datatable-thead > tr > th:first-child),
+  :deep(.p-datatable-tbody > tr > td:first-child) {
+    padding-left: 1.25rem;
+  }
+
+  :deep(.p-datatable-thead > tr > th:last-child),
+  :deep(.p-datatable-tbody > tr > td:last-child) {
+    padding-right: 1.25rem;
   }
 
   :deep(.p-datatable-tbody > tr > td) {
-    padding-top: 0.875rem;
-    padding-bottom: 0.875rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-color: var(--app-border);
   }
 
   :deep(.p-datatable-tbody > tr) {
@@ -131,12 +160,41 @@ const loadError = computed(() =>
   &.clickable :deep(.p-datatable-tbody > tr) {
     cursor: pointer;
   }
-}
 
-.app-data-table {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  // Paginatore: elementi per pagina e riepilogo a sinistra, pagine a destra in quadratini.
+  :deep(.p-paginator) {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--app-border);
+    border-radius: 0;
+  }
+
+  :deep(.p-paginator-content) {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.375rem;
+  }
+
+  :deep(.p-paginator-current) {
+    margin-right: auto;
+    color: var(--p-text-muted-color);
+  }
+
+  :deep(.p-paginator-page),
+  :deep(.p-paginator-first),
+  :deep(.p-paginator-prev),
+  :deep(.p-paginator-next),
+  :deep(.p-paginator-last) {
+    min-width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--app-border);
+    border-radius: $radius-sm;
+  }
+
+  :deep(.p-paginator-page.p-paginator-page-selected) {
+    border-color: var(--p-primary-color);
+    background: var(--p-primary-color);
+    color: var(--p-primary-contrast-color);
+  }
 
   .empty {
     display: flex;

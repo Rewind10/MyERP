@@ -55,7 +55,6 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "welcome": "Benvenuto, {name}",
     "today": "Oggi è {date}",
     "profile": {
       "title": "Il tuo profilo",
@@ -77,6 +76,11 @@
         "fulfillment": "Ordini di prelievo",
         "notifications": "Notifiche"
       }
+    },
+    "greeting": {
+      "morning": "Buongiorno, {name}",
+      "afternoon": "Buon pomeriggio, {name}",
+      "evening": "Buonasera, {name}"
     }
   },
   "status": {

@@ -2,14 +2,22 @@
 // Variabili CSS dell'applicazione, costruite sulle variabili del tema Aura (--p-*).
 // Cambiano automaticamente con la modalità scura (classe .app-dark su <html>)
 // e con il colore principale scelto.
+//
+// Stile "a pannelli": sfondo grigio chiaro, riquadri bianchi con bordo sottile
+// e un'ombra appena percettibile; titoli in grigio-blu scuro.
 // =============================================================================
 
 :root {
-  --app-background: var(--p-surface-50);
+  --app-background: #f8f9fa;
   --app-surface: var(--p-content-background);
-  --app-border: var(--p-content-border-color);
+  --app-border: #e8e9ec;
+  --app-heading: #2f3a4b;
+  --app-shadow: 0 4px 4px rgb(219 219 219 / 0.25);
 }
 
 .app-dark {
   --app-background: var(--p-surface-950);
+  --app-border: var(--p-content-border-color);
+  --app-heading: var(--p-surface-0);
+  --app-shadow: none;
 }

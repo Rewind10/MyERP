@@ -62,29 +62,31 @@ const { dialogVisible, editing, openDialog, onSaved, rowMenu } = useDialogRegist
       </template>
     </PageHeader>
 
-    <div class="app-filters">
-      <IconField class="search">
-        <InputIcon class="pi pi-search" />
-        <InputText
-          v-model="search"
-          :placeholder="t('catalog.categories.searchPlaceholder')"
-          :aria-label="t('common.actions.search')"
-          fluid
-        />
-      </IconField>
-      <Select
-        v-model="status"
-        :options="statusOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('common.status.all')"
-        :aria-label="t('common.status.all')"
-        show-clear
-        class="filter"
-      />
-    </div>
-
     <AppDataTable :table="table" :skeleton-columns="4">
+      <template #toolbar>
+        <div class="app-filters">
+          <IconField class="search">
+            <InputIcon class="pi pi-search" />
+            <InputText
+              v-model="search"
+              :placeholder="t('catalog.categories.searchPlaceholder')"
+              :aria-label="t('common.actions.search')"
+              fluid
+            />
+          </IconField>
+          <Select
+            v-model="status"
+            :options="statusOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('common.status.all')"
+            :aria-label="t('common.status.all')"
+            show-clear
+            class="filter"
+          />
+        </div>
+      </template>
+
       <Column field="name" :header="t('catalog.fields.name')" sortable>
         <template #body="{ data }">
           <div class="app-cell-stack">

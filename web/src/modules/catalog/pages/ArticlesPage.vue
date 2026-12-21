@@ -88,54 +88,56 @@ function rowMenu(article: Article) {
       </template>
     </PageHeader>
 
-    <div class="app-filters">
-      <IconField class="search">
-        <InputIcon class="pi pi-search" />
-        <InputText
-          v-model="search"
-          :placeholder="t('catalog.articles.searchPlaceholder')"
-          :aria-label="t('common.actions.search')"
-          fluid
-        />
-      </IconField>
-      <Select
-        v-model="categoryFilter"
-        :options="categoryOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('catalog.articles.allCategories')"
-        :aria-label="t('catalog.articles.allCategories')"
-        show-clear
-        filter
-        class="filter"
-      />
-      <Select
-        v-model="unitFilter"
-        :options="unitOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('catalog.articles.allUnits')"
-        :aria-label="t('catalog.articles.allUnits')"
-        show-clear
-        class="filter"
-      />
-      <Select
-        v-model="status"
-        :options="statusOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('common.status.all')"
-        :aria-label="t('common.status.all')"
-        show-clear
-        class="filter"
-      />
-    </div>
-
     <AppDataTable
       :table="table"
       :skeleton-columns="6"
       :row-to="(article: Article) => detailRoute(article)"
     >
+      <template #toolbar>
+        <div class="app-filters">
+          <IconField class="search">
+            <InputIcon class="pi pi-search" />
+            <InputText
+              v-model="search"
+              :placeholder="t('catalog.articles.searchPlaceholder')"
+              :aria-label="t('common.actions.search')"
+              fluid
+            />
+          </IconField>
+          <Select
+            v-model="categoryFilter"
+            :options="categoryOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('catalog.articles.allCategories')"
+            :aria-label="t('catalog.articles.allCategories')"
+            show-clear
+            filter
+            class="filter"
+          />
+          <Select
+            v-model="unitFilter"
+            :options="unitOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('catalog.articles.allUnits')"
+            :aria-label="t('catalog.articles.allUnits')"
+            show-clear
+            class="filter"
+          />
+          <Select
+            v-model="status"
+            :options="statusOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('common.status.all')"
+            :aria-label="t('common.status.all')"
+            show-clear
+            class="filter"
+          />
+        </div>
+      </template>
+
       <Column field="sku" :header="t('catalog.fields.sku')" sortable>
         <template #body="{ data }">
           <span class="app-code">{{ data.sku }}</span>

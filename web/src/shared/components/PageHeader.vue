@@ -32,12 +32,13 @@ defineProps<{
   gap: 1rem;
 
   h1 {
-    margin: 0 0 0.25rem;
-    font-size: 1.625rem;
+    margin: 0 0 0.125rem;
+    font-size: 1.375rem;
   }
 
   .actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
 }

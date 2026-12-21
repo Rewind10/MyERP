@@ -85,45 +85,47 @@ function rowMenu(customer: Customer) {
       </template>
     </PageHeader>
 
-    <div class="app-filters">
-      <IconField class="search">
-        <InputIcon class="pi pi-search" />
-        <InputText
-          v-model="search"
-          :placeholder="t('customers.searchPlaceholder')"
-          :aria-label="t('common.actions.search')"
-          fluid
-        />
-      </IconField>
-      <Select
-        v-if="isAdmin"
-        v-model="agentFilter"
-        :options="agentOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('customers.allAgents')"
-        :aria-label="t('customers.allAgents')"
-        show-clear
-        filter
-        class="filter"
-      />
-      <Select
-        v-model="status"
-        :options="statusOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('common.status.all')"
-        :aria-label="t('common.status.all')"
-        show-clear
-        class="filter"
-      />
-    </div>
-
     <AppDataTable
       :table="table"
       :skeleton-columns="isAdmin ? 5 : 4"
       :row-to="(customer: Customer) => detailRoute(customer)"
     >
+      <template #toolbar>
+        <div class="app-filters">
+          <IconField class="search">
+            <InputIcon class="pi pi-search" />
+            <InputText
+              v-model="search"
+              :placeholder="t('customers.searchPlaceholder')"
+              :aria-label="t('common.actions.search')"
+              fluid
+            />
+          </IconField>
+          <Select
+            v-if="isAdmin"
+            v-model="agentFilter"
+            :options="agentOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('customers.allAgents')"
+            :aria-label="t('customers.allAgents')"
+            show-clear
+            filter
+            class="filter"
+          />
+          <Select
+            v-model="status"
+            :options="statusOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('common.status.all')"
+            :aria-label="t('common.status.all')"
+            show-clear
+            class="filter"
+          />
+        </div>
+      </template>
+
       <Column field="business_name" :header="t('customers.fields.businessName')" sortable>
         <template #body="{ data }">
           <div class="customer">

@@ -12,8 +12,10 @@ const props = withDefaults(
     rows?: number
     /** Numero di colonne. */
     columns?: number
+    /** Senza riquadro: per mostrarla dentro un riquadro che c'è già (AppDataTable). */
+    bare?: boolean
   }>(),
-  { rows: 8, columns: 5 },
+  { rows: 8, columns: 5, bare: false },
 )
 
 const { t } = useI18n()
@@ -23,7 +25,12 @@ const gridStyle = { gridTemplateColumns: `repeat(${props.columns}, minmax(0, 1fr
 </script>
 
 <template>
-  <div class="app-card app-divided skeleton-table" role="status" :aria-label="t('common.loading')">
+  <div
+    class="app-divided skeleton-table"
+    :class="{ 'app-card': !bare }"
+    role="status"
+    :aria-label="t('common.loading')"
+  >
     <div class="line header" :style="gridStyle">
       <Skeleton v-for="column in columns" :key="column" height="0.9rem" />
     </div>
@@ -48,7 +55,8 @@ const gridStyle = { gridTemplateColumns: `repeat(${props.columns}, minmax(0, 1fr
   }
 
   .header {
-    background: var(--p-content-hover-background);
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
   }
 }
 </style>

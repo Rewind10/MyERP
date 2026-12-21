@@ -133,28 +133,32 @@ function rowMenu(assignment: Assignment): MenuItem[] {
 
 <template>
   <div class="assignments-panel">
-    <div class="toolbar">
-      <IconField v-if="byAgent" class="search">
-        <InputIcon class="pi pi-search" />
-        <InputText
-          v-model="search"
-          :placeholder="t('catalog.assignments.searchPlaceholder')"
-          :aria-label="t('common.actions.search')"
-          fluid
-        />
-      </IconField>
-      <p v-else class="app-muted">{{ t('catalog.assignments.articleIntro') }}</p>
-      <Button
-        :label="
-          byAgent ? t('catalog.assignments.assignArticle') : t('catalog.assignments.assignAgent')
-        "
-        icon="pi pi-plus"
-        :disabled="article ? !article.is_active : false"
-        @click="openDialog(null)"
-      />
-    </div>
-
     <AppDataTable :table="table" :skeleton-columns="4">
+      <template #toolbar>
+        <div class="toolbar">
+          <IconField v-if="byAgent" class="search">
+            <InputIcon class="pi pi-search" />
+            <InputText
+              v-model="search"
+              :placeholder="t('catalog.assignments.searchPlaceholder')"
+              :aria-label="t('common.actions.search')"
+              fluid
+            />
+          </IconField>
+          <p v-else class="app-muted">{{ t('catalog.assignments.articleIntro') }}</p>
+          <Button
+            :label="
+              byAgent
+                ? t('catalog.assignments.assignArticle')
+                : t('catalog.assignments.assignAgent')
+            "
+            icon="pi pi-plus"
+            :disabled="article ? !article.is_active : false"
+            @click="openDialog(null)"
+          />
+        </div>
+      </template>
+
       <Column v-if="byAgent" field="article" :header="t('catalog.fields.article')" sortable>
         <template #body="{ data }">
           <div class="article">

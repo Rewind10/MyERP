@@ -1,6 +1,6 @@
 {
   "name": "myerp-web",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,6 +16,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
     "@primeuix/themes": "^2.0.3",
     "axios": "^1.22.0",
     "pinia": "^4.1.0",

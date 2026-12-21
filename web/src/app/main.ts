@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 
+import '@fontsource-variable/geist'
 import 'primeicons/primeicons.css'
 import '@/assets/styles/main.scss'
 

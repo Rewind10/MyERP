@@ -37,19 +37,21 @@ const search = useDebouncedFilter(table, 'search')
       :subtitle="t('catalog.myArticles.subtitle')"
     />
 
-    <div class="app-filters">
-      <IconField class="search">
-        <InputIcon class="pi pi-search" />
-        <InputText
-          v-model="search"
-          :placeholder="t('catalog.assignments.searchPlaceholder')"
-          :aria-label="t('common.actions.search')"
-          fluid
-        />
-      </IconField>
-    </div>
-
     <AppDataTable :table="table" :skeleton-columns="4">
+      <template #toolbar>
+        <div class="app-filters">
+          <IconField class="search">
+            <InputIcon class="pi pi-search" />
+            <InputText
+              v-model="search"
+              :placeholder="t('catalog.assignments.searchPlaceholder')"
+              :aria-label="t('common.actions.search')"
+              fluid
+            />
+          </IconField>
+        </div>
+      </template>
+
       <Column field="article" :header="t('catalog.fields.sku')" sortable>
         <template #body="{ data }">
           <span class="app-code">{{ data.article.sku }}</span>

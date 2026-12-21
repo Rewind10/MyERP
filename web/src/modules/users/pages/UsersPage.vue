@@ -95,56 +95,58 @@ function rowMenu(user: User) {
       </template>
     </PageHeader>
 
-    <div class="app-filters">
-      <IconField class="search">
-        <InputIcon class="pi pi-search" />
-        <InputText
-          v-model="search"
-          :placeholder="t('users.searchPlaceholder')"
-          :aria-label="t('common.actions.search')"
-          fluid
-        />
-      </IconField>
-      <Select
-        v-if="roleOptions.length > 1"
-        v-model="roleFilter"
-        :options="roleOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('users.allRoles')"
-        :aria-label="t('users.allRoles')"
-        show-clear
-        class="filter"
-      />
-      <Select
-        v-if="showWarehouse"
-        v-model="warehouseFilter"
-        :options="warehouseOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('users.allWarehouses')"
-        :aria-label="t('users.allWarehouses')"
-        show-clear
-        filter
-        class="filter"
-      />
-      <Select
-        v-model="statusFilter"
-        :options="statusOptions"
-        option-label="label"
-        option-value="value"
-        :placeholder="t('common.status.all')"
-        :aria-label="t('common.status.all')"
-        show-clear
-        class="filter"
-      />
-    </div>
-
     <AppDataTable
       :table="table"
       :skeleton-columns="showWarehouse ? 6 : 5"
       :row-to="(user: User) => detailRoute(user)"
     >
+      <template #toolbar>
+        <div class="app-filters">
+          <IconField class="search">
+            <InputIcon class="pi pi-search" />
+            <InputText
+              v-model="search"
+              :placeholder="t('users.searchPlaceholder')"
+              :aria-label="t('common.actions.search')"
+              fluid
+            />
+          </IconField>
+          <Select
+            v-if="roleOptions.length > 1"
+            v-model="roleFilter"
+            :options="roleOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('users.allRoles')"
+            :aria-label="t('users.allRoles')"
+            show-clear
+            class="filter"
+          />
+          <Select
+            v-if="showWarehouse"
+            v-model="warehouseFilter"
+            :options="warehouseOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('users.allWarehouses')"
+            :aria-label="t('users.allWarehouses')"
+            show-clear
+            filter
+            class="filter"
+          />
+          <Select
+            v-model="statusFilter"
+            :options="statusOptions"
+            option-label="label"
+            option-value="value"
+            :placeholder="t('common.status.all')"
+            :aria-label="t('common.status.all')"
+            show-clear
+            class="filter"
+          />
+        </div>
+      </template>
+
       <Column field="name" :header="t('users.fields.name')" sortable>
         <template #body="{ data }">
           <div class="person">

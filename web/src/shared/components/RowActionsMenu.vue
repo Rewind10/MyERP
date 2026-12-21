@@ -36,8 +36,8 @@ function toggle(event: Event): void {
     :aria-label="label ?? t('common.actions.more')"
     aria-haspopup="true"
     severity="secondary"
-    variant="text"
-    rounded
+    variant="outlined"
+    size="small"
     class="row-actions-button"
     @click="toggle"
   />
@@ -52,6 +52,15 @@ function toggle(event: Event): void {
 </template>
 
 <style scoped lang="scss">
+// Pulsantino quadrato con bordo, come le azioni di riga della tabella.
+.row-actions-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-color: var(--app-border);
+  color: var(--p-text-muted-color);
+}
+
 .row-actions-item {
   display: flex;
   align-items: center;

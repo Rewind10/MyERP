@@ -4,33 +4,44 @@ import { useI18n } from 'vue-i18n'
 import Tag from 'primevue/tag'
 
 import SectionCard from '@/shared/components/SectionCard.vue'
-import UserAvatar from '@/shared/components/UserAvatar.vue'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
 import { erpModules } from '../data/modules'
 
 /**
- * Dashboard: scheda di benvenuto, profilo dell'utente e stato dei moduli dell'ERP.
+ * Dashboard: saluto personale con la data e il ruolo, profilo dell'utente e stato dei
+ * moduli dell'ERP.
  * I riepiloghi operativi (ordini, stock) verranno aggiunti con i rispettivi moduli.
  */
 const { t, d } = useI18n()
 const auth = useAuthStore()
 
 const today = computed(() => d(new Date(), 'dateLong'))
+
+/** Saluto secondo l'ora: buongiorno fino alle 13, buon pomeriggio fino alle 18, poi buonasera. */
+const greeting = computed(() => {
+  const hour = new Date().getHours()
+  const key = hour < 13 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'
+  const name = auth.user?.first_name ?? auth.user?.name ?? ''
+  return t(`common.dashboard.greeting.${key}`, { name })
+})
 </script>
 
 <template>
   <div v-if="auth.user" class="dashboard">
-    <section class="app-card welcome">
-      <UserAvatar :name="auth.user.name" size="xlarge" />
-      <div class="welcome-text">
-        <h1>{{ t('common.dashboard.welcome', { name: auth.user.name }) }}</h1>
+    <header class="welcome">
+      <div>
+        <h1>
+          {{ greeting }}
+          <span class="wave" aria-hidden="true">👋</span>
+        </h1>
         <p class="app-muted">
           <i class="pi pi-calendar" aria-hidden="true" />
-          {{ t('common.dashboard.today', { date: today }) }}
+          {{ t('common.dashboard.today', { date: today }) }} ·
+          {{ t(`common.roleDescriptions.${auth.user.role}`) }}
         </p>
       </div>
       <Tag :value="t(`common.roles.${auth.user.role}`)" icon="pi pi-id-card" rounded />
-    </section>
+    </header>
 
     <div class="grid">
       <SectionCard :title="t('common.dashboard.profile.title')" icon="pi pi-user">
@@ -90,19 +101,18 @@ const today = computed(() => d(new Date(), 'dateLong'))
 
 .welcome {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  padding: 1.5rem;
-
-  .welcome-text {
-    flex: 1;
-    min-width: 220px;
-  }
+  gap: 1rem;
 
   h1 {
     margin: 0 0 0.25rem;
-    font-size: 1.5rem;
+    font-size: 1.375rem;
+  }
+
+  .wave {
+    margin-left: 0.25rem;
   }
 
   .pi {
