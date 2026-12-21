@@ -56,7 +56,12 @@ const { dialogVisible, editing, openDialog, onSaved, rowMenu } = useDialogRegist
 
 <template>
   <div class="app-page">
-    <PageHeader :title="t('catalog.categories.title')" :subtitle="t('catalog.categories.subtitle')">
+    <PageHeader
+      icon="pi pi-tags"
+      tone="teal"
+      :title="t('catalog.categories.title')"
+      :subtitle="t('catalog.categories.subtitle')"
+    >
       <template #actions>
         <Button :label="t('catalog.categories.new')" icon="pi pi-plus" @click="openDialog(null)" />
       </template>
@@ -89,9 +94,14 @@ const { dialogVisible, editing, openDialog, onSaved, rowMenu } = useDialogRegist
 
       <Column field="name" :header="t('catalog.fields.name')" sortable>
         <template #body="{ data }">
-          <div class="app-cell-stack">
-            <strong>{{ data.name }}</strong>
-            <span v-if="data.description" class="app-muted">{{ data.description }}</span>
+          <div class="app-cell-with-icon">
+            <span class="app-icon-badge app-icon-badge--sm app-tone-teal" aria-hidden="true">
+              <i class="pi pi-tag" />
+            </span>
+            <div class="app-cell-stack">
+              <strong>{{ data.name }}</strong>
+              <span v-if="data.description" class="app-muted">{{ data.description }}</span>
+            </div>
           </div>
         </template>
       </Column>

@@ -81,14 +81,25 @@ const fields = computed<DetailField[]>(() => {
   const u = user.value
   if (!u) return []
   return [
-    { key: 'first_name', label: t('users.fields.firstName'), value: u.first_name },
-    { key: 'last_name', label: t('users.fields.lastName'), value: u.last_name },
-    { key: 'email', label: t('users.fields.email'), value: u.email },
-    { key: 'role', label: t('users.fields.role') },
-    { key: 'warehouse', label: t('users.fields.warehouse'), value: u.warehouse?.name },
-    { key: 'status', label: t('users.fields.status') },
+    {
+      key: 'first_name',
+      icon: 'pi pi-user',
+      label: t('users.fields.firstName'),
+      value: u.first_name,
+    },
+    { key: 'last_name', icon: 'pi pi-user', label: t('users.fields.lastName'), value: u.last_name },
+    { key: 'email', icon: 'pi pi-envelope', label: t('users.fields.email'), value: u.email },
+    { key: 'role', icon: 'pi pi-id-card', label: t('users.fields.role') },
+    {
+      key: 'warehouse',
+      icon: 'pi pi-building',
+      label: t('users.fields.warehouse'),
+      value: u.warehouse?.name,
+    },
+    { key: 'status', icon: 'pi pi-check-circle', label: t('users.fields.status') },
     {
       key: 'password',
+      icon: 'pi pi-key',
       label: t('users.fields.password'),
       value: u.must_change_password
         ? t('users.detail.passwordTemporary')
@@ -96,6 +107,7 @@ const fields = computed<DetailField[]>(() => {
     },
     {
       key: 'created_at',
+      icon: 'pi pi-calendar',
       label: t('users.fields.createdAt'),
       value: u.created_at ? d(new Date(u.created_at), 'long') : null,
     },
@@ -156,6 +168,7 @@ const fields = computed<DetailField[]>(() => {
         <TabPanels>
           <TabPanel value="general">
             <SectionCard
+              tone="blue"
               :title="editing ? t('users.form.editTitle') : t('common.detail.general')"
               :icon="editing ? 'pi pi-pencil' : 'pi pi-id-card'"
             >

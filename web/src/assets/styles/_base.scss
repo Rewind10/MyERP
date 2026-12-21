@@ -5,7 +5,13 @@
 // Font Geist (variabile, licenza OFL), installato con @fontsource-variable/geist
 // e importato in src/app/main.ts; i font di sistema fanno da ripiego.
 :root {
-  font-family: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    'Geist Variable',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
 }
 
 *,
@@ -22,14 +28,28 @@ body {
   line-height: 1.5;
 }
 
-// Titoli in un tono più scuro del testo, per una gerarchia più netta.
+// Titoli in un tono più scuro del testo e in grassetto, con dimensioni ben distinte:
+// la gerarchia si legge a colpo d'occhio.
 h1,
 h2,
 h3,
 h4 {
   color: var(--app-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.0625rem;
+}
+
+h3 {
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
 }
 
 // I componenti di PrimeVue usano lo stesso font dell'applicazione.

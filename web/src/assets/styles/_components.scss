@@ -21,24 +21,28 @@
   color: var(--p-text-muted-color);
 }
 
-// Titolo di sezione con icona nel colore principale.
+// Titolo di sezione: grassetto, con l'icona (se c'è) in una piastrella piccola.
 .app-section-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.625rem;
   margin: 0;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--app-heading);
 
-  .pi {
+  > .pi {
     color: var(--p-primary-color);
   }
 }
 
-// Riquadro quadrato con un'icona al centro.
-// Varianti: --sm (più piccolo), --neutral (grigio, per elementi non attivi).
+// Piastrella con un'icona al centro: fondo tenue, bordo e icona nella tonalità
+// dell'elemento (variabile --tone, predefinita il colore principale).
+// Varianti: --sm (più piccola), --lg (intestazioni di dettaglio), --neutral (grigia,
+// per elementi non attivi). La tonalità si sceglie con le classi app-tone-*.
 .app-icon-badge {
+  --tone: var(--p-primary-color);
+
   width: 40px;
   height: 40px;
   flex-shrink: 0;
@@ -46,8 +50,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--p-highlight-background);
-  color: var(--p-highlight-color);
+  background: color-mix(in srgb, var(--tone) 10%, var(--app-surface));
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
+  color: var(--tone);
+  font-size: 1.0625rem;
 
   &--sm {
     width: 32px;
@@ -56,10 +62,47 @@
     font-size: 0.875rem;
   }
 
+  &--lg {
+    width: 56px;
+    height: 56px;
+    border-radius: $radius-xl;
+    font-size: 1.5rem;
+  }
+
   &--neutral {
-    background: var(--p-content-hover-background);
+    --tone: var(--p-surface-400);
+
     color: var(--p-text-muted-color);
   }
+}
+
+// Tonalità delle piastrelle: ogni area dell'applicazione ha la sua.
+.app-tone-blue {
+  --tone: var(--p-blue-500);
+}
+
+.app-tone-orange {
+  --tone: var(--p-orange-500);
+}
+
+.app-tone-purple {
+  --tone: var(--p-purple-500);
+}
+
+.app-tone-teal {
+  --tone: var(--p-teal-500);
+}
+
+.app-tone-green {
+  --tone: var(--p-green-500);
+}
+
+.app-tone-red {
+  --tone: var(--p-red-500);
+}
+
+.app-tone-slate {
+  --tone: var(--p-slate-500);
 }
 
 // Elenco di righe separate da una linea sottile.
@@ -188,5 +231,65 @@
 
   @media (max-width: $breakpoint-md) {
     grid-template-columns: 1fr;
+  }
+}
+
+// Cella con una piastrella o un avatar a sinistra e il testo accanto.
+.app-cell-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+// Pulsante icona quadrato con bordo (barra superiore, barra degli strumenti delle tabelle).
+.app-icon-button {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--app-border);
+  border-radius: $radius-sm;
+  background: var(--app-surface);
+  color: var(--p-text-muted-color);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--p-content-hover-background);
+    color: var(--app-heading);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 2px;
+  }
+}
+
+// Campi dei filtri più compatti; un filtro applicato si riconosce dal bordo e dal fondo
+// nel colore principale.
+.app-filters {
+  .p-inputtext,
+  .p-select {
+    font-size: 0.875rem;
+  }
+
+  .p-inputtext {
+    padding-block: 0.5rem;
+  }
+
+  .p-select-label {
+    padding-block: 0.5rem;
+  }
+
+  .p-select:has(.p-select-clear-icon) {
+    border-color: var(--p-primary-color);
+    background: color-mix(in srgb, var(--p-primary-color) 6%, var(--app-surface));
+
+    .p-select-label {
+      color: var(--p-primary-color);
+      font-weight: 600;
+    }
   }
 }

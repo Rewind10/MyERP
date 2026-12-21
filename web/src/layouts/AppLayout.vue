@@ -191,7 +191,7 @@ async function logout(): Promise<void> {
           <button
             v-tooltip.bottom="dark ? t('common.theme.toggleLight') : t('common.theme.toggleDark')"
             type="button"
-            class="icon-button"
+            class="app-icon-button"
             :aria-label="dark ? t('common.theme.toggleLight') : t('common.theme.toggleDark')"
             @click="toggleDark"
           >
@@ -431,27 +431,6 @@ async function logout(): Promise<void> {
     height: 24px;
     background: var(--app-border);
   }
-}
-
-// Pulsante icona quadrato con bordo.
-.icon-button {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--app-border);
-  border-radius: $radius-sm;
-  background: var(--app-surface);
-  color: var(--p-text-muted-color);
-  cursor: pointer;
-
-  &:hover {
-    background: var(--p-content-hover-background);
-    color: var(--app-heading);
-  }
-
-  @include focus-ring;
 }
 
 .user-button {

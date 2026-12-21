@@ -65,7 +65,12 @@ function rowMenu(warehouse: Warehouse) {
 
 <template>
   <div class="app-page">
-    <PageHeader :title="t('warehouses.title')" :subtitle="t('warehouses.subtitle')">
+    <PageHeader
+      icon="pi pi-building"
+      tone="orange"
+      :title="t('warehouses.title')"
+      :subtitle="t('warehouses.subtitle')"
+    >
       <template #actions>
         <Button
           :label="t('warehouses.new')"
@@ -111,8 +116,8 @@ function rowMenu(warehouse: Warehouse) {
       </Column>
       <Column field="name" :header="t('warehouses.fields.name')" sortable>
         <template #body="{ data }">
-          <div class="warehouse">
-            <span class="app-icon-badge app-icon-badge--sm" aria-hidden="true">
+          <div class="app-cell-with-icon">
+            <span class="app-icon-badge app-icon-badge--sm app-tone-orange" aria-hidden="true">
               <i class="pi pi-building" />
             </span>
             <RouterLink :to="detailRoute(data)" class="app-row-link">{{ data.name }}</RouterLink>
@@ -140,11 +145,3 @@ function rowMenu(warehouse: Warehouse) {
     </AppDataTable>
   </div>
 </template>
-
-<style scoped lang="scss">
-.warehouse {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-</style>

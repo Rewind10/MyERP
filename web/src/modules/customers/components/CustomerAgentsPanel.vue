@@ -119,7 +119,7 @@ function detach(agent: CustomerAgent): void {
 </script>
 
 <template>
-  <SectionCard :title="t('customers.agents.title')" icon="pi pi-users" flush>
+  <SectionCard tone="green" :title="t('customers.agents.title')" icon="pi pi-users" flush>
     <div class="toolbar">
       <p class="app-muted">{{ t('customers.agents.intro') }}</p>
       <Button :label="t('customers.agents.attach')" icon="pi pi-plus" @click="openDialog" />

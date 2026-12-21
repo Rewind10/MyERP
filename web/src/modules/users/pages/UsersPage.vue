@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import Button from 'primevue/button'
@@ -20,6 +20,7 @@ import UserAvatar from '@/shared/components/UserAvatar.vue'
 import { useDebouncedFilter } from '@/shared/composables/useDebouncedFilter'
 import { useServerTable } from '@/shared/composables/useServerTable'
 import { useStatusFilter } from '@/shared/composables/useStatusFilter'
+import { useTableFilter } from '@/shared/composables/useTableFilter'
 import { usersApi } from '../api/usersApi'
 import TemporaryPasswordDialog from '../components/TemporaryPasswordDialog.vue'
 import { useAssignableWarehouses } from '../composables/useAssignableWarehouses'
@@ -54,12 +55,8 @@ const actions = useUserActions((user) => table.replaceRow((row) => row.id === us
 const search = useDebouncedFilter(table, 'search')
 
 /** Filtri a scelta, sincronizzati con l'URL. */
-const roleFilter = ref<string | null>(table.query.filters.role ?? null)
-const warehouseFilter = ref<number | null>(
-  table.query.filters.warehouse_id ? Number(table.query.filters.warehouse_id) : null,
-)
-watch(roleFilter, (value) => table.setFilter('role', value))
-watch(warehouseFilter, (value) => table.setFilter('warehouse_id', value))
+const roleFilter = useTableFilter(table, 'role')
+const warehouseFilter = useTableFilter(table, 'warehouse_id', true)
 
 const roleOptions = computed(() =>
   roles.value.map((role) => ({ label: t(`common.roles.${role}`), value: role })),
@@ -85,7 +82,12 @@ function rowMenu(user: User) {
 
 <template>
   <div class="app-page">
-    <PageHeader :title="t('users.title')" :subtitle="t('users.subtitle')">
+    <PageHeader
+      icon="pi pi-users"
+      tone="blue"
+      :title="t('users.title')"
+      :subtitle="t('users.subtitle')"
+    >
       <template #actions>
         <Button
           :label="t('users.new')"

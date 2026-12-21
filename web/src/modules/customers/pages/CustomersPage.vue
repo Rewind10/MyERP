@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, onMounted, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import Button from 'primevue/button'
@@ -19,6 +19,7 @@ import StatusTag from '@/shared/components/StatusTag.vue'
 import { useDebouncedFilter } from '@/shared/composables/useDebouncedFilter'
 import { useServerTable } from '@/shared/composables/useServerTable'
 import { useStatusFilter } from '@/shared/composables/useStatusFilter'
+import { useTableFilter } from '@/shared/composables/useTableFilter'
 import { customersApi } from '../api/customersApi'
 import { useCustomerActions } from '../composables/useCustomerActions'
 import type { Customer } from '../types/customers'
@@ -46,10 +47,7 @@ const search = useDebouncedFilter(table, 'search')
 const { status, statusOptions } = useStatusFilter(table)
 
 /** Filtro per agent (solo admin), sincronizzato con l'URL. */
-const agentFilter = ref<number | null>(
-  table.query.filters.agent_id ? Number(table.query.filters.agent_id) : null,
-)
-watch(agentFilter, (value) => table.setFilter('agent_id', value))
+const agentFilter = useTableFilter(table, 'agent_id', true)
 const agents = shallowRef<User[]>([])
 const agentOptions = computed(() => agents.value.map((a) => ({ label: a.name, value: a.id })))
 onMounted(async () => {
@@ -73,6 +71,8 @@ function rowMenu(customer: Customer) {
 <template>
   <div class="app-page">
     <PageHeader
+      icon="pi pi-briefcase"
+      tone="green"
       :title="t('customers.title')"
       :subtitle="isAdmin ? t('customers.subtitleAdmin') : t('customers.subtitleAgent')"
     >
@@ -128,8 +128,8 @@ function rowMenu(customer: Customer) {
 
       <Column field="business_name" :header="t('customers.fields.businessName')" sortable>
         <template #body="{ data }">
-          <div class="customer">
-            <span class="app-icon-badge app-icon-badge--sm" aria-hidden="true">
+          <div class="app-cell-with-icon">
+            <span class="app-icon-badge app-icon-badge--sm app-tone-green" aria-hidden="true">
               <i class="pi pi-briefcase" />
             </span>
             <div class="app-cell-stack">
@@ -181,12 +181,6 @@ function rowMenu(customer: Customer) {
 </template>
 
 <style scoped lang="scss">
-.customer {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 .no-agents {
   display: inline-flex;
   align-items: center;

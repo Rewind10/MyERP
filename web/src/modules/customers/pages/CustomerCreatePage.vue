@@ -25,10 +25,12 @@ function onSaved(customer: Customer): void {
 <template>
   <div class="app-page create-page">
     <PageHeader
+      icon="pi pi-briefcase"
+      tone="green"
       :title="t('customers.form.createTitle')"
       :subtitle="t('customers.form.createSubtitle')"
     />
-    <SectionCard :title="t('common.detail.general')" icon="pi pi-briefcase">
+    <SectionCard tone="green" :title="t('common.detail.general')" icon="pi pi-briefcase">
       <CustomerForm
         :customer="null"
         @saved="onSaved"

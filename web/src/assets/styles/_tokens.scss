@@ -4,15 +4,15 @@
 // e con il colore principale scelto.
 //
 // Stile "a pannelli": sfondo grigio chiaro, riquadri bianchi con bordo sottile
-// e un'ombra appena percettibile; titoli in grigio-blu scuro.
+// e un'ombra morbida a due livelli; titoli in grigio-blu scuro.
 // =============================================================================
 
 :root {
-  --app-background: #f8f9fa;
+  --app-background: #f4f6f8;
   --app-surface: var(--p-content-background);
   --app-border: #e8e9ec;
   --app-heading: #2f3a4b;
-  --app-shadow: 0 4px 4px rgb(219 219 219 / 0.25);
+  --app-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px rgb(16 24 40 / 0.05);
 }
 
 .app-dark {

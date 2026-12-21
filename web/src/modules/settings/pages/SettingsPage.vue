@@ -145,7 +145,12 @@ onMounted(load)
 
 <template>
   <div class="settings">
-    <PageHeader :title="t('settings.title')" :subtitle="t('settings.subtitle')">
+    <PageHeader
+      icon="pi pi-cog"
+      tone="slate"
+      :title="t('settings.title')"
+      :subtitle="t('settings.subtitle')"
+    >
       <template #actions>
         <Button
           :label="t('settings.discard')"

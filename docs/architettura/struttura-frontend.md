@@ -176,7 +176,11 @@ Regole:
 separati (bordo `--app-border`, ombra `--app-shadow`, raggio 8 px) su sfondo `--app-background`;
 titoli nel colore `--app-heading`. Font Geist variabile (`@fontsource-variable/geist`, licenza
 OFL), testo di base a 14 px. Le tabelle ricevono ricerca e filtri nello slot `toolbar` di
-`AppDataTable`, dentro il riquadro.
+`AppDataTable`, dentro il riquadro. Le icone delle sezioni stanno in piastrelle
+(`.app-icon-badge`, varianti `--sm` e `--lg`) colorate secondo la tonalità dell'area
+(`.app-tone-blue|orange|purple|teal|green|red|slate`): `PageHeader` e `SectionCard`
+accettano le proprietà `icon` e `tone`. I filtri a scelta usano `useTableFilter`, un valore
+calcolato sullo stato dell'elenco: seguono sempre l'URL e si azzerano con "Reimposta filtri".
 
 ## Convenzioni
 - Codice in inglese, commenti TSDoc dettagliati in italiano su ogni funzione, composable e store.

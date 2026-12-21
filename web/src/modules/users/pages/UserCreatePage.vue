@@ -51,9 +51,14 @@ function openDetail(): void {
 
 <template>
   <div class="user-create-page">
-    <PageHeader :title="t('users.form.createTitle')" :subtitle="t('users.form.createSubtitle')" />
+    <PageHeader
+      icon="pi pi-user-plus"
+      tone="blue"
+      :title="t('users.form.createTitle')"
+      :subtitle="t('users.form.createSubtitle')"
+    />
 
-    <SectionCard :title="t('common.detail.general')" icon="pi pi-id-card">
+    <SectionCard tone="blue" :title="t('common.detail.general')" icon="pi pi-id-card">
       <UserForm
         :user="null"
         :roles="roles"

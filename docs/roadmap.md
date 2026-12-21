@@ -105,6 +105,8 @@ Fatto nel passo 1:
 - Web 0.3.1: grafica rivista prendendo spunto da un template ERP (layout a pannelli, font Geist,
   tabelle con filtri nel riquadro, stati come etichette tenui); colore principale, icone
   PrimeIcons e schede numeriche invariate (le schede arriveranno con stock e ordini).
+- Web 0.3.2: titoli marcati, icone in piastrelle con una tonalità per area, ombre più morbide,
+  campi dei dettagli con icona, filtri compatti con "Reimposta filtri" e aggiornamento.
 
 Prossime attività:
 1. Passo 4 – Stock e movimenti di magazzino: proposta da approvare prima di scrivere codice.

@@ -4,6 +4,8 @@ export interface DetailField {
   key: string
   /** Etichetta (testo già tradotto). */
   label: string
+  /** Icona PrimeIcons mostrata accanto al campo. */
+  icon?: string
   /** Valore come testo; ignorato se c'è lo slot. */
   value?: string | number | null
   /** Occupa tutta la larghezza. */

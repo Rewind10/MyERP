@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRouter, type RouteLocationRaw } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import Button from 'primevue/button'
 import DataTable, { type DataTableRowClickEvent } from 'primevue/datatable'
 import Message from 'primevue/message'
 
@@ -14,7 +15,8 @@ import SkeletonTable from './skeletons/SkeletonTable.vue'
  *
  * - Le colonne (<Column>) si passano nello slot predefinito, come in un DataTable.
  * - Ricerca e filtri si passano nello slot "toolbar": stanno dentro il riquadro, sopra
- *   la tabella, e restano visibili anche durante il primo caricamento.
+ *   la tabella, e restano visibili anche durante il primo caricamento. A destra ci sono
+ *   "Reimposta filtri" (solo con filtri attivi) e il pulsante per ricaricare l'elenco.
  * - Primo caricamento: skeleton; caricamenti successivi: restano i dati precedenti
  *   e l'avanzamento è segnalato dalla barra in cima alla pagina (nessun overlay).
  * - Paginatore: a sinistra elementi per pagina e riepilogo "1–25 di 120", a destra le pagine.
@@ -74,7 +76,29 @@ const loadError = computed(() =>
 
     <div class="app-card table-card" :class="{ clickable: !!rowTo }">
       <div v-if="$slots.toolbar" class="toolbar">
-        <slot name="toolbar" />
+        <div class="toolbar-filters">
+          <slot name="toolbar" />
+        </div>
+        <div class="toolbar-actions">
+          <Button
+            v-if="table.hasFilters"
+            :label="t('common.table.resetFilters')"
+            icon="pi pi-filter-slash"
+            severity="secondary"
+            variant="text"
+            size="small"
+            @click="table.resetFilters()"
+          />
+          <button
+            v-tooltip.top="t('common.table.refresh')"
+            type="button"
+            class="app-icon-button"
+            :aria-label="t('common.table.refresh')"
+            @click="table.reload()"
+          >
+            <i class="pi pi-refresh" :class="{ 'pi-spin': table.loading }" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <SkeletonTable v-if="!table.loaded && !loadError" :columns="skeletonColumns" bare />
@@ -123,8 +147,24 @@ const loadError = computed(() =>
 
 .table-card {
   .toolbar {
-    padding: 1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
     border-bottom: 1px solid var(--app-border);
+  }
+
+  .toolbar-filters {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
   }
 
   // Intestazione senza sfondo, in grassetto scuro; righe separate da linee sottili.

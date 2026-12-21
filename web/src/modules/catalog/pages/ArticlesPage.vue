@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import Button from 'primevue/button'
@@ -17,6 +17,7 @@ import StatusTag from '@/shared/components/StatusTag.vue'
 import { useDebouncedFilter } from '@/shared/composables/useDebouncedFilter'
 import { useServerTable } from '@/shared/composables/useServerTable'
 import { useStatusFilter } from '@/shared/composables/useStatusFilter'
+import { useTableFilter } from '@/shared/composables/useTableFilter'
 import { articlesApi } from '../api/catalogApi'
 import { useArticleActions } from '../composables/useArticleActions'
 import { useCatalogOptions } from '../composables/useCatalogOptions'
@@ -47,14 +48,8 @@ const { status, statusOptions } = useStatusFilter(table)
 
 /** Filtri per categoria e unità, sincronizzati con l'URL. */
 const { categories, units } = useCatalogOptions()
-const categoryFilter = ref<number | null>(
-  table.query.filters.category_id ? Number(table.query.filters.category_id) : null,
-)
-const unitFilter = ref<number | null>(
-  table.query.filters.unit_id ? Number(table.query.filters.unit_id) : null,
-)
-watch(categoryFilter, (value) => table.setFilter('category_id', value))
-watch(unitFilter, (value) => table.setFilter('unit_id', value))
+const categoryFilter = useTableFilter(table, 'category_id', true)
+const unitFilter = useTableFilter(table, 'unit_id', true)
 const categoryOptions = computed(() =>
   categories.value.map((c) => ({ label: c.name, value: c.id })),
 )
@@ -78,7 +73,12 @@ function rowMenu(article: Article) {
 
 <template>
   <div class="app-page">
-    <PageHeader :title="t('catalog.articles.title')" :subtitle="t('catalog.articles.subtitle')">
+    <PageHeader
+      icon="pi pi-box"
+      tone="purple"
+      :title="t('catalog.articles.title')"
+      :subtitle="t('catalog.articles.subtitle')"
+    >
       <template #actions>
         <Button
           :label="t('catalog.articles.new')"
@@ -145,9 +145,14 @@ function rowMenu(article: Article) {
       </Column>
       <Column field="name" :header="t('catalog.fields.name')" sortable>
         <template #body="{ data }">
-          <div class="app-cell-stack">
-            <RouterLink :to="detailRoute(data)" class="app-row-link">{{ data.name }}</RouterLink>
-            <span class="app-muted">{{ data.category.name }}</span>
+          <div class="app-cell-with-icon">
+            <span class="app-icon-badge app-icon-badge--sm app-tone-purple" aria-hidden="true">
+              <i class="pi pi-box" />
+            </span>
+            <div class="app-cell-stack">
+              <RouterLink :to="detailRoute(data)" class="app-row-link">{{ data.name }}</RouterLink>
+              <span class="app-muted">{{ data.category.name }}</span>
+            </div>
           </div>
         </template>
       </Column>

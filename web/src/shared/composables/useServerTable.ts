@@ -165,6 +165,14 @@ export function useServerTable<T>(options: ServerTableOptions<T>) {
     navigate({ ...query.value, page: 1, filters })
   }
 
+  /** Filtri attivi: per mostrare "Reimposta filtri" solo quando serve. */
+  const hasFilters = computed(() => Object.keys(query.value.filters).length > 0)
+
+  /** Toglie tutti i filtri (anche la ricerca), mantenendo ordinamento ed elementi per pagina. */
+  function resetFilters(): void {
+    navigate({ ...query.value, page: 1, filters: {} })
+  }
+
   /** Sostituisce una riga già caricata (es. dopo una modifica), senza ricaricare l'elenco. */
   function replaceRow(match: (row: T) => boolean, row: T): void {
     rows.value = rows.value.map((current) => (match(current) ? row : current))
@@ -195,6 +203,8 @@ export function useServerTable<T>(options: ServerTableOptions<T>) {
     onPage,
     onSort,
     setFilter,
+    hasFilters,
+    resetFilters,
     replaceRow,
     reload: load,
   })

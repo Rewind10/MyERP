@@ -33,6 +33,8 @@ const search = useDebouncedFilter(table, 'search')
 <template>
   <div class="app-page">
     <PageHeader
+      icon="pi pi-box"
+      tone="purple"
       :title="t('catalog.myArticles.title')"
       :subtitle="t('catalog.myArticles.subtitle')"
     />

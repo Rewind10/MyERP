@@ -9,6 +9,22 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.3.2] – 2026-12-21
+
+### Modificato
+- Titoli in grassetto con dimensioni più distinte; icone in piastrelle colorate e contornate
+  (intestazioni di pagina, sezioni, dettagli, righe delle tabelle), con una tonalità per area
+  (utenti blu, magazzini arancio, articoli viola, categorie verde acqua, customer verde);
+  ombre più morbide e sezioni con il titolo separato da una linea.
+- In sviluppo il server di Vite si riavvia quando cambia `package.json`, così la versione
+  mostrata nel menu laterale si aggiorna da sola.
+- Dettagli: campi con icona, etichetta discreta e valore in evidenza.
+- Filtri delle tabelle più compatti; un filtro applicato è evidenziato nel colore principale;
+  "Reimposta filtri" e pulsante per aggiornare l'elenco nella barra della tabella. I filtri
+  seguono sempre l'URL (anche con avanti/indietro).
+- Nuova schermata di avvio (ripristino della sessione): marchio con anello rotante, aloni
+  sfumati nel colore principale, barra di avanzamento e versione; statica con "riduci movimento".
+
 ## [web 0.3.1] – 2026-12-21
 
 ### Modificato

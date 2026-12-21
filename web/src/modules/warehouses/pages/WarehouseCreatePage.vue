@@ -22,11 +22,13 @@ function onSaved(warehouse: Warehouse): void {
 <template>
   <div class="warehouse-create-page">
     <PageHeader
+      icon="pi pi-building"
+      tone="orange"
       :title="t('warehouses.form.createTitle')"
       :subtitle="t('warehouses.form.createSubtitle')"
     />
 
-    <SectionCard :title="t('common.detail.general')" icon="pi pi-building">
+    <SectionCard tone="orange" :title="t('common.detail.general')" icon="pi pi-building">
       <WarehouseForm
         :warehouse="null"
         @saved="onSaved"

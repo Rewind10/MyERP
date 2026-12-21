@@ -54,7 +54,12 @@ const { dialogVisible, editing, openDialog, onSaved, rowMenu } = useDialogRegist
 
 <template>
   <div class="app-page">
-    <PageHeader :title="t('catalog.units.title')" :subtitle="t('catalog.units.subtitle')">
+    <PageHeader
+      icon="pi pi-calculator"
+      tone="slate"
+      :title="t('catalog.units.title')"
+      :subtitle="t('catalog.units.subtitle')"
+    >
       <template #actions>
         <Button :label="t('catalog.units.new')" icon="pi pi-plus" @click="openDialog(null)" />
       </template>

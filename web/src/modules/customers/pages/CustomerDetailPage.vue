@@ -67,23 +67,36 @@ const fields = computed<DetailField[]>(() => {
   const c = customer.value
   if (!c) return []
   return [
-    { key: 'business_name', label: t('customers.fields.businessName'), value: c.business_name },
-    { key: 'vat_number', label: t('customers.fields.vatNumber') },
+    {
+      key: 'business_name',
+      icon: 'pi pi-briefcase',
+      label: t('customers.fields.businessName'),
+      value: c.business_name,
+    },
+    { key: 'vat_number', icon: 'pi pi-id-card', label: t('customers.fields.vatNumber') },
     {
       key: 'shipping',
+      icon: 'pi pi-truck',
       label: t('customers.fields.shippingAddress'),
       value: `${c.address}, ${c.postal_code} ${c.city} (${c.province})`,
       wide: true,
     },
-    { key: 'email', label: t('customers.fields.email') },
-    { key: 'phone', label: t('customers.fields.phone'), value: c.phone },
-    { key: 'status', label: t('customers.fields.status') },
+    { key: 'email', icon: 'pi pi-envelope', label: t('customers.fields.email') },
+    { key: 'phone', icon: 'pi pi-phone', label: t('customers.fields.phone'), value: c.phone },
+    { key: 'status', icon: 'pi pi-check-circle', label: t('customers.fields.status') },
     {
       key: 'created_at',
+      icon: 'pi pi-calendar',
       label: t('customers.fields.createdAt'),
       value: c.created_at ? d(new Date(c.created_at), 'long') : null,
     },
-    { key: 'notes', label: t('customers.fields.notes'), value: c.notes, wide: true },
+    {
+      key: 'notes',
+      icon: 'pi pi-file-edit',
+      label: t('customers.fields.notes'),
+      value: c.notes,
+      wide: true,
+    },
   ]
 })
 </script>
@@ -107,7 +120,7 @@ const fields = computed<DetailField[]>(() => {
         :subtitle="`${customer.city} (${customer.province})`"
       >
         <template #media>
-          <span class="app-icon-badge media" aria-hidden="true">
+          <span class="app-icon-badge app-icon-badge--lg app-tone-green" aria-hidden="true">
             <i class="pi pi-briefcase" />
           </span>
         </template>
@@ -151,6 +164,7 @@ const fields = computed<DetailField[]>(() => {
         <TabPanels>
           <TabPanel value="general">
             <SectionCard
+              tone="green"
               :title="editing ? t('customers.form.editTitle') : t('common.detail.general')"
               :icon="editing ? 'pi pi-pencil' : 'pi pi-id-card'"
             >
@@ -188,11 +202,5 @@ const fields = computed<DetailField[]>(() => {
 <style scoped lang="scss">
 .detail-page {
   max-width: 1100px;
-}
-
-.media {
-  width: 64px;
-  height: 64px;
-  font-size: 1.5rem;
 }
 </style>

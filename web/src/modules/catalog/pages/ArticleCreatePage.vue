@@ -31,10 +31,12 @@ function onSaved(article: Article): void {
 <template>
   <div class="app-page create-page">
     <PageHeader
+      icon="pi pi-box"
+      tone="purple"
       :title="t('catalog.articles.createTitle')"
       :subtitle="t('catalog.articles.createSubtitle')"
     />
-    <SectionCard :title="t('common.detail.general')" icon="pi pi-box">
+    <SectionCard tone="purple" :title="t('common.detail.general')" icon="pi pi-box">
       <ArticleForm
         :article="null"
         :categories="categories"

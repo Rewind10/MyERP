@@ -80,20 +80,32 @@ const fields = computed<DetailField[]>(() => {
   const a = article.value
   if (!a) return []
   return [
-    { key: 'sku', label: t('catalog.fields.sku') },
-    { key: 'name', label: t('catalog.fields.name'), value: a.name },
-    { key: 'category', label: t('catalog.fields.category'), value: a.category.name },
-    { key: 'unit', label: t('catalog.fields.unit'), value: `${a.unit.code} · ${a.unit.name}` },
-    { key: 'barcode', label: t('catalog.fields.barcode'), value: a.barcode },
-    { key: 'status', label: t('catalog.fields.status') },
+    { key: 'sku', icon: 'pi pi-hashtag', label: t('catalog.fields.sku') },
+    { key: 'name', icon: 'pi pi-box', label: t('catalog.fields.name'), value: a.name },
+    {
+      key: 'category',
+      icon: 'pi pi-tags',
+      label: t('catalog.fields.category'),
+      value: a.category.name,
+    },
+    {
+      key: 'unit',
+      icon: 'pi pi-calculator',
+      label: t('catalog.fields.unit'),
+      value: `${a.unit.code} · ${a.unit.name}`,
+    },
+    { key: 'barcode', icon: 'pi pi-barcode', label: t('catalog.fields.barcode'), value: a.barcode },
+    { key: 'status', icon: 'pi pi-check-circle', label: t('catalog.fields.status') },
     {
       key: 'description',
+      icon: 'pi pi-align-left',
       label: t('catalog.fields.description'),
       value: a.description,
       wide: true,
     },
     {
       key: 'created_at',
+      icon: 'pi pi-calendar',
       label: t('catalog.fields.createdAt'),
       value: a.created_at ? d(new Date(a.created_at), 'long') : null,
     },
@@ -117,7 +129,7 @@ const fields = computed<DetailField[]>(() => {
     <template v-else-if="article">
       <DetailHeader :title="article.name" :subtitle="article.category.name">
         <template #media>
-          <span class="app-icon-badge media" aria-hidden="true">
+          <span class="app-icon-badge app-icon-badge--lg app-tone-purple" aria-hidden="true">
             <i class="pi pi-box" />
           </span>
         </template>
@@ -154,6 +166,7 @@ const fields = computed<DetailField[]>(() => {
         <TabPanels>
           <TabPanel value="general">
             <SectionCard
+              tone="purple"
               :title="editing ? t('catalog.articles.editTitle') : t('common.detail.general')"
               :icon="editing ? 'pi pi-pencil' : 'pi pi-id-card'"
             >
@@ -199,12 +212,6 @@ const fields = computed<DetailField[]>(() => {
 <style scoped lang="scss">
 .detail-page {
   max-width: 1100px;
-}
-
-.media {
-  width: 64px;
-  height: 64px;
-  font-size: 1.5rem;
 }
 
 .barcode {

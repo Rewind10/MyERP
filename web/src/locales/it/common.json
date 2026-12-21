@@ -104,7 +104,9 @@
     "report": "{first}–{last} di {total}",
     "empty": "Nessun risultato.",
     "loadError": "Impossibile caricare l'elenco.",
-    "actions": "Azioni"
+    "actions": "Azioni",
+    "resetFilters": "Reimposta filtri",
+    "refresh": "Aggiorna l'elenco"
   },
   "form": {
     "required": "Campo obbligatorio",
@@ -112,5 +114,9 @@
   },
   "detail": {
     "general": "Dati generali"
+  },
+  "splash": {
+    "tagline": "Gestione di magazzini, ordini e customer",
+    "restoring": "Ripristino della sessione…"
   }
 }

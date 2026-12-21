@@ -64,14 +64,26 @@ const fields = computed<DetailField[]>(() => {
   const w = warehouse.value
   if (!w) return []
   return [
-    { key: 'code', label: t('warehouses.fields.code') },
-    { key: 'name', label: t('warehouses.fields.name'), value: w.name },
-    { key: 'address', label: t('warehouses.fields.address'), value: w.address, wide: true },
-    { key: 'city', label: t('warehouses.fields.city'), value: w.city },
-    { key: 'province', label: t('warehouses.fields.province'), value: w.province },
-    { key: 'status', label: t('warehouses.fields.status') },
+    { key: 'code', icon: 'pi pi-hashtag', label: t('warehouses.fields.code') },
+    { key: 'name', icon: 'pi pi-building', label: t('warehouses.fields.name'), value: w.name },
+    {
+      key: 'address',
+      icon: 'pi pi-map-marker',
+      label: t('warehouses.fields.address'),
+      value: w.address,
+      wide: true,
+    },
+    { key: 'city', icon: 'pi pi-map', label: t('warehouses.fields.city'), value: w.city },
+    {
+      key: 'province',
+      icon: 'pi pi-flag',
+      label: t('warehouses.fields.province'),
+      value: w.province,
+    },
+    { key: 'status', icon: 'pi pi-check-circle', label: t('warehouses.fields.status') },
     {
       key: 'created_at',
+      icon: 'pi pi-calendar',
       label: t('warehouses.fields.createdAt'),
       value: w.created_at ? d(new Date(w.created_at), 'long') : null,
     },
@@ -98,7 +110,7 @@ const fields = computed<DetailField[]>(() => {
         :subtitle="`${warehouse.address} · ${warehouse.city} (${warehouse.province})`"
       >
         <template #media>
-          <span class="app-icon-badge media" aria-hidden="true">
+          <span class="app-icon-badge app-icon-badge--lg app-tone-orange" aria-hidden="true">
             <i class="pi pi-building" />
           </span>
         </template>
@@ -129,6 +141,7 @@ const fields = computed<DetailField[]>(() => {
         <TabPanels>
           <TabPanel value="general">
             <SectionCard
+              tone="orange"
               :title="editing ? t('warehouses.form.editTitle') : t('common.detail.general')"
               :icon="editing ? 'pi pi-pencil' : 'pi pi-id-card'"
             >
@@ -160,11 +173,5 @@ const fields = computed<DetailField[]>(() => {
   flex-direction: column;
   gap: 1.25rem;
   max-width: 1100px;
-}
-
-.media {
-  width: 64px;
-  height: 64px;
-  font-size: 1.5rem;
 }
 </style>

@@ -44,7 +44,7 @@ const greeting = computed(() => {
     </header>
 
     <div class="grid">
-      <SectionCard :title="t('common.dashboard.profile.title')" icon="pi pi-user">
+      <SectionCard :title="t('common.dashboard.profile.title')" icon="pi pi-user" tone="blue">
         <dl class="profile">
           <div>
             <dt>{{ t('common.dashboard.profile.email') }}</dt>
@@ -65,12 +65,13 @@ const greeting = computed(() => {
         :title="t('common.dashboard.modules.title')"
         :subtitle="t('common.dashboard.modules.subtitle')"
         icon="pi pi-th-large"
+        tone="purple"
       >
         <ul class="modules app-divided">
           <li v-for="module in erpModules" :key="module.key" class="module">
             <span
               class="app-icon-badge app-icon-badge--sm"
-              :class="{ 'app-icon-badge--neutral': !module.available }"
+              :class="module.available ? `app-tone-${module.tone}` : 'app-icon-badge--neutral'"
               aria-hidden="true"
             >
               <i :class="module.icon" />
