@@ -2,6 +2,7 @@ import { createI18n } from 'vue-i18n'
 
 import common from '@/locales/it/common.json'
 import auth from '@/locales/it/auth.json'
+import catalog from '@/locales/it/catalog.json'
 import errors from '@/locales/it/errors.json'
 import settings from '@/locales/it/settings.json'
 import users from '@/locales/it/users.json'
@@ -23,7 +24,7 @@ export const i18n = createI18n({
   locale: 'it',
   fallbackLocale: 'it',
   messages: {
-    it: { common, auth, errors, settings, users, warehouses },
+    it: { common, auth, catalog, errors, settings, users, warehouses },
   },
   datetimeFormats: {
     it: {

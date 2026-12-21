@@ -15,6 +15,12 @@ export interface ServerTableOptions<T> {
   filterKeys: string[]
   /** Elementi per pagina predefiniti. */
   defaultPerPage?: number
+  /**
+   * Stato dell'elenco nell'URL (predefinito). Con false resta in memoria: serve agli
+   * elenchi secondari dentro una pagina (es. la scheda "Assegnazioni" di un dettaglio),
+   * che non devono toccare i parametri dell'URL della pagina.
+   */
+  syncUrl?: boolean
 }
 
 /** Primo valore di un parametro dell'URL come stringa ('' se assente). */
@@ -30,7 +36,8 @@ function queryValue(query: LocationQuery, key: string): string {
  * Lo stato dell'elenco (pagina, elementi per pagina, ordinamento, filtri) vive
  * nell'URL della pagina: un ricaricamento, un link condiviso o i pulsanti
  * avanti/indietro del browser riportano allo stesso elenco. Le azioni dell'utente
- * modificano l'URL; un watcher sull'URL ricarica i dati.
+ * modificano l'URL; un watcher sull'URL ricarica i dati. Con `syncUrl: false` lo stesso
+ * stato resta in memoria (elenchi secondari dentro una pagina).
  *
  * Parametri dell'URL: page, per_page, sort e un parametro per filtro (es. ?search=…&role=agent).
  *
@@ -45,6 +52,7 @@ export function useServerTable<T>(options: ServerTableOptions<T>) {
   /** Rotta dell'elenco: dopo aver lasciato la pagina le modifiche all'URL non ricaricano. */
   const routeName = route.name
   const defaultPerPage = options.defaultPerPage ?? 25
+  const syncUrl = options.syncUrl ?? true
 
   const rows = shallowRef<T[]>([])
   const total = ref(0)
@@ -54,8 +62,8 @@ export function useServerTable<T>(options: ServerTableOptions<T>) {
   const error = shallowRef<unknown>(null)
   let lastRequest = 0
 
-  /** Stato corrente dell'elenco, letto dall'URL. */
-  const query = computed<ListQuery>(() => {
+  /** Stato dell'elenco letto dall'URL. */
+  const urlQuery = computed<ListQuery>(() => {
     const page = Number.parseInt(queryValue(route.query, 'page'), 10)
     const perPage = Number.parseInt(queryValue(route.query, 'per_page'), 10)
     const filters: Record<string, string> = {}
@@ -73,14 +81,32 @@ export function useServerTable<T>(options: ServerTableOptions<T>) {
     }
   })
 
+  /** Stato in memoria, usato con syncUrl: false. */
+  const localQuery = shallowRef<ListQuery>({
+    page: 1,
+    perPage: defaultPerPage,
+    sort: null,
+    filters: {},
+  })
+
+  /** Stato corrente dell'elenco. */
+  const query = computed<ListQuery>(() => (syncUrl ? urlQuery.value : localQuery.value))
+
   /** Indice del primo elemento della pagina, come lo vuole il DataTable. */
   const first = computed(() => (query.value.page - 1) * query.value.perPage)
   /** Campo e verso dell'ordinamento nel formato del DataTable (1 crescente, -1 decrescente). */
   const sortField = computed(() => query.value.sort?.replace(/^-/, '') ?? undefined)
   const sortOrder = computed(() => (query.value.sort?.startsWith('-') ? -1 : 1))
 
-  /** Scrive un nuovo stato nell'URL (replace: non riempie la cronologia a ogni pagina). */
+  /**
+   * Applica un nuovo stato: nell'URL (replace: non riempie la cronologia a ogni pagina)
+   * o in memoria.
+   */
   function navigate(next: ListQuery): void {
+    if (!syncUrl) {
+      localQuery.value = next
+      return
+    }
     const params: LocationQueryRaw = {}
     if (next.page > 1) params.page = String(next.page)
     if (next.perPage !== defaultPerPage) params.per_page = String(next.perPage)
@@ -144,13 +170,17 @@ export function useServerTable<T>(options: ServerTableOptions<T>) {
     rows.value = rows.value.map((current) => (match(current) ? row : current))
   }
 
-  watch(
-    () => route.query,
-    () => {
-      if (route.name === routeName) load()
-    },
-    { immediate: true },
-  )
+  if (syncUrl) {
+    watch(
+      () => route.query,
+      () => {
+        if (route.name === routeName) load()
+      },
+      { immediate: true },
+    )
+  } else {
+    watch(localQuery, load, { immediate: true })
+  }
 
   return reactive({
     rows,

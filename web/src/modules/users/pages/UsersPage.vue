@@ -19,6 +19,7 @@ import StatusTag from '@/shared/components/StatusTag.vue'
 import UserAvatar from '@/shared/components/UserAvatar.vue'
 import { useDebouncedFilter } from '@/shared/composables/useDebouncedFilter'
 import { useServerTable } from '@/shared/composables/useServerTable'
+import { useStatusFilter } from '@/shared/composables/useStatusFilter'
 import { usersApi } from '../api/usersApi'
 import TemporaryPasswordDialog from '../components/TemporaryPasswordDialog.vue'
 import { useAssignableWarehouses } from '../composables/useAssignableWarehouses'
@@ -54,21 +55,16 @@ const search = useDebouncedFilter(table, 'search')
 
 /** Filtri a scelta, sincronizzati con l'URL. */
 const roleFilter = ref<string | null>(table.query.filters.role ?? null)
-const statusFilter = ref<string | null>(table.query.filters.is_active ?? null)
 const warehouseFilter = ref<number | null>(
   table.query.filters.warehouse_id ? Number(table.query.filters.warehouse_id) : null,
 )
 watch(roleFilter, (value) => table.setFilter('role', value))
-watch(statusFilter, (value) => table.setFilter('is_active', value))
 watch(warehouseFilter, (value) => table.setFilter('warehouse_id', value))
 
 const roleOptions = computed(() =>
   roles.value.map((role) => ({ label: t(`common.roles.${role}`), value: role })),
 )
-const statusOptions = [
-  { label: t('common.status.active'), value: '1' },
-  { label: t('common.status.inactive'), value: '0' },
-]
+const { status: statusFilter, statusOptions } = useStatusFilter(table)
 const warehouseOptions = computed(() =>
   warehouses.value.map((w) => ({ label: w.name, value: w.id })),
 )
@@ -88,7 +84,7 @@ function rowMenu(user: User) {
 </script>
 
 <template>
-  <div class="users-page">
+  <div class="app-page">
     <PageHeader :title="t('users.title')" :subtitle="t('users.subtitle')">
       <template #actions>
         <Button
@@ -99,7 +95,7 @@ function rowMenu(user: User) {
       </template>
     </PageHeader>
 
-    <div class="filters">
+    <div class="app-filters">
       <IconField class="search">
         <InputIcon class="pi pi-search" />
         <InputText
@@ -153,8 +149,8 @@ function rowMenu(user: User) {
         <template #body="{ data }">
           <div class="person">
             <UserAvatar :name="data.name" />
-            <div class="person-text">
-              <RouterLink :to="detailRoute(data)" class="person-name">{{ data.name }}</RouterLink>
+            <div class="app-cell-stack">
+              <RouterLink :to="detailRoute(data)" class="app-row-link">{{ data.name }}</RouterLink>
               <span class="app-muted">{{ data.email }}</span>
             </div>
             <Tag
@@ -195,7 +191,7 @@ function rowMenu(user: User) {
           </span>
         </template>
       </Column>
-      <Column class="actions-column">
+      <Column class="app-actions-column">
         <template #body="{ data }">
           <RowActionsMenu :items="rowMenu(data)" />
         </template>
@@ -211,49 +207,10 @@ function rowMenu(user: User) {
 </template>
 
 <style scoped lang="scss">
-.users-page {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-
-  .search {
-    flex: 1 1 280px;
-    max-width: 420px;
-  }
-
-  .filter {
-    min-width: 200px;
-  }
-}
-
 .person {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-
-  &-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-    min-width: 0;
-  }
-
-  &-name {
-    font-weight: 600;
-    color: var(--p-text-color);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--p-primary-color);
-      text-decoration: underline;
-    }
-  }
 }
 
 .warehouse {
@@ -264,10 +221,5 @@ function rowMenu(user: User) {
   .pi {
     color: var(--p-text-muted-color);
   }
-}
-
-:deep(.actions-column) {
-  width: 1%;
-  text-align: right;
 }
 </style>

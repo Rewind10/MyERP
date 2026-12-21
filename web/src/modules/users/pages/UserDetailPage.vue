@@ -20,6 +20,7 @@ import DetailFields from '@/shared/components/detail/DetailFields.vue'
 import DetailHeader from '@/shared/components/detail/DetailHeader.vue'
 import SkeletonForm from '@/shared/components/skeletons/SkeletonForm.vue'
 import { useDetailPage } from '@/shared/composables/useDetailPage'
+import AssignmentsPanel from '@/modules/catalog/components/AssignmentsPanel.vue'
 import type { DetailField } from '@/shared/types/detail'
 import { usersApi } from '../api/usersApi'
 import TemporaryPasswordDialog from '../components/TemporaryPasswordDialog.vue'
@@ -34,7 +35,8 @@ import type { User } from '../types/users'
  *
  * - Intestazione: avatar, nome, email, ruolo e stato; azioni "Modifica" e menu a tre
  *   pallini (nuova password temporanea, attivazione/disattivazione).
- * - Schede: per ora "Dati generali"; ne verranno aggiunte con i moduli successivi.
+ * - Schede: "Dati generali" e, per gli agent, "Articoli assegnati" (?tab=assignments)
+ *   con la giacenza massima di ogni articolo; altre schede arriveranno con i moduli successivi.
  * - Modifica nella pagina stessa: con ?edit=1 i dati generali diventano un modulo
  *   (l'URL permette di aprire la modifica direttamente dal menu dell'elenco).
  * - Il nome dell'utente compare come ultimo elemento del percorso (Utenti › Nome).
@@ -52,11 +54,16 @@ const {
   loadError,
   notFound,
   editing,
+  tab,
   apply,
   setEditing,
+  setTab,
 } = useDetailPage<User>({ fetch: usersApi.get, title: (u) => u.name })
 
 const actions = useUserActions(apply)
+
+/** Scheda "Articoli assegnati": per gli agent, visibile all'admin che gestisce il catalogo. */
+const showAssignments = computed(() => user.value?.role === 'agent' && auth.user?.role === 'admin')
 
 function onSaved(updated: User): void {
   apply(updated)
@@ -135,11 +142,15 @@ const fields = computed<DetailField[]>(() => {
         </template>
       </DetailHeader>
 
-      <Tabs value="general" class="app-detail-tabs">
+      <Tabs :value="tab" class="app-detail-tabs" lazy @update:value="setTab">
         <TabList>
           <Tab value="general">
             <i class="pi pi-id-card" aria-hidden="true" />
             {{ t('common.detail.general') }}
+          </Tab>
+          <Tab v-if="showAssignments" value="assignments">
+            <i class="pi pi-box" aria-hidden="true" />
+            {{ t('users.detail.assignedArticles') }}
           </Tab>
         </TabList>
         <TabPanels>
@@ -165,6 +176,9 @@ const fields = computed<DetailField[]>(() => {
                 </template>
               </DetailFields>
             </SectionCard>
+          </TabPanel>
+          <TabPanel v-if="showAssignments" value="assignments">
+            <AssignmentsPanel :agent-id="user.id" />
           </TabPanel>
         </TabPanels>
       </Tabs>

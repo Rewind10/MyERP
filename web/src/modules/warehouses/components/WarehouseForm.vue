@@ -66,7 +66,7 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <form class="form" novalidate @submit.prevent="submit">
+  <form class="app-form-grid" novalidate @submit.prevent="submit">
     <Message v-if="error" severity="error" role="alert" class="full">{{ error }}</Message>
 
     <FormField
@@ -161,28 +161,3 @@ async function submit(): Promise<void> {
     </div>
   </form>
 </template>
-
-<style scoped lang="scss">
-@use '@/assets/styles/mixins' as *;
-
-.form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.25rem;
-
-  .full {
-    grid-column: 1 / -1;
-  }
-
-  .actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    padding-top: 0.5rem;
-  }
-
-  @include mobile {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

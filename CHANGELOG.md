@@ -16,6 +16,9 @@ perché si rilasciano separatamente (ADR 0016); la versione minore resta allinea
   codice a barre EAN-13 verificato, assegnazione degli articoli agli agent con la giacenza
   massima (`/api/v1/categories`, `/units`, `/articles`, `/article-assignments`); l'agent legge
   i propri articoli da `/api/v1/me/articles`. Dati demo: catalogo generico di 40 articoli.
+- Catalogo (interfaccia): pagina Articoli con dettaglio a schede (dati generali e assegnazioni
+  agli agent), Categorie e Unità di misura gestite in finestra, scheda "Articoli assegnati" nel
+  dettaglio di un agent, pagina "I miei articoli" per l'agent; menu "Catalogo".
 - Gestione utenti (`/api/v1/users`, pagina "Utenti"): su gestisce gli admin, admin gestisce
   agent e operator. Ricerca, filtri, ordinamenti, creazione e modifica, attivazione e
   disattivazione (chiude le sessioni), password temporanea mostrata una sola volta.

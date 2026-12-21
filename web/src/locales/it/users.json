@@ -53,6 +53,7 @@
     "backToList": "Torna all'elenco degli utenti",
     "loadError": "Impossibile caricare l'utente.",
     "passwordTemporary": "Temporanea, da cambiare al prossimo accesso",
-    "passwordSet": "Scelta dall'utente"
+    "passwordSet": "Scelta dall'utente",
+    "assignedArticles": "Articoli assegnati"
   }
 }

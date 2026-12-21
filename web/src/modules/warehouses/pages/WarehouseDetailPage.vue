@@ -40,8 +40,10 @@ const {
   loadError,
   notFound,
   editing,
+  tab,
   apply,
   setEditing,
+  setTab,
 } = useDetailPage<Warehouse>({ fetch: warehousesApi.get, title: (w) => w.name })
 
 const actions = useWarehouseActions(apply)
@@ -117,7 +119,7 @@ const fields = computed<DetailField[]>(() => {
         </template>
       </DetailHeader>
 
-      <Tabs value="general" class="app-detail-tabs">
+      <Tabs :value="tab" class="app-detail-tabs" @update:value="setTab">
         <TabList>
           <Tab value="general">
             <i class="pi pi-id-card" aria-hidden="true" />

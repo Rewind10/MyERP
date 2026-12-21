@@ -20,8 +20,9 @@ export interface DetailPageOptions<T> {
  * - Carica l'elemento indicato dal parametro :id dell'URL e lo ricarica se l'id cambia.
  * - 404 (inesistente) e 403 (non visibile a chi guarda) diventano `notFound`;
  *   gli altri errori `loadError`, con il messaggio già tradotto.
- * - Modalità modifica nell'URL (?edit=1): il menu di un elenco può aprire la modifica
- *   direttamente; entrare e uscire dalla modifica non aggiunge passi alla cronologia.
+ * - Modalità modifica (?edit=1) e scheda aperta (?tab=…) nell'URL: il menu di un elenco
+ *   può aprire la modifica direttamente e un ricaricamento riapre la stessa scheda;
+ *   questi cambi non aggiungono passi alla cronologia.
  * - Il titolo dell'elemento diventa l'ultimo livello del percorso ("Utenti › Mario Rossi").
  */
 export function useDetailPage<T>(options: DetailPageOptions<T>) {
@@ -60,9 +61,28 @@ export function useDetailPage<T>(options: DetailPageOptions<T>) {
   /** Modalità modifica, letta dall'URL. */
   const editing = computed(() => route.query.edit === '1')
 
+  /** Scheda aperta, letta dall'URL; senza parametro è la prima ("general"). */
+  const tab = computed(() => (typeof route.query.tab === 'string' ? route.query.tab : 'general'))
+
+  /** Aggiorna un parametro dell'URL della pagina, conservando gli altri. */
+  function setQueryParam(key: string, value: string | null): void {
+    const query = { ...route.query }
+    if (value === null) {
+      delete query[key]
+    } else {
+      query[key] = value
+    }
+    router.replace({ query })
+  }
+
   /** Entra o esce dalla modalità modifica. */
   function setEditing(value: boolean): void {
-    router.replace({ query: value ? { edit: '1' } : {} })
+    setQueryParam('edit', value ? '1' : null)
+  }
+
+  /** Apre una scheda; la prima non compare nell'URL. */
+  function setTab(value: string | number): void {
+    setQueryParam('tab', String(value) === 'general' ? null : String(value))
   }
 
   watch(
@@ -73,5 +93,5 @@ export function useDetailPage<T>(options: DetailPageOptions<T>) {
     { immediate: true },
   )
 
-  return { item, loading, loadError, notFound, editing, apply, setEditing }
+  return { item, loading, loadError, notFound, editing, tab, apply, setEditing, setTab }
 }

@@ -40,12 +40,17 @@
     "groups": {
       "general": "Generale",
       "registry": "Anagrafiche",
+      "catalog": "Catalogo",
       "administration": "Amministrazione"
     },
     "dashboard": "Dashboard",
     "settings": "Impostazioni",
     "users": "Utenti",
-    "warehouses": "Magazzini"
+    "warehouses": "Magazzini",
+    "articles": "Articoli",
+    "categories": "Categorie",
+    "units": "Unità di misura",
+    "myArticles": "I miei articoli"
   },
   "dashboard": {
     "title": "Dashboard",

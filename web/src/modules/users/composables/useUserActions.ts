@@ -5,6 +5,7 @@ import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
 
 import { errorMessage } from '@/core/http/errorMessage'
+import { useActivation } from '@/shared/composables/useActivation'
 import { usersApi } from '../api/usersApi'
 import type { User } from '../types/users'
 
@@ -18,7 +19,7 @@ export interface UserMenuNavigation {
 
 /**
  * Azioni su un utente condivise tra la pagina "Utenti" e il dettaglio:
- * attivazione e disattivazione (con conferma), nuova password temporanea (con conferma)
+ * attivazione e disattivazione (useActivation, con conferma), nuova password temporanea (con conferma)
  * e voci del menu a tre pallini.
  *
  * La password temporanea generata resta in `temporaryPassword` finché la pagina non la
@@ -47,7 +48,7 @@ export function useUserActions(onUpdated: (user: User) => void) {
   }
 
   /** Esegue un'azione, segnala l'esito e comunica l'utente aggiornato. */
-  async function run(user: User, action: () => Promise<User>, success: string): Promise<void> {
+  async function run(action: () => Promise<User>, success: string): Promise<void> {
     try {
       const updated = await action()
       onUpdated(updated)
@@ -57,25 +58,18 @@ export function useUserActions(onUpdated: (user: User) => void) {
     }
   }
 
-  /** Attiva o disattiva un utente; la disattivazione chiede conferma (chiude le sue sessioni). */
-  function toggleActive(user: User): void {
-    if (!user.is_active) {
-      run(user, () => usersApi.activate(user.id), t('users.activated'))
-      return
-    }
-    confirm.require({
-      header: t('users.confirmDeactivate.title'),
-      message: t('users.confirmDeactivate.message', { name: user.name }),
-      icon: 'pi pi-exclamation-triangle',
-      acceptProps: { label: t('common.actions.deactivate'), severity: 'danger' },
-      rejectProps: {
-        label: t('common.actions.cancel'),
-        severity: 'secondary',
-        variant: 'outlined',
-      },
-      accept: () => run(user, () => usersApi.deactivate(user.id), t('users.deactivated')),
-    })
-  }
+  /** Attivazione e disattivazione (la disattivazione chiude anche le sessioni dell'utente). */
+  const activation = useActivation<User>({
+    activate: usersApi.activate,
+    deactivate: usersApi.deactivate,
+    onUpdated,
+    texts: () => ({
+      activated: t('users.activated'),
+      deactivated: t('users.deactivated'),
+      confirmTitle: t('users.confirmDeactivate.title'),
+      confirmMessage: (u) => t('users.confirmDeactivate.message', { name: u.name }),
+    }),
+  })
 
   /** Genera una nuova password temporanea, dopo conferma, e la prepara per la finestra. */
   function resetPassword(user: User): void {
@@ -90,15 +84,11 @@ export function useUserActions(onUpdated: (user: User) => void) {
         variant: 'outlined',
       },
       accept: () =>
-        run(
-          user,
-          async () => {
-            const result = await usersApi.resetPassword(user.id)
-            showPassword(result.user, result.temporaryPassword)
-            return result.user
-          },
-          t('users.passwordReset'),
-        ),
+        run(async () => {
+          const result = await usersApi.resetPassword(user.id)
+          showPassword(result.user, result.temporaryPassword)
+          return result.user
+        }, t('users.passwordReset')),
     })
   }
 
@@ -119,18 +109,7 @@ export function useUserActions(onUpdated: (user: User) => void) {
         visible: user.is_active,
       },
       { separator: true },
-      user.is_active
-        ? {
-            label: t('common.actions.deactivate'),
-            icon: 'pi pi-ban',
-            danger: true,
-            command: () => toggleActive(user),
-          }
-        : {
-            label: t('common.actions.activate'),
-            icon: 'pi pi-replay',
-            command: () => toggleActive(user),
-          },
+      activation.menuItem(user),
     ]
   }
 
@@ -139,7 +118,7 @@ export function useUserActions(onUpdated: (user: User) => void) {
     passwordOwner,
     showPassword,
     closePassword,
-    toggleActive,
+    toggleActive: activation.toggleActive,
     resetPassword,
     menuItems,
   }

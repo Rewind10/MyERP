@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import Button from 'primevue/button'
@@ -15,6 +14,7 @@ import RowActionsMenu from '@/shared/components/RowActionsMenu.vue'
 import StatusTag from '@/shared/components/StatusTag.vue'
 import { useDebouncedFilter } from '@/shared/composables/useDebouncedFilter'
 import { useServerTable } from '@/shared/composables/useServerTable'
+import { useStatusFilter } from '@/shared/composables/useStatusFilter'
 import { warehousesApi } from '../api/warehousesApi'
 import { useWarehouseActions } from '../composables/useWarehouseActions'
 import type { Warehouse } from '../types/warehouses'
@@ -43,12 +43,7 @@ const actions = useWarehouseActions((warehouse) =>
 const search = useDebouncedFilter(table, 'search')
 
 /** Filtro per stato, sincronizzato con l'URL. */
-const status = ref<string | null>(table.query.filters.is_active ?? null)
-watch(status, (value) => table.setFilter('is_active', value))
-const statusOptions = [
-  { label: t('common.status.active'), value: '1' },
-  { label: t('common.status.inactive'), value: '0' },
-]
+const { status, statusOptions } = useStatusFilter(table)
 
 /** Pagina di dettaglio di un magazzino; con edit si apre in modalità modifica. */
 function detailRoute(warehouse: Warehouse, edit = false) {
@@ -69,7 +64,7 @@ function rowMenu(warehouse: Warehouse) {
 </script>
 
 <template>
-  <div class="warehouses-page">
+  <div class="app-page">
     <PageHeader :title="t('warehouses.title')" :subtitle="t('warehouses.subtitle')">
       <template #actions>
         <Button
@@ -80,7 +75,7 @@ function rowMenu(warehouse: Warehouse) {
       </template>
     </PageHeader>
 
-    <div class="filters">
+    <div class="app-filters">
       <IconField class="search">
         <InputIcon class="pi pi-search" />
         <InputText
@@ -118,13 +113,13 @@ function rowMenu(warehouse: Warehouse) {
             <span class="app-icon-badge app-icon-badge--sm" aria-hidden="true">
               <i class="pi pi-building" />
             </span>
-            <RouterLink :to="detailRoute(data)" class="warehouse-name">{{ data.name }}</RouterLink>
+            <RouterLink :to="detailRoute(data)" class="app-row-link">{{ data.name }}</RouterLink>
           </div>
         </template>
       </Column>
       <Column field="city" :header="t('warehouses.fields.city')" sortable>
         <template #body="{ data }">
-          <div class="place">
+          <div class="app-cell-stack">
             <span>{{ data.city }} ({{ data.province }})</span>
             <span class="app-muted">{{ data.address }}</span>
           </div>
@@ -135,7 +130,7 @@ function rowMenu(warehouse: Warehouse) {
           <StatusTag :active="data.is_active" />
         </template>
       </Column>
-      <Column class="actions-column">
+      <Column class="app-actions-column">
         <template #body="{ data }">
           <RowActionsMenu :items="rowMenu(data)" />
         </template>
@@ -145,52 +140,9 @@ function rowMenu(warehouse: Warehouse) {
 </template>
 
 <style scoped lang="scss">
-.warehouses-page {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-
-  .search {
-    flex: 1 1 280px;
-    max-width: 420px;
-  }
-
-  .filter {
-    min-width: 200px;
-  }
-}
-
 .warehouse {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-
-  &-name {
-    font-weight: 600;
-    color: var(--p-text-color);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--p-primary-color);
-      text-decoration: underline;
-    }
-  }
-}
-
-.place {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-}
-
-:deep(.actions-column) {
-  width: 1%;
-  text-align: right;
 }
 </style>

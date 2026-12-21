@@ -94,3 +94,94 @@
     gap: 0.5rem;
   }
 }
+
+// Modulo in una finestra di dialogo: campi in colonna.
+.app-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// Pagina dell'area riservata: blocchi in colonna con spaziatura uniforme.
+.app-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+// Riga dei filtri sopra un elenco: ricerca che si allarga, filtri a scelta di larghezza minima.
+.app-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .search {
+    flex: 1 1 280px;
+    max-width: 420px;
+  }
+
+  .filter {
+    min-width: 200px;
+  }
+}
+
+// Cella su due righe: testo principale e testo secondario sotto.
+.app-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+// Numero evidenziato in una cella (conteggi).
+.app-count {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--p-content-hover-background);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+// Colonna delle azioni di riga (menu a tre pallini): stretta e allineata a destra.
+.app-actions-column {
+  width: 1%;
+  text-align: right;
+}
+
+// Collegamento al dettaglio nel testo principale di una riga.
+.app-row-link {
+  font-weight: 600;
+  color: var(--p-text-color);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--p-primary-color);
+    text-decoration: underline;
+  }
+}
+
+// Modulo su due colonne (una su schermi stretti): `.full` occupa tutta la riga,
+// `.actions` raccoglie i pulsanti in fondo, allineati a destra.
+.app-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}

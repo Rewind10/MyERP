@@ -106,14 +106,15 @@ Fatto nel passo 1:
   con decimali bloccati se usate, articoli con EAN-13 facoltativo, assegnazioni agli agent con
   giacenza massima, un agent alla volta), solo admin; l'agent vede i propri articoli.
   Categorie e unità in finestra, articoli con pagina di dettaglio. Catalogo demo generico.
-- 3b-1 API scritte (modulo Catalog, contratti `UserDirectory` estesi, test).
+- 3b-1 API verificate e committate (modulo Catalog, contratti `UserDirectory` estesi, test).
+- 3b-2 front-end scritto: modulo `catalog` (Articoli con dettaglio a schede, Categorie e Unità
+  in finestra, pannello Assegnazioni riusato nel dettaglio agent, "I miei articoli").
+  Codice comune estratto: `resourceApi`, `useActivation`, `useDialogRegistry`,
+  `useStatusFilter`, `useQuantity`, classi `app-page`, `app-filters`, `app-form-grid`…
 
 Prossime attività:
-1. Verifica di 3b-1 (`migrate:fresh --seed`, test, Larastan, Pint) e commit `api`.
-2. 3b-2 front-end: Articoli (elenco, dettaglio con schede Dati generali e Assegnazioni),
-   Categorie e Unità di misura in finestra, scheda "Articoli assegnati" nel dettaglio agent,
-   pagina "I miei articoli" per l'agent; commit `web`.
-3. 3c: customer.
+1. Verifica di 3b-2 (test, type-check, lint, prova nel browser) e commit `web`.
+2. 3c: customer.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

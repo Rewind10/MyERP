@@ -24,6 +24,8 @@ web/
 │  │  ├─ http/
 │  │  │  ├─ apiClient.ts            Istanza Axios: Bearer token, refresh su 401, errori in ApiError
 │  │  │  ├─ apiError.ts             Errore nel formato uniforme del back-end (ADR 0015)
+│  │  │  ├─ resourceApi.ts          Chiamate comuni di un'anagrafica (elenco, dettaglio, creazione,
+│  │  │  │                          modifica, attivazione), riusate dai moduli
 │  │  │  ├─ requestProgress.ts      Contatore delle richieste in corso (barra di avanzamento)
 │  │  │  └─ errorMessage.ts         Messaggio tradotto per codice di errore
 │  │  ├─ auth/
@@ -49,8 +51,9 @@ web/
 │  │                                StatusTag, RoleTag, RowActionsMenu, AppDataTable, ThemeControls,
 │  │                                TopProgressBar, forms/ (FormField), detail/ (DetailHeader,
 │  │                                DetailFields), skeletons/ (SkeletonForm, SkeletonTable)
-│  ├─ shared/composables/           useServerTable, useDebouncedFilter, useDetailPage,
-│  │                                useFormErrors, useClipboard
+│  ├─ shared/composables/           useServerTable, useDebouncedFilter, useStatusFilter,
+│  │                                useDetailPage, useActivation, useDialogRegistry,
+│  │                                useFormErrors, useQuantity, useClipboard
 │  ├─ shared/types/pagination.ts    Tipi degli elenchi paginati e parametri delle richieste
 │  ├─ shared/utils.ts               Funzioni di utilità (es. iniziali per gli avatar)
 │  ├─ locales/it/                   Un file JSON per area: common, auth, errors, settings…
@@ -129,6 +132,17 @@ classe `app-detail-tabs`); i campi in sola lettura sono mostrati da `DetailField
 Le rotte di dettaglio e di creazione indicano la pagina genitore in `meta.parent`
 (percorso "Utenti › Mario Rossi" e voce del menu evidenziata).
 
+**Anagrafiche piccole.** Categorie e unità di misura non hanno pagina di dettaglio:
+si creano e modificano in una finestra. `useDialogRegistry` raccoglie la logica comune
+(apertura della finestra, aggiornamento della riga, menu con modifica e attivazione).
+L'attivazione e la disattivazione di qualsiasi anagrafica passano da `useActivation`
+(conferma prima di disattivare, messaggi di esito). Le schede di un dettaglio che
+contengono un elenco (es. "Assegnazioni") usano `useServerTable` con `syncUrl: false`,
+così non toccano l'URL della pagina; la scheda aperta è invece nell'URL (`?tab=`).
+
+**Quantità.** Le API restituiscono le quantità come stringhe con tre decimali; `useQuantity`
+le mostra nel formato italiano con al più i decimali dell'unità di misura ("12,5 KG").
+
 **Moduli (form).** La modifica avviene nella pagina di dettaglio, la creazione in una
 pagina dedicata (`/users/new`); entrambe usano lo stesso componente di modulo del modulo
 (es. `UserForm`). `FormField` mostra etichetta, campo ed errore; `useFormErrors` riporta
@@ -182,6 +196,7 @@ Regole:
 | auth (login, sessione) | Completato |
 | dashboard (vuota) | Completato |
 | settings (Impostazioni, solo `su`) | Completato |
-| auth: cambio password (obbligatorio con password temporanea) | In verifica |
-| users (Utenti: `su` e `admin`) | In verifica |
-| warehouses (Magazzini: solo `admin`) | In verifica |
+| auth: cambio password (obbligatorio con password temporanea) | Completato |
+| users (Utenti: `su` e `admin`) | Completato |
+| warehouses (Magazzini: solo `admin`) | Completato |
+| catalog (Articoli, Categorie, Unità di misura, Assegnazioni: `admin`; I miei articoli: `agent`) | In verifica |

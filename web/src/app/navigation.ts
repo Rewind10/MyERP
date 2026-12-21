@@ -47,6 +47,35 @@ export const navigation: NavigationGroup[] = [
     ],
   },
   {
+    label: 'common.menu.groups.catalog',
+    items: [
+      {
+        label: 'common.menu.articles',
+        icon: 'pi pi-box',
+        to: { name: 'articles' },
+        roles: ['admin'],
+      },
+      {
+        label: 'common.menu.categories',
+        icon: 'pi pi-tags',
+        to: { name: 'categories' },
+        roles: ['admin'],
+      },
+      {
+        label: 'common.menu.units',
+        icon: 'pi pi-calculator',
+        to: { name: 'units' },
+        roles: ['admin'],
+      },
+      {
+        label: 'common.menu.myArticles',
+        icon: 'pi pi-box',
+        to: { name: 'my-articles' },
+        roles: ['agent'],
+      },
+    ],
+  },
+  {
     label: 'common.menu.groups.administration',
     items: [
       { label: 'common.menu.settings', icon: 'pi pi-cog', to: { name: 'settings' }, roles: ['su'] },
