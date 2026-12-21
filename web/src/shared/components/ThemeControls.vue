@@ -46,7 +46,9 @@ const swatch: Record<AccentColor, string> = {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+@use '@/assets/styles/variables' as *;
+
 .theme-controls {
   display: flex;
   align-items: center;
@@ -57,10 +59,10 @@ const swatch: Record<AccentColor, string> = {
   display: flex;
 }
 
-/* Area cliccabile di 44px, pallino visibile di 22px. */
+// Area cliccabile di 44px, pallino visibile di 22px.
 .accent {
-  width: 44px;
-  height: 44px;
+  width: $touch-target;
+  height: $touch-target;
   padding: 0;
   border: none;
   background: transparent;
@@ -68,24 +70,24 @@ const swatch: Record<AccentColor, string> = {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-}
 
-.dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--app-surface);
-}
+  .dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--app-surface);
+  }
 
-.accent.selected .dot {
-  box-shadow:
-    0 0 0 2px var(--app-surface),
-    0 0 0 4px var(--p-text-color);
-}
+  &.selected .dot {
+    box-shadow:
+      0 0 0 2px var(--app-surface),
+      0 0 0 4px var(--p-text-color);
+  }
 
-.accent:focus-visible {
-  outline: 2px solid var(--p-primary-color);
-  outline-offset: -2px;
-  border-radius: 50%;
+  &:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: -2px;
+    border-radius: 50%;
+  }
 }
 </style>

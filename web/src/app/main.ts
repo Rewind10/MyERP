@@ -2,7 +2,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 
 import 'primeicons/primeicons.css'
-import '@/assets/styles/main.css'
+import '@/assets/styles/main.scss'
 
 import App from './App.vue'
 import { router } from './router'

@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 
 import { clearAccessToken, setAccessToken } from '@/core/auth/accessToken'
 import { emitSessionExpired } from '@/core/auth/sessionEvents'
+import { clearSessionHint, hasSessionHint, setSessionHint } from '@/core/auth/sessionHint'
 import { authApi } from '../api/authApi'
 import type { AuthTokenResponse, User } from '../types/auth'
 
@@ -42,6 +43,7 @@ export const useAuthStore = defineStore('auth', () => {
   /** Salva token e utente ricevuti dal back-end e programma il prossimo rinnovo. */
   function applyTokens(response: AuthTokenResponse): void {
     setAccessToken(response.access_token)
+    setSessionHint()
     user.value = response.user
     scheduleRefresh(response.expires_in)
   }
@@ -71,6 +73,7 @@ export const useAuthStore = defineStore('auth', () => {
   function clearSession(): void {
     cancelRefresh()
     clearAccessToken()
+    clearSessionHint()
     user.value = null
   }
 
@@ -126,8 +129,15 @@ export const useAuthStore = defineStore('auth', () => {
    * Prova a ripristinare la sessione al caricamento dell'applicazione.
    * Eseguita una sola volta: chiamate successive attendono la stessa operazione.
    * L'assenza di una sessione valida non è un errore: l'utente resta non autenticato.
+   *
+   * Se nel browser non risulta una sessione (sessionHint) non si chiama il back-end:
+   * la pagina di login compare subito, senza attendere un 401 inutile.
    */
   function initialize(): Promise<void> {
+    if (!initializing && !hasSessionHint()) {
+      initialized.value = true
+      initializing = Promise.resolve()
+    }
     if (!initializing) {
       initializing = refresh()
         .catch(() => clearSession())

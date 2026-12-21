@@ -26,6 +26,7 @@ web/
 │  │  │  └─ errorMessage.ts         Messaggio tradotto per codice di errore
 │  │  ├─ auth/
 │  │  │  ├─ accessToken.ts          Access token solo in memoria
+│  │  │  ├─ sessionHint.ts          Indicatore "sessione presente" in localStorage (nessun token)
 │  │  │  └─ sessionEvents.ts        Notifica di sessione scaduta
 │  │  └─ theme/useTheme.ts          Modalità chiara/scura e colore principale (localStorage)
 │  ├─ layouts/
@@ -41,11 +42,11 @@ web/
 │  │     ├─ types/                  Tipi TypeScript
 │  │     ├─ __tests__/              Test Vitest del modulo
 │  │     └─ routes.ts               Rotte del modulo con meta { public, roles, layout }
-│  ├─ shared/components/            Componenti comuni: ThemeControls, TopProgressBar,
-│  │                                skeletons/ (SkeletonForm, SkeletonTable)
+│  ├─ shared/components/            Componenti comuni: AppLogo, UserAvatar, PageHeader, SectionCard,
+│  │                                ThemeControls, TopProgressBar, skeletons/ (SkeletonForm, SkeletonTable)
 │  ├─ shared/utils.ts               Funzioni di utilità (es. iniziali per gli avatar)
 │  ├─ locales/it/                   Un file JSON per area: common, auth, errors, settings…
-│  └─ assets/styles/main.css        Stili globali basati sulle variabili del tema (--p-*)
+│  └─ assets/styles/                Stili globali SCSS (vedi "Stili")
 └─ env.d.ts                         Tipi dei meta delle rotte
 ```
 
@@ -56,7 +57,8 @@ Login ──► access token in memoria + cookie httpOnly del refresh token
    │
    ├─ timer: rinnovo 30 s prima della scadenza ──► /auth/refresh
    ├─ 401 da una chiamata ──► un solo tentativo di rinnovo, poi ripete la richiesta
-   ├─ ricaricamento pagina ──► la guardia del router ripristina la sessione dal cookie
+   ├─ ricaricamento pagina ──► se risulta una sessione (sessionHint) la guardia la ripristina
+   │                           dal cookie, mostrando la schermata di avvio; altrimenti login immediato
    └─ rinnovo fallito ──► sessione pulita, ritorno al login con "redirect"
 ```
 
@@ -64,6 +66,10 @@ Login ──► access token in memoria + cookie httpOnly del refresh token
 - Tra **schede diverse** i rinnovi sono serializzati con la Web Locks API: il refresh token
   ruota a ogni uso e due rinnovi simultanei verrebbero letti dal back-end come un riuso.
 - Dopo il login si torna alla pagina richiesta in origine; sono accettati solo percorsi interni.
+- **Indicatore di sessione**: il cookie del refresh token è `httpOnly` e JavaScript non può
+  sapere se esiste. Un indicatore non segreto in `localStorage` (impostato al login e al rinnovo,
+  eliminato al logout o alla scadenza) evita di chiamare `/auth/refresh` quando non c'è
+  nessuna sessione: la pagina di login compare subito.
 
 ## Caricamenti
 
@@ -84,6 +90,27 @@ Due meccanismi complementari:
 ```
 
 Le azioni puntuali (salvataggi, ripristini) mostrano lo stato sul pulsante (`:loading`).
+
+## Stili
+
+SCSS (compilatore `sass-embedded`). Il foglio principale `assets/styles/main.scss` è l'unico
+punto di ingresso degli stili globali e importa i parziali:
+
+| File | Contenuto |
+| --- | --- |
+| `_variables.scss` | Variabili SCSS: breakpoint, raggi, misure ricorrenti |
+| `_mixins.scss` | `mobile`, `reduced-motion`, `focus-ring` |
+| `_tokens.scss` | Variabili CSS dell'app (`--app-background`, `--app-surface`, `--app-border`) |
+| `_base.scss` | Font, `box-sizing`, `body` |
+| `_components.scss` | Classi riutilizzabili: `.app-card`, `.app-muted`, `.app-section-title`, `.app-icon-badge` (`--sm`, `--neutral`), `.app-divided` |
+
+Regole:
+- Un blocco usato in più pagine va nel foglio principale (classe `app-*`) o diventa un
+  componente condiviso se ripete anche il markup.
+- Lo stile specifico di un componente resta nel componente: `<style scoped lang="scss">`,
+  annidato, con variabili e mixin importati da `@use '@/assets/styles/variables' as *`
+  e `@use '@/assets/styles/mixins' as *`.
+- Colori solo tramite variabili del tema (`--p-*`) e dell'app (`--app-*`), mai valori fissi.
 
 ## Convenzioni
 - Codice in inglese, commenti TSDoc dettagliati in italiano su ogni funzione, composable e store.

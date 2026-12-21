@@ -10,6 +10,8 @@ import Tag from 'primevue/tag'
 
 import { ApiError } from '@/core/http/apiError'
 import { errorMessage } from '@/core/http/errorMessage'
+import PageHeader from '@/shared/components/PageHeader.vue'
+import SectionCard from '@/shared/components/SectionCard.vue'
 import SkeletonForm from '@/shared/components/skeletons/SkeletonForm.vue'
 import { settingsApi } from '../api/settingsApi'
 import type { Setting } from '../types/settings'
@@ -143,12 +145,8 @@ onMounted(load)
 
 <template>
   <div class="settings">
-    <div class="header">
-      <div>
-        <h1>{{ t('settings.title') }}</h1>
-        <p class="muted">{{ t('settings.subtitle') }}</p>
-      </div>
-      <div class="actions">
+    <PageHeader :title="t('settings.title')" :subtitle="t('settings.subtitle')">
+      <template #actions>
         <Button
           :label="t('settings.discard')"
           severity="secondary"
@@ -163,133 +161,75 @@ onMounted(load)
           :disabled="!dirtyKeys.length"
           @click="save"
         />
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <Message v-if="loadError" severity="error">{{ t('settings.loadError') }} {{ loadError }}</Message>
 
     <SkeletonForm v-if="loading" :sections="2" :rows="3" />
 
-    <section v-for="{ group, settings } in groups" :key="group" class="group">
-      <h2>
-        <i :class="groupIcons[group] ?? 'pi pi-sliders-h'" aria-hidden="true" />
-        {{ t(`settings.groups.${group}`) }}
-      </h2>
+    <SectionCard
+      v-for="{ group, settings } in groups"
+      :key="group"
+      :title="t(`settings.groups.${group}`)"
+      :icon="groupIcons[group] ?? 'pi pi-sliders-h'"
+      flush
+    >
+      <div class="app-divided">
+        <div v-for="item in settings" :key="item.key" class="row">
+          <span class="app-icon-badge" aria-hidden="true">
+            <i :class="itemIcons[item.key] ?? 'pi pi-sliders-h'" />
+          </span>
+          <div class="info">
+            <label :for="item.key" class="label">
+              {{ t(`settings.items.${i18nId(item.key)}.label`) }}
+              <Tag v-if="item.customized" :value="t('settings.customized')" severity="info" />
+            </label>
+            <p class="app-muted">{{ t(`settings.items.${i18nId(item.key)}.description`) }}</p>
+            <Divider class="divider" />
+            <p class="hint">
+              {{ t('settings.default', { value: item.default }) }}
+              <template v-if="item.updated_by && item.updated_at">
+                · {{ t('settings.lastChange', { name: item.updated_by.name, date: d(new Date(item.updated_at), 'long') }) }}
+              </template>
+            </p>
+          </div>
 
-      <div v-for="item in settings" :key="item.key" class="row">
-        <span class="item-icon" aria-hidden="true">
-          <i :class="itemIcons[item.key] ?? 'pi pi-sliders-h'" />
-        </span>
-        <div class="info">
-          <label :for="item.key" class="label">
-            {{ t(`settings.items.${i18nId(item.key)}.label`) }}
-            <Tag v-if="item.customized" :value="t('settings.customized')" severity="info" />
-          </label>
-          <p class="muted">{{ t(`settings.items.${i18nId(item.key)}.description`) }}</p>
-          <Divider class="divider" />
-          <p class="hint">
-            {{ t('settings.default', { value: item.default }) }}
-            <template v-if="item.updated_by && item.updated_at">
-              · {{ t('settings.lastChange', { name: item.updated_by.name, date: d(new Date(item.updated_at), 'long') }) }}
-            </template>
-          </p>
-        </div>
-
-        <div class="control">
-          <InputNumber
-            v-model="drafts[item.key]"
-            :input-id="item.key"
-            :min="item.min ?? undefined"
-            :max="item.max ?? undefined"
-            :suffix="` ${t(`settings.units.${i18nId(item.key)}`)}`"
-            :use-grouping="false"
-            :invalid="!!errors[item.key]"
-            show-buttons
-          />
-          <small v-if="errors[item.key]" class="error" role="alert">{{ errors[item.key] }}</small>
-          <Button
-            :label="t('settings.reset')"
-            icon="pi pi-undo"
-            severity="secondary"
-            variant="text"
-            size="small"
-            :disabled="!item.customized"
-            :loading="resetting === item.key"
-            @click="reset(item.key)"
-          />
+          <div class="control">
+            <InputNumber
+              v-model="drafts[item.key]"
+              :input-id="item.key"
+              :min="item.min ?? undefined"
+              :max="item.max ?? undefined"
+              :suffix="` ${t(`settings.units.${i18nId(item.key)}`)}`"
+              :use-grouping="false"
+              :invalid="!!errors[item.key]"
+              show-buttons
+            />
+            <small v-if="errors[item.key]" class="error" role="alert">{{ errors[item.key] }}</small>
+            <Button
+              :label="t('settings.reset')"
+              icon="pi pi-undo"
+              severity="secondary"
+              variant="text"
+              size="small"
+              :disabled="!item.customized"
+              :loading="resetting === item.key"
+              @click="reset(item.key)"
+            />
+          </div>
         </div>
       </div>
-    </section>
+    </SectionCard>
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .settings {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   max-width: 960px;
-}
-
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.625rem;
-}
-
-.actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.muted {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--p-text-muted-color);
-}
-
-.group {
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.group h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 1rem 1.5rem;
-  font-size: 1rem;
-  border-bottom: 1px solid var(--app-border);
-}
-
-.group h2 .pi {
-  color: var(--p-primary-color);
-}
-
-.item-icon {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--p-highlight-background);
-  color: var(--p-highlight-color);
-}
-
-.divider {
-  margin: 0.5rem 0 0.25rem;
 }
 
 .row {
@@ -298,40 +238,40 @@ h1 {
   justify-content: space-between;
   gap: 1rem 2rem;
   padding: 1.25rem 1.5rem;
-}
 
-.row + .row {
-  border-top: 1px solid var(--app-border);
-}
+  .info {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
 
-.info {
-  flex: 1 1 320px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
 
-.label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-}
+  .divider {
+    margin: 0.5rem 0 0.25rem;
+  }
 
-.hint {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--p-text-muted-color);
-}
+  .hint {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--p-text-muted-color);
+  }
 
-.control {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.25rem;
-}
+  .control {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+  }
 
-.error {
-  color: var(--p-red-500);
+  .error {
+    color: var(--p-red-500);
+  }
 }
 </style>

@@ -9,6 +9,7 @@ import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Message from 'primevue/message'
 
+import AppLogo from '@/shared/components/AppLogo.vue'
 import { errorMessage } from '@/core/http/errorMessage'
 import { useAuthStore } from '../stores/authStore'
 
@@ -54,15 +55,12 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <div class="card">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">M</span>
-      <span class="name">{{ t('common.appName') }}</span>
-    </div>
+  <div class="app-card login-card">
+    <AppLogo size="md" />
 
     <div class="heading">
       <h1>{{ t('auth.login.title') }}</h1>
-      <p>{{ t('auth.login.subtitle') }}</p>
+      <p class="app-muted">{{ t('auth.login.subtitle') }}</p>
     </div>
 
     <Message v-if="error" severity="error" role="alert">{{ error }}</Message>
@@ -117,82 +115,52 @@ async function submit(): Promise<void> {
   </div>
 </template>
 
-<style scoped>
-.card {
+<style scoped lang="scss">
+@use '@/assets/styles/variables' as *;
+
+.login-card {
   width: 100%;
   max-width: 400px;
   padding: 2.5rem;
-  border-radius: 16px;
+  border-radius: $radius-xl;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.06);
-}
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.125rem;
-  font-weight: 700;
-  background: var(--p-primary-color);
-  color: var(--p-primary-contrast-color);
-}
-
-.name {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.heading h1 {
-  margin: 0 0 0.375rem;
-  font-size: 1.625rem;
-}
-
-.heading p {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--p-text-muted-color);
+  .heading h1 {
+    margin: 0 0 0.375rem;
+    font-size: 1.625rem;
+  }
 }
 
 .form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-}
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
 
-.field label {
-  font-size: 0.875rem;
-  font-weight: 500;
-}
+    label {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+  }
 
-.label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
+  .label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
 
-/* Recupero password fuori dalla versione base: link visibile ma non attivo. */
-.forgot {
-  font-size: 0.8125rem;
-  color: var(--p-text-muted-color);
-  cursor: not-allowed;
+  // Recupero password fuori dalla versione base: link visibile ma non attivo.
+  .forgot {
+    font-size: 0.8125rem;
+    color: var(--p-text-muted-color);
+    cursor: not-allowed;
+  }
 }
 </style>

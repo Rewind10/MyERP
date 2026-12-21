@@ -1,0 +1,64 @@
+// =============================================================================
+// Classi riutilizzabili tra le pagine (prefisso "app-" per non confondersi con
+// le classi di PrimeVue, che iniziano con "p-").
+// =============================================================================
+
+@use 'variables' as *;
+
+// Riquadro con sfondo, bordo e angoli arrotondati.
+.app-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+// Testo secondario (descrizioni, sottotitoli, note).
+.app-muted {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--p-text-muted-color);
+}
+
+// Titolo di sezione con icona nel colore principale.
+.app-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1rem;
+
+  .pi {
+    color: var(--p-primary-color);
+  }
+}
+
+// Riquadro quadrato con un'icona al centro.
+// Varianti: --sm (più piccolo), --neutral (grigio, per elementi non attivi).
+.app-icon-badge {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--p-highlight-background);
+  color: var(--p-highlight-color);
+
+  &--sm {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-sm;
+  }
+
+  &--neutral {
+    background: var(--p-content-hover-background);
+    color: var(--p-text-muted-color);
+  }
+}
+
+// Elenco di righe separate da una linea sottile.
+.app-divided > * + * {
+  border-top: 1px solid var(--app-border);
+}

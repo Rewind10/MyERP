@@ -3,15 +3,15 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import type { MenuItem } from 'primevue/menuitem'
-import Avatar from 'primevue/avatar'
 import Breadcrumb from 'primevue/breadcrumb'
 import Button from 'primevue/button'
 import Divider from 'primevue/divider'
 import Menu from 'primevue/menu'
 import Tag from 'primevue/tag'
 
+import AppLogo from '@/shared/components/AppLogo.vue'
 import ThemeControls from '@/shared/components/ThemeControls.vue'
-import { initials } from '@/shared/utils'
+import UserAvatar from '@/shared/components/UserAvatar.vue'
 import { navigationFor } from '@/app/navigation'
 import { APP_VERSION } from '@/app/version'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
@@ -54,7 +54,6 @@ function toggleSidebar(): void {
 }
 
 const menu = computed(() => (auth.user ? navigationFor(auth.user.role) : []))
-const userInitials = computed(() => initials(auth.user?.name ?? ''))
 
 /** Percorso: Home (dashboard) e, nelle altre pagine, il titolo della pagina corrente. */
 const breadcrumbHome = computed<MenuItem>(() => ({
@@ -98,8 +97,7 @@ async function logout(): Promise<void> {
           @click="toggleSidebar"
         />
         <RouterLink :to="{ name: 'dashboard' }" class="brand">
-          <span class="logo" aria-hidden="true">M</span>
-          <span class="name">{{ t('common.appName') }}</span>
+          <AppLogo />
         </RouterLink>
       </div>
 
@@ -112,7 +110,7 @@ async function logout(): Promise<void> {
         aria-controls="user-menu"
         @click="toggleUserMenu"
       >
-        <Avatar :label="userInitials" shape="circle" class="avatar" />
+        <UserAvatar :name="auth.user.name" />
         <span class="user-text">
           <span class="user-name">{{ auth.user.name }}</span>
           <span class="user-role">{{ t(`common.roles.${auth.user.role}`) }}</span>
@@ -123,16 +121,16 @@ async function logout(): Promise<void> {
       <Menu id="user-menu" ref="userMenu" :model="userMenuItems" popup class="user-menu">
         <template #start>
           <div v-if="auth.user" class="menu-profile">
-            <Avatar :label="userInitials" shape="circle" size="large" class="avatar" />
+            <UserAvatar :name="auth.user.name" size="large" />
             <div class="menu-profile-text">
               <strong>{{ auth.user.name }}</strong>
-              <span class="muted">{{ auth.user.email }}</span>
+              <span class="app-muted">{{ auth.user.email }}</span>
               <Tag :value="t(`common.roles.${auth.user.role}`)" rounded class="menu-role" />
             </div>
           </div>
           <Divider class="menu-divider" />
           <div class="menu-theme">
-            <span class="muted">{{ t('common.theme.title') }}</span>
+            <span class="app-muted">{{ t('common.theme.title') }}</span>
             <ThemeControls />
           </div>
           <Divider class="menu-divider" />
@@ -181,16 +179,19 @@ async function logout(): Promise<void> {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+@use '@/assets/styles/variables' as *;
+@use '@/assets/styles/mixins' as *;
+
 .app-layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Barra superiore */
+// Barra superiore
 .topbar {
-  height: 64px;
+  height: $topbar-height;
   padding: 0 1rem 0 0.75rem;
   display: flex;
   align-items: center;
@@ -198,44 +199,24 @@ async function logout(): Promise<void> {
   gap: 1rem;
   background: var(--app-surface);
   border-bottom: 1px solid var(--app-border);
-}
 
-.left {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
+  .left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--p-text-color);
-  text-decoration: none;
-}
-
-.logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  background: var(--p-primary-color);
-  color: var(--p-primary-contrast-color);
-}
-
-.name {
-  font-size: 1.125rem;
-  font-weight: 700;
+  .brand {
+    color: var(--p-text-color);
+    text-decoration: none;
+  }
 }
 
 .user-button {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  min-height: 44px;
+  min-height: $touch-target;
   padding: 0.25rem 0.75rem 0.25rem 0.25rem;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -243,60 +224,51 @@ async function logout(): Promise<void> {
   color: var(--p-text-color);
   font: inherit;
   cursor: pointer;
+
+  &:hover {
+    background: var(--p-content-hover-background);
+    border-color: var(--app-border);
+  }
+
+  @include focus-ring;
+
+  .user-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+
+  .user-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .user-role {
+    font-size: 0.75rem;
+    color: var(--p-text-muted-color);
+  }
+
+  .chevron {
+    font-size: 0.75rem;
+    color: var(--p-text-muted-color);
+  }
 }
 
-.user-button:hover {
-  background: var(--p-content-hover-background);
-  border-color: var(--app-border);
-}
-
-.user-button:focus-visible {
-  outline: 2px solid var(--p-primary-color);
-  outline-offset: 2px;
-}
-
-.avatar {
-  background: var(--p-primary-color);
-  color: var(--p-primary-contrast-color);
-  font-weight: 600;
-}
-
-.user-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.2;
-}
-
-.user-name {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.user-role {
-  font-size: 0.75rem;
-  color: var(--p-text-muted-color);
-}
-
-.chevron {
-  font-size: 0.75rem;
-  color: var(--p-text-muted-color);
-}
-
-/* Menu utente */
+// Menu utente
 .menu-profile {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 0.75rem 0.25rem;
-}
 
-.menu-profile-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.125rem;
-  font-size: 0.875rem;
+  &-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+    font-size: 0.875rem;
+  }
 }
 
 .menu-role {
@@ -309,18 +281,13 @@ async function logout(): Promise<void> {
   justify-content: space-between;
   gap: 1rem;
   padding: 0 0.75rem;
-  font-size: 0.875rem;
 }
 
 .menu-divider {
   margin: 0.5rem 0;
 }
 
-.muted {
-  color: var(--p-text-muted-color);
-}
-
-/* Corpo: menu laterale + contenuto */
+// Corpo: menu laterale + contenuto
 .body {
   flex: 1;
   display: flex;
@@ -328,7 +295,7 @@ async function logout(): Promise<void> {
 }
 
 .sidebar {
-  width: 248px;
+  width: $sidebar-width;
   flex-shrink: 0;
   padding: 1rem 0.75rem;
   display: flex;
@@ -337,111 +304,111 @@ async function logout(): Promise<void> {
   background: var(--app-surface);
   border-right: 1px solid var(--app-border);
   transition: width 0.2s ease;
-}
 
-.sidebar.collapsed {
-  width: 72px;
-}
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
 
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
+  .group-title {
+    padding: 0 0.75rem 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--p-text-muted-color);
+  }
 
-.group-title {
-  padding: 0 0.75rem 0.25rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--p-text-muted-color);
-}
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: $touch-target;
+    padding: 0 0.875rem;
+    border-radius: $radius-sm;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--p-text-color);
+    text-decoration: none;
+    white-space: nowrap;
 
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  height: 44px;
-  padding: 0 0.875rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--p-text-color);
-  text-decoration: none;
-  white-space: nowrap;
-}
+    i {
+      font-size: 1.05rem;
+    }
 
-.collapsed .menu-item {
-  justify-content: center;
-  padding: 0;
-}
+    &:hover {
+      background: var(--p-content-hover-background);
+    }
 
-.menu-item i {
-  font-size: 1.05rem;
-}
+    &.active {
+      font-weight: 600;
+      background: var(--p-highlight-background);
+      color: var(--p-highlight-color);
+    }
+  }
 
-.menu-item:hover {
-  background: var(--p-content-hover-background);
-}
+  .version {
+    margin-top: auto;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+    color: var(--p-text-muted-color);
+  }
 
-.menu-item.active {
-  font-weight: 600;
-  background: var(--p-highlight-background);
-  color: var(--p-highlight-color);
-}
+  // Menu compresso: solo icone, centrate.
+  &.collapsed {
+    width: $sidebar-width-collapsed;
 
-.version {
-  margin-top: auto;
-  padding: 0 0.75rem;
-  font-size: 0.75rem;
-  color: var(--p-text-muted-color);
-}
+    .menu-item {
+      justify-content: center;
+      padding: 0;
+    }
 
-.collapsed .version {
-  padding: 0;
-  text-align: center;
+    .version {
+      padding: 0;
+      text-align: center;
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
 }
 
 .content {
   flex: 1;
   min-width: 0;
   padding: 1.25rem 2.5rem 2rem;
-}
 
-.breadcrumb {
-  margin-bottom: 1.25rem;
-  padding: 0;
-  background: transparent;
-}
+  .breadcrumb {
+    margin-bottom: 1.25rem;
+    padding: 0;
+    background: transparent;
+  }
 
-.crumb {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.875rem;
-  color: var(--p-text-muted-color);
-  text-decoration: none;
-}
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--p-text-muted-color);
+    text-decoration: none;
 
-.crumb.current {
-  color: var(--p-text-color);
-  font-weight: 500;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sidebar {
-    transition: none;
+    &.current {
+      color: var(--p-text-color);
+      font-weight: 500;
+    }
   }
 }
 
-/* Schermi stretti: il menu passa sopra il contenuto, senza testi del profilo nella barra. */
-@media (max-width: 768px) {
+// Schermi stretti: il menu passa sopra il contenuto, senza testi del profilo nella barra.
+@include mobile {
   .body {
     flex-direction: column;
   }
 
-  .collapse-button {
+  .collapse-button,
+  .user-button .user-text {
     display: none;
   }
 
@@ -453,19 +420,15 @@ async function logout(): Promise<void> {
     overflow-x: auto;
     border-right: none;
     border-bottom: 1px solid var(--app-border);
-  }
 
-  .group {
-    flex-direction: row;
-  }
+    .group {
+      flex-direction: row;
+    }
 
-  .group-title,
-  .version {
-    display: none;
-  }
-
-  .user-text {
-    display: none;
+    .group-title,
+    .version {
+      display: none;
+    }
   }
 
   .content {

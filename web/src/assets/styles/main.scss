@@ -1,0 +1,12 @@
+// =============================================================================
+// Foglio di stile principale: unico punto di ingresso degli stili globali,
+// importato in src/app/main.ts.
+//
+// Gli stili di PrimeVue stanno nel layer CSS "primevue" (src/app/primevue.ts):
+// queste regole, fuori da ogni layer, hanno sempre la precedenza.
+// Gli stili specifici di un componente restano nel componente (<style scoped lang="scss">).
+// =============================================================================
+
+@use 'tokens';
+@use 'base';
+@use 'components';

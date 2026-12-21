@@ -1,0 +1,20 @@
+// =============================================================================
+// Variabili SCSS: valori fissi usati in compilazione (breakpoint, raggi, misure).
+// I colori NON stanno qui: arrivano dalle variabili CSS del tema (_tokens.scss),
+// che cambiano a runtime con la modalità scura e il colore principale.
+// =============================================================================
+
+// Breakpoint
+$breakpoint-md: 768px;
+
+// Raggi degli angoli
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+
+// Misure ricorrenti
+$touch-target: 44px; // area minima cliccabile (accessibilità)
+$topbar-height: 64px;
+$sidebar-width: 248px;
+$sidebar-width-collapsed: 72px;

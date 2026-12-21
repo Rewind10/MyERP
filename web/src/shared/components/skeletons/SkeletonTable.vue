@@ -23,7 +23,7 @@ const gridStyle = { gridTemplateColumns: `repeat(${props.columns}, minmax(0, 1fr
 </script>
 
 <template>
-  <div class="skeleton-table" role="status" :aria-label="t('common.loading')">
+  <div class="app-card app-divided skeleton-table" role="status" :aria-label="t('common.loading')">
     <div class="line header" :style="gridStyle">
       <Skeleton v-for="column in columns" :key="column" height="0.9rem" />
     </div>
@@ -38,26 +38,17 @@ const gridStyle = { gridTemplateColumns: `repeat(${props.columns}, minmax(0, 1fr
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .skeleton-table {
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  overflow: hidden;
-}
+  .line {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1rem 1.5rem;
+  }
 
-.line {
-  display: grid;
-  gap: 1.5rem;
-  align-items: center;
-  padding: 1rem 1.5rem;
-}
-
-.line + .line {
-  border-top: 1px solid var(--app-border);
-}
-
-.header {
-  background: var(--p-content-hover-background);
+  .header {
+    background: var(--p-content-hover-background);
+  }
 }
 </style>

@@ -22,31 +22,31 @@ const { t } = useI18n()
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .auth-layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
 
-.top {
-  display: flex;
-  justify-content: flex-end;
-  padding: 1.5rem 2rem;
-}
+  .top {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1.5rem 2rem;
+  }
 
-.content {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
+  .content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
 
-.footer {
-  padding: 1.5rem;
-  text-align: center;
-  font-size: 0.8125rem;
-  color: var(--p-text-muted-color);
+  .footer {
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--p-text-muted-color);
+  }
 }
 </style>

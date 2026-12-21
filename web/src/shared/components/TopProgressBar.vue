@@ -72,7 +72,9 @@ onBeforeUnmount(() => {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+@use '@/assets/styles/mixins' as *;
+
 .track {
   position: fixed;
   top: 0;
@@ -83,24 +85,24 @@ onBeforeUnmount(() => {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
-}
 
-.track.visible {
-  opacity: 1;
-}
+  &.visible {
+    opacity: 1;
+  }
 
-.bar {
-  height: 100%;
-  background: var(--p-primary-color);
-  box-shadow: 0 0 8px var(--p-primary-color);
-  transform-origin: left;
-  transition: transform 0.2s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .track,
   .bar {
-    transition: none;
+    height: 100%;
+    background: var(--p-primary-color);
+    box-shadow: 0 0 8px var(--p-primary-color);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  @include reduced-motion {
+    &,
+    .bar {
+      transition: none;
+    }
   }
 }
 </style>

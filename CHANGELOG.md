@@ -9,6 +9,21 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.2.1] – 2026-12-21
+
+### Modificato
+- Stili del front-end riscritti in SCSS: foglio principale diviso in parziali (variabili,
+  mixin, variabili CSS del tema, base, classi riutilizzabili `app-*`) e stili dei componenti
+  in SCSS annidato e `scoped`.
+- Nuovi componenti condivisi al posto di markup ripetuto: `AppLogo`, `UserAvatar`,
+  `PageHeader`, `SectionCard`. Nessun cambiamento visivo.
+
+### Corretto
+- All'apertura dell'app senza sessione la pagina di login compare subito: il ripristino
+  della sessione viene tentato solo se nel browser risulta un accesso precedente
+  (indicatore in `localStorage`, senza token). Durante il ripristino compare una
+  schermata di avvio invece di una pagina vuota.
+
 ## [0.2.0] – 2026-12-18
 
 ### Aggiunto

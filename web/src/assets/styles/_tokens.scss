@@ -1,0 +1,15 @@
+// =============================================================================
+// Variabili CSS dell'applicazione, costruite sulle variabili del tema Aura (--p-*).
+// Cambiano automaticamente con la modalità scura (classe .app-dark su <html>)
+// e con il colore principale scelto.
+// =============================================================================
+
+:root {
+  --app-background: var(--p-surface-50);
+  --app-surface: var(--p-content-background);
+  --app-border: var(--p-content-border-color);
+}
+
+.app-dark {
+  --app-background: var(--p-surface-950);
+}

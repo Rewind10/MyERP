@@ -23,55 +23,46 @@ const { t } = useI18n()
 
 <template>
   <div class="skeleton-form" role="status" :aria-label="t('common.loading')">
-    <div v-for="section in sections" :key="section" class="section">
+    <div v-for="section in sections" :key="section" class="app-card">
       <div class="title"><Skeleton width="10rem" height="1.1rem" /></div>
-      <div v-for="row in rows" :key="row" class="row">
-        <div class="info">
-          <Skeleton width="45%" height="1rem" />
-          <Skeleton width="70%" height="0.8rem" />
-          <Skeleton width="30%" height="0.7rem" />
+      <div class="app-divided">
+        <div v-for="row in rows" :key="row" class="row">
+          <Skeleton shape="square" size="40px" border-radius="10px" />
+          <div class="info">
+            <Skeleton width="45%" height="1rem" />
+            <Skeleton width="70%" height="0.8rem" />
+            <Skeleton width="30%" height="0.7rem" />
+          </div>
+          <Skeleton width="11rem" height="2.5rem" border-radius="8px" />
         </div>
-        <Skeleton width="11rem" height="2.5rem" border-radius="8px" />
       </div>
     </div>
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .skeleton-form {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-}
 
-.section {
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  overflow: hidden;
-}
+  .title {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--app-border);
+  }
 
-.title {
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--app-border);
-}
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: 1.25rem 1.5rem;
+  }
 
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2rem;
-  padding: 1.25rem 1.5rem;
-}
-
-.row + .row {
-  border-top: 1px solid var(--app-border);
-}
-
-.info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  .info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 }
 </style>

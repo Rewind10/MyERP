@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 
 import { getAccessToken } from '@/core/auth/accessToken'
+import { setSessionHint } from '@/core/auth/sessionHint'
 import { ApiError } from '@/core/http/apiError'
 import { authApi } from '../api/authApi'
 import { useAuthStore } from '../stores/authStore'
@@ -36,6 +37,7 @@ describe('authStore', () => {
     setActivePinia(createPinia())
     vi.useFakeTimers()
     vi.clearAllMocks()
+    localStorage.clear()
   })
 
   it('esegue una sola richiesta di refresh anche con più chiamate contemporanee', async () => {
@@ -49,7 +51,18 @@ describe('authStore', () => {
     expect(auth.user?.role).toBe('agent')
   })
 
+  it('non chiama il back-end al caricamento se nel browser non risulta una sessione', async () => {
+    const auth = useAuthStore()
+
+    await auth.initialize()
+
+    expect(authApi.refresh).not.toHaveBeenCalled()
+    expect(auth.initialized).toBe(true)
+    expect(auth.isAuthenticated).toBe(false)
+  })
+
   it('resta non autenticato se al caricamento la sessione non è ripristinabile', async () => {
+    setSessionHint()
     vi.mocked(authApi.refresh).mockRejectedValue(new ApiError(401, 'invalid_refresh_token', ''))
     const auth = useAuthStore()
 
@@ -58,6 +71,8 @@ describe('authStore', () => {
     expect(auth.isAuthenticated).toBe(false)
     expect(auth.initialized).toBe(true)
     expect(getAccessToken()).toBeNull()
+    // L'indicatore non valido viene eliminato: al prossimo avvio il login sarà immediato.
+    expect(localStorage.getItem('myerp.hasSession')).toBeNull()
   })
 
   it('rinnova la sessione automaticamente prima della scadenza', async () => {
