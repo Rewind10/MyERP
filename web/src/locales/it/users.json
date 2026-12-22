@@ -1,10 +1,10 @@
 {
   "title": "Utenti",
-  "subtitle": "Account e anagrafica degli utenti che puoi gestire.",
+  "subtitle": "Anagrafica utenti e gestione degli accessi.",
   "new": "Nuovo utente",
   "searchPlaceholder": "Cerca per nome, cognome o email",
   "allRoles": "Tutti i ruoli",
-  "allWarehouses": "Tutti i magazzini",
+  "allWarehouses": "Tutti gli hub",
   "temporaryPasswordTag": "Password temporanea",
   "resetPassword": "Nuova password temporanea",
   "fields": {
@@ -13,7 +13,7 @@
     "lastName": "Cognome",
     "email": "Email",
     "role": "Ruolo",
-    "warehouse": "Magazzino",
+    "warehouse": "Hub",
     "status": "Stato",
     "createdAt": "Creato il",
     "password": "Password"
@@ -21,10 +21,10 @@
   "form": {
     "createTitle": "Nuovo utente",
     "editTitle": "Modifica utente",
-    "passwordInfo": "Al salvataggio viene generata una password temporanea, da comunicare all'utente: al primo accesso dovrà sceglierne una nuova.",
-    "rolePlaceholder": "Scegli un ruolo",
-    "warehousePlaceholder": "Scegli un magazzino",
-    "createSubtitle": "Inserisci i dati del nuovo utente."
+    "passwordInfo": "Al salvataggio il sistema genera una password temporanea da comunicare all'utente, che dovrà sostituirla al primo accesso.",
+    "rolePlaceholder": "Seleziona un ruolo",
+    "warehousePlaceholder": "Seleziona un hub",
+    "createSubtitle": "Dati anagrafici, ruolo e hub di assegnazione."
   },
   "created": "Utente creato.",
   "updated": "Utente aggiornato.",
@@ -33,27 +33,27 @@
   "passwordReset": "Nuova password temporanea generata.",
   "confirmDeactivate": {
     "title": "Disattivare l'utente?",
-    "message": "{name} non potrà più accedere e le sue sessioni aperte verranno chiuse. Potrai riattivarlo in qualsiasi momento."
+    "message": "{name} non potrà più accedere e le sessioni attive verranno chiuse. L'utente potrà essere riattivato in qualsiasi momento."
   },
   "confirmReset": {
     "title": "Generare una nuova password?",
-    "message": "La password attuale di {name} non sarà più valida: al prossimo accesso dovrà usare quella temporanea e poi sceglierne una nuova."
+    "message": "La password attuale di {name} verrà invalidata: al prossimo accesso sarà richiesta la password temporanea, da sostituire subito."
   },
   "temporaryPassword": {
     "title": "Password temporanea",
-    "intro": "Comunica questa password a {email}: al primo accesso gli verrà chiesto di sceglierne una nuova.",
-    "warning": "La password viene mostrata una sola volta: dopo aver chiuso questa finestra non sarà più visibile.",
+    "intro": "Comunicare questa password a {email}: al primo accesso verrà richiesto di sostituirla.",
+    "warning": "La password è visibile solo ora: dopo la chiusura della finestra non sarà più recuperabile.",
     "copy": "Copia la password",
-    "copyFailed": "Il browser non consente la copia automatica: selezionala e copiala a mano.",
-    "done": "Ho preso nota"
+    "copyFailed": "Copia automatica non disponibile nel browser: selezionare e copiare la password manualmente.",
+    "done": "Chiudi"
   },
   "detail": {
     "title": "Dettaglio utente",
-    "notFound": "L'utente richiesto non esiste o non puoi gestirlo.",
+    "notFound": "Utente inesistente o non gestibile con il profilo corrente.",
     "backToList": "Torna all'elenco degli utenti",
     "loadError": "Impossibile caricare l'utente.",
-    "passwordTemporary": "Temporanea, da cambiare al prossimo accesso",
-    "passwordSet": "Scelta dall'utente",
+    "passwordTemporary": "Temporanea: da sostituire al prossimo accesso",
+    "passwordSet": "Definita dall'utente",
     "assignedArticles": "Articoli assegnati"
   }
 }

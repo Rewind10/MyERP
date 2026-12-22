@@ -10,5 +10,5 @@
   "forbidden": "Non hai i permessi per eseguire questa operazione.",
   "not_found": "La risorsa richiesta non esiste.",
   "password_change_required": "Devi cambiare la password temporanea prima di continuare.",
-  "warehouse_in_use": "Il magazzino ha {active_users} utenti attivi assegnati: spostali o disattivali prima di disattivarlo."
+  "warehouse_in_use": "All'hub sono assegnati {active_users} utenti attivi: spostarli o disattivarli prima di disattivare l'hub."
 }

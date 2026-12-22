@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-21 (web 0.3.2, API 0.3.0: passi 1, 2 e 3 completati, grafica rivista).
+Ultimo aggiornamento: 2026-12-22 (web 0.3.3, API 0.3.1: passi 1, 2 e 3 completati, grafica e terminologia riviste).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -109,8 +109,21 @@ Fatto nel passo 1:
   campi dei dettagli con icona, filtri compatti con "Reimposta filtri" e aggiornamento,
   nuova schermata di avvio; il server di Vite si riavvia da solo quando cambia `package.json`.
 
+- Web 0.3.3 / API 0.3.1: nell'interfaccia "magazzino" diventa "hub" e "customer" diventa "clienti"
+  (tabelle, API e codice invariati); testi descrittivi più formali; menu a tendina dei filtri
+  allineati ai campi di testo.
+
+Decisioni già prese per il passo 4 (2026-12-22):
+- Giacenza della sede visibile negli articoli (elenco e dettaglio); giacenze degli agent per hub
+  visibili all'admin (dettaglio articolo, assegnazioni) e all'agent ("I miei articoli").
+- Il rifornimento della sede (carico da fornitori) NON si gestisce: la giacenza iniziale arriva dai
+  dati demo; l'admin può fare **rettifiche inventariali** manuali, registrate come movimenti.
+- Doppio limite: un ordine di rifornimento dell'agent non può superare né il suo massimo né il
+  **disponibile della sede** (es. massimo 120, ordine di 100, disponibile in sede 80 → rifiutato);
+  un ordine di prelievo non può superare il disponibile dell'agent nel suo hub.
+
 Prossime attività:
-1. Passo 4 – Stock e movimenti di magazzino: proposta da approvare prima di scrivere codice.
+1. Passo 4 – Giacenze e movimenti: proposta da approvare prima di scrivere codice.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

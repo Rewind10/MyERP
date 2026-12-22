@@ -1,8 +1,8 @@
 {
-  "title": "Customer",
-  "subtitleAdmin": "Tutti i customer, con gli agent che li seguono.",
-  "subtitleAgent": "I tuoi customer, destinatari degli ordini di prelievo.",
-  "new": "Nuovo customer",
+  "title": "Clienti",
+  "subtitleAdmin": "Anagrafica clienti e agent di riferimento.",
+  "subtitleAgent": "Anagrafica dei clienti di competenza.",
+  "new": "Nuovo cliente",
   "searchPlaceholder": "Cerca per ragione sociale, partita IVA o città",
   "allAgents": "Tutti gli agent",
   "vatShort": "P.IVA {vat}",
@@ -23,40 +23,40 @@
     "createdAt": "Creato il"
   },
   "form": {
-    "createTitle": "Nuovo customer",
-    "createSubtitle": "Il customer sarà associato a te e potrai inviargli ordini di prelievo.",
-    "editTitle": "Modifica customer",
-    "vatHint": "11 cifre; spazi e prefisso IT vengono tolti.",
+    "createTitle": "Nuovo cliente",
+    "createSubtitle": "Il cliente sarà assegnato al tuo portafoglio.",
+    "editTitle": "Modifica cliente",
+    "vatHint": "11 cifre; spazi e prefisso IT vengono rimossi.",
     "shippingTitle": "Indirizzo di spedizione"
   },
   "detail": {
-    "title": "Dettaglio customer",
-    "notFound": "Il customer richiesto non esiste o non è tra i tuoi.",
-    "backToList": "Torna all'elenco dei customer",
-    "loadError": "Impossibile caricare il customer."
+    "title": "Dettaglio cliente",
+    "notFound": "Cliente inesistente o non di competenza.",
+    "backToList": "Torna all'elenco dei clienti",
+    "loadError": "Impossibile caricare il cliente."
   },
-  "created": "Customer creato.",
-  "updated": "Customer aggiornato.",
-  "activated": "Customer attivato.",
-  "deactivated": "Customer disattivato.",
+  "created": "Cliente creato.",
+  "updated": "Cliente aggiornato.",
+  "activated": "Cliente attivato.",
+  "deactivated": "Cliente disattivato.",
   "confirmDeactivate": {
-    "title": "Disattivare il customer?",
-    "message": "{name} non potrà più ricevere ordini di prelievo. Potrai riattivarlo in qualsiasi momento."
+    "title": "Disattivare il cliente?",
+    "message": "{name} non potrà più ricevere ordini di prelievo. Il cliente potrà essere riattivato in qualsiasi momento."
   },
   "agents": {
-    "title": "Agent associati",
-    "manage": "Gestisci agent associati",
-    "intro": "Agent che seguono il customer e possono inviargli ordini di prelievo.",
-    "none": "Nessun agent associato: il customer va riassegnato.",
-    "attach": "Associa un agent",
-    "attachTitle": "Associa un agent",
-    "agentPlaceholder": "Scegli un agent",
-    "detach": "Rimuovi l'agent",
-    "attached": "Agent associato.",
+    "title": "Agent di riferimento",
+    "manage": "Gestisci agent di riferimento",
+    "intro": "Agent che seguono il cliente e possono emettere ordini di prelievo a suo favore.",
+    "none": "Nessun agent di riferimento: il cliente deve essere riassegnato.",
+    "attach": "Aggiungi agent",
+    "attachTitle": "Aggiungi agent di riferimento",
+    "agentPlaceholder": "Seleziona un agent",
+    "detach": "Rimuovi agent",
+    "attached": "Agent aggiunto.",
     "detached": "Agent rimosso.",
     "confirmDetach": {
       "title": "Rimuovere l'agent?",
-      "message": "{agent} non seguirà più {customer} e non potrà inviargli ordini di prelievo."
+      "message": "{agent} non seguirà più {customer} e non potrà emettere ordini di prelievo a suo favore."
     }
   }
 }

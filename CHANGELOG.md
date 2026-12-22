@@ -9,6 +9,21 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.3.3 · API 0.3.1] – 2026-12-22
+
+### Modificato
+- Terminologia dell'interfaccia: "Magazzino" diventa **Hub** e "Customer" diventa **Clienti**;
+  tutte le etichette in italiano, salvo gli inglesismi d'uso (ruoli, Hub, Dashboard). Tabelle,
+  API e codice restano invariati (`warehouses`, `customers`).
+- Testi descrittivi (sottotitoli, introduzioni, conferme, messaggi) riscritti in tono più formale,
+  compresa la schermata di avvio ("Gestionale per la distribuzione", "Avvio in corso…").
+- API: messaggi di validazione ed errore allineati alla nuova terminologia (hub, cliente);
+  hub demo rinominati "Hub Milano/Bergamo/Lecco" con codici `HUB-MI`, `HUB-BG`, `HUB-LC`.
+
+### Corretto
+- Menu a tendina dei filtri: stessa altezza, testo e allineamento dei campi di ricerca;
+  pannelli delle opzioni con testo e voci più compatti.
+
 ## [web 0.3.2] – 2026-12-21
 
 ### Modificato

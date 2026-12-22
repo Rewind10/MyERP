@@ -38,7 +38,7 @@ const tokens: AuthTokenResponse = {
     role: 'agent',
     is_active: true,
     must_change_password: false,
-    warehouse: { id: 1, name: 'Magazzino Milano' },
+    warehouse: { id: 1, name: 'Hub Milano' },
     created_at: '2026-12-21T10:00:00+00:00',
   },
 }

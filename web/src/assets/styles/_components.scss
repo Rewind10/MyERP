@@ -267,20 +267,33 @@
   }
 }
 
-// Campi dei filtri più compatti; un filtro applicato si riconosce dal bordo e dal fondo
-// nel colore principale.
+// Campi dei filtri compatti e tutti della stessa altezza (testo e menu a tendina);
+// un filtro applicato si riconosce dal bordo e dal fondo nel colore principale.
 .app-filters {
   .p-inputtext,
   .p-select {
+    height: 2.375rem;
     font-size: 0.875rem;
   }
 
   .p-inputtext {
-    padding-block: 0.5rem;
+    padding-block: 0;
+  }
+
+  .p-select {
+    align-items: center;
   }
 
   .p-select-label {
-    padding-block: 0.5rem;
+    display: flex;
+    align-items: center;
+    padding-block: 0;
+    font-size: 0.875rem;
+  }
+
+  .p-select-dropdown,
+  .p-select-clear-icon {
+    color: var(--p-text-muted-color);
   }
 
   .p-select:has(.p-select-clear-icon) {
@@ -291,5 +304,18 @@
       color: var(--p-primary-color);
       font-weight: 600;
     }
+  }
+}
+
+// Pannelli dei menu a tendina: stesso testo dei campi, voci più compatte.
+.p-select-overlay {
+  font-size: 0.875rem;
+
+  .p-select-option {
+    padding-block: 0.5rem;
+  }
+
+  .p-select-filter {
+    font-size: 0.875rem;
   }
 }

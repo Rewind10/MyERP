@@ -1,7 +1,7 @@
 {
-  "title": "Magazzini",
-  "subtitle": "Magazzini periferici a cui sono assegnati agent e operator.",
-  "new": "Nuovo magazzino",
+  "title": "Hub",
+  "subtitle": "Anagrafica degli hub operativi e del personale assegnato.",
+  "new": "Nuovo hub",
   "searchPlaceholder": "Cerca per codice, nome o città",
   "fields": {
     "code": "Codice",
@@ -13,23 +13,23 @@
     "createdAt": "Creato il"
   },
   "form": {
-    "createTitle": "Nuovo magazzino",
-    "editTitle": "Modifica magazzino",
-    "codeHint": "Lettere maiuscole, numeri e trattini (es. MAG-MI).",
-    "createSubtitle": "Inserisci i dati del nuovo magazzino."
+    "createTitle": "Nuovo hub",
+    "editTitle": "Modifica hub",
+    "codeHint": "Lettere maiuscole, numeri e trattini (es. HUB-MI).",
+    "createSubtitle": "Codice identificativo, denominazione e indirizzo dell'hub."
   },
-  "created": "Magazzino creato.",
-  "updated": "Magazzino aggiornato.",
-  "activated": "Magazzino attivato.",
-  "deactivated": "Magazzino disattivato.",
+  "created": "Hub creato.",
+  "updated": "Hub aggiornato.",
+  "activated": "Hub attivato.",
+  "deactivated": "Hub disattivato.",
   "confirmDeactivate": {
-    "title": "Disattivare il magazzino?",
-    "message": "{name} non sarà più assegnabile a nuovi utenti. Potrai riattivarlo in qualsiasi momento."
+    "title": "Disattivare l'hub?",
+    "message": "{name} non sarà più assegnabile a nuovi utenti. L'hub potrà essere riattivato in qualsiasi momento."
   },
   "detail": {
-    "title": "Dettaglio magazzino",
-    "notFound": "Il magazzino richiesto non esiste.",
-    "backToList": "Torna all'elenco dei magazzini",
-    "loadError": "Impossibile caricare il magazzino."
+    "title": "Dettaglio hub",
+    "notFound": "Hub inesistente.",
+    "backToList": "Torna all'elenco degli hub",
+    "loadError": "Impossibile caricare l'hub."
   }
 }

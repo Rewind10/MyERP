@@ -95,7 +95,7 @@ Indice completo in [docs/README.md](docs/README.md).
 
 ## Stato del progetto
 
-Versione **0.3.0** delle API e **0.3.2** del front-end: login completo, sezione Impostazioni e
+Versione **0.3.1** delle API e **0.3.3** del front-end: login completo, sezione Impostazioni e
 anagrafiche (utenti, magazzini, catalogo con assegnazioni agli agent, customer), con la grafica
-rivista nelle versioni 0.3.1 e 0.3.2 del front-end (passi 1, 2 e 3).
-Prossimo blocco: stock e movimenti di magazzino. Dettagli in [roadmap](docs/roadmap.md).
+rivista nelle versioni 0.3.1–0.3.3 del front-end (passi 1, 2 e 3).
+Prossimo blocco: giacenze e movimenti. Dettagli in [roadmap](docs/roadmap.md).

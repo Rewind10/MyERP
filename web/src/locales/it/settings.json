@@ -1,6 +1,6 @@
 {
   "title": "Impostazioni",
-  "subtitle": "Parametri di sistema. Le modifiche hanno effetto immediato.",
+  "subtitle": "Parametri di sistema; le modifiche sono applicate immediatamente.",
   "groups": {
     "auth": "Autenticazione",
     "replenishment": "Ordini di rifornimento"

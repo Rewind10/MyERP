@@ -21,10 +21,10 @@
     "operator": "Operator"
   },
   "roleDescriptions": {
-    "su": "Configura le impostazioni di sistema dell'applicazione.",
-    "admin": "Gestisce anagrafiche, stock centrale e ordini di rifornimento della sede.",
-    "agent": "Ordina articoli alla sede e invia ordini di prelievo verso i propri customer.",
-    "operator": "Riceve la merce in magazzino e prepara gli ordini di prelievo."
+    "su": "Amministrazione tecnica: parametri di sistema e account degli amministratori.",
+    "admin": "Sede centrale: anagrafiche, giacenze della sede e ordini di rifornimento.",
+    "agent": "Rifornimento dalla sede e ordini di prelievo verso i clienti di competenza.",
+    "operator": "Operatività dell'hub: ricevimento merce e preparazione degli ordini di prelievo."
   },
   "layout": {
     "mainMenu": "Menu principale",
@@ -46,12 +46,12 @@
     "dashboard": "Dashboard",
     "settings": "Impostazioni",
     "users": "Utenti",
-    "warehouses": "Magazzini",
+    "warehouses": "Hub",
     "articles": "Articoli",
     "categories": "Categorie",
     "units": "Unità di misura",
     "myArticles": "I miei articoli",
-    "customers": "Customer"
+    "customers": "Clienti"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -60,18 +60,18 @@
       "title": "Il tuo profilo",
       "email": "Email",
       "role": "Ruolo",
-      "permissions": "Cosa puoi fare"
+      "permissions": "Competenze"
     },
     "modules": {
-      "title": "Moduli dell'ERP",
-      "subtitle": "Stato di sviluppo delle aree dell'applicazione.",
+      "title": "Moduli",
+      "subtitle": "Stato di avanzamento delle aree funzionali.",
       "available": "Disponibile",
       "upcoming": "In arrivo",
       "items": {
         "auth": "Accesso e sessione",
         "settings": "Impostazioni di sistema",
         "registry": "Anagrafiche",
-        "stock": "Stock e movimenti",
+        "stock": "Giacenze e movimenti",
         "replenishment": "Ordini di rifornimento",
         "fulfillment": "Ordini di prelievo",
         "notifications": "Notifiche"
@@ -116,7 +116,7 @@
     "general": "Dati generali"
   },
   "splash": {
-    "tagline": "Gestione di magazzini, ordini e customer",
-    "restoring": "Ripristino della sessione…"
+    "tagline": "Gestionale per la distribuzione",
+    "restoring": "Avvio in corso…"
   }
 }

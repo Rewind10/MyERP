@@ -19,22 +19,22 @@
   },
   "articles": {
     "title": "Articoli",
-    "subtitle": "Catalogo degli articoli e loro assegnazione agli agent.",
+    "subtitle": "Anagrafica articoli e abilitazioni degli agent.",
     "new": "Nuovo articolo",
     "searchPlaceholder": "Cerca per codice, nome o codice a barre",
     "allCategories": "Tutte le categorie",
     "allUnits": "Tutte le unità",
     "createTitle": "Nuovo articolo",
-    "createSubtitle": "Inserisci i dati del nuovo articolo: dopo il salvataggio potrai assegnarlo agli agent.",
+    "createSubtitle": "Dati anagrafici dell'articolo; le abilitazioni degli agent si gestiscono dopo il salvataggio.",
     "editTitle": "Modifica articolo",
     "detailTitle": "Dettaglio articolo",
     "skuHint": "Lettere maiuscole, numeri e trattini (es. CAN-0001).",
-    "barcodeHint": "Facoltativo: 13 cifre, la cifra di controllo viene verificata.",
-    "categoryPlaceholder": "Scegli una categoria",
-    "unitPlaceholder": "Scegli un'unità di misura",
-    "unitLocked": "Non modificabile: l'articolo è già assegnato ad almeno un agent.",
-    "inactiveNotice": "L'articolo è disattivato: le assegnazioni restano visibili, ma non se ne possono aggiungere e non sarà ordinabile.",
-    "notFound": "L'articolo richiesto non esiste.",
+    "barcodeHint": "Facoltativo: 13 cifre con cifra di controllo.",
+    "categoryPlaceholder": "Seleziona una categoria",
+    "unitPlaceholder": "Seleziona un'unità di misura",
+    "unitLocked": "Non modificabile: l'articolo è assegnato ad almeno un agent.",
+    "inactiveNotice": "Articolo disattivato: le assegnazioni restano consultabili, ma non è possibile aggiungerne di nuove né ordinarlo.",
+    "notFound": "Articolo inesistente.",
     "backToList": "Torna all'elenco degli articoli",
     "loadError": "Impossibile caricare l'articolo.",
     "created": "Articolo creato.",
@@ -43,12 +43,12 @@
     "deactivated": "Articolo disattivato.",
     "confirmDeactivate": {
       "title": "Disattivare l'articolo?",
-      "message": "{name} resterà nelle assegnazioni ma non sarà più ordinabile né assegnabile a nuovi agent. Potrai riattivarlo in qualsiasi momento."
+      "message": "{name} resterà nelle assegnazioni esistenti ma non sarà più ordinabile né assegnabile. L'articolo potrà essere riattivato in qualsiasi momento."
     }
   },
   "categories": {
     "title": "Categorie",
-    "subtitle": "Raggruppamenti degli articoli del catalogo.",
+    "subtitle": "Classificazione merceologica degli articoli.",
     "new": "Nuova categoria",
     "searchPlaceholder": "Cerca per nome",
     "createTitle": "Nuova categoria",
@@ -59,19 +59,19 @@
     "deactivated": "Categoria disattivata.",
     "confirmDeactivate": {
       "title": "Disattivare la categoria?",
-      "message": "{name} resterà sugli articoli che la usano, ma non si potrà scegliere per i nuovi."
+      "message": "{name} resterà sugli articoli esistenti ma non sarà selezionabile per i nuovi."
     }
   },
   "units": {
     "title": "Unità di misura",
-    "subtitle": "Unità in cui si esprimono le quantità degli articoli.",
+    "subtitle": "Unità di misura e precisione delle quantità.",
     "new": "Nuova unità",
     "searchPlaceholder": "Cerca per sigla o nome",
     "createTitle": "Nuova unità di misura",
     "editTitle": "Modifica unità di misura",
     "codeHint": "Lettere maiuscole e numeri (es. KG).",
-    "decimalsHint": "Cifre decimali ammesse nelle quantità: 0 per i pezzi, 3 per i chilogrammi.",
-    "decimalsLocked": "Non modificabili: l'unità è già usata da almeno un articolo.",
+    "decimalsHint": "Cifre decimali ammesse nelle quantità (es. 0 per i pezzi, 3 per i chilogrammi).",
+    "decimalsLocked": "Non modificabili: l'unità è in uso su almeno un articolo.",
     "integer": "Solo interi",
     "upToDecimals": "Fino a {decimals} decimali",
     "created": "Unità di misura creata.",
@@ -80,35 +80,35 @@
     "deactivated": "Unità di misura disattivata.",
     "confirmDeactivate": {
       "title": "Disattivare l'unità di misura?",
-      "message": "{name} resterà sugli articoli che la usano, ma non si potrà scegliere per i nuovi."
+      "message": "{name} resterà sugli articoli esistenti ma non sarà selezionabile per i nuovi."
     }
   },
   "assignments": {
     "tab": "Assegnazioni",
     "manage": "Gestisci assegnazioni",
-    "articleIntro": "Agent che possono ordinare questo articolo alla sede, entro la giacenza massima.",
+    "articleIntro": "Agent abilitati a ordinare l'articolo alla sede, entro la giacenza massima.",
     "searchPlaceholder": "Cerca per codice o nome dell'articolo",
     "assignAgent": "Assegna a un agent",
     "assignArticle": "Assegna un articolo",
     "createTitle": "Nuova assegnazione",
     "editTitle": "Modifica giacenza massima",
     "editIntro": "{article} assegnato a {agent}.",
-    "agentPlaceholder": "Scegli un agent",
-    "articlePlaceholder": "Scegli un articolo",
-    "maxHint": "Giacenza + merce in arrivo + ordini in corso non potranno superare questo valore.",
+    "agentPlaceholder": "Seleziona un agent",
+    "articlePlaceholder": "Seleziona un articolo",
+    "maxHint": "Limite per giacenza, merce in arrivo e ordini in corso dell'agent.",
     "editMax": "Modifica giacenza massima",
     "remove": "Rimuovi assegnazione",
-    "created": "Articolo assegnato.",
+    "created": "Assegnazione registrata.",
     "updated": "Giacenza massima aggiornata.",
     "removed": "Assegnazione rimossa.",
     "confirmRemove": {
       "title": "Rimuovere l'assegnazione?",
-      "message": "{agent} non potrà più ordinare {article}; l'eventuale giacenza residua resterà prelevabile."
+      "message": "{agent} non potrà più ordinare {article}; l'eventuale giacenza residua resterà disponibile per i prelievi."
     }
   },
   "myArticles": {
     "title": "I miei articoli",
-    "subtitle": "Articoli che puoi ordinare alla sede, con la giacenza massima consentita.",
+    "subtitle": "Articoli ordinabili alla sede e relativa giacenza massima.",
     "orderable": "Ordinabile",
     "notOrderable": "Non ordinabile"
   }

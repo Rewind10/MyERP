@@ -135,7 +135,7 @@ function rowMenu(assignment: Assignment): MenuItem[] {
   <div class="assignments-panel">
     <AppDataTable :table="table" :skeleton-columns="4">
       <template #toolbar>
-        <div class="toolbar">
+        <div class="toolbar app-filters">
           <IconField v-if="byAgent" class="search">
             <InputIcon class="pi pi-search" />
             <InputText

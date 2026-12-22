@@ -141,3 +141,9 @@ domini, partite IVA o prodotti reali. Ragioni sociali inventate (con "Demo" nel 
 sul dominio riservato `.test`, partite IVA con codice d'ufficio `000` (mai assegnato), articoli
 con nomi generici senza marchi e codici a barre con prefisso 200 (riservato da GS1 all'uso
 interno), indirizzi generici.
+
+## Terminologia dell'interfaccia
+
+Nell'interfaccia i magazzini periferici si chiamano **hub** e i customer **clienti**; nel codice,
+nelle tabelle e nelle API restano `warehouses` e `customers`. Le etichette sono in italiano, salvo
+gli inglesismi d'uso (nomi dei ruoli, Hub, Dashboard).
