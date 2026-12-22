@@ -117,6 +117,30 @@
   },
   "splash": {
     "tagline": "Gestionale per la distribuzione",
-    "restoring": "Avvio in corso…"
+    "status": {
+      "restore": "Avvio in corso…",
+      "login": "Accesso in corso…",
+      "logout": "Uscita in corso…"
+    },
+    "headquarters": "Sede",
+    "hub": "Hub",
+    "customer": "Cliente",
+    "steps": {
+      "restore": {
+        "connecting": "Connessione al server…",
+        "session": "Verifica della sessione…",
+        "profile": "Caricamento del profilo…",
+        "workspace": "Preparazione dell'area di lavoro…"
+      },
+      "login": {
+        "credentials": "Verifica delle credenziali…",
+        "profile": "Caricamento del profilo…",
+        "workspace": "Preparazione dell'area di lavoro…"
+      },
+      "logout": {
+        "closing": "Chiusura della sessione…",
+        "exiting": "Uscita in corso…"
+      }
+    }
   }
 }

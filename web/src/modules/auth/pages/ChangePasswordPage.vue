@@ -12,6 +12,7 @@ import AppLogo from '@/shared/components/AppLogo.vue'
 import FormField from '@/shared/components/forms/FormField.vue'
 import { useFormErrors } from '@/shared/composables/useFormErrors'
 import { useAuthStore } from '../stores/authStore'
+import { useLogout } from '../composables/useLogout'
 
 /**
  * Pagina "Cambia password".
@@ -79,10 +80,7 @@ function cancel(): void {
 }
 
 /** Con la password temporanea l'unica alternativa al cambio è uscire. */
-async function logout(): Promise<void> {
-  await auth.logout().catch(() => undefined)
-  await router.push({ name: 'login' })
-}
+const { logout } = useLogout()
 </script>
 
 <template>

@@ -11,6 +11,7 @@ import Message from 'primevue/message'
 
 import AppLogo from '@/shared/components/AppLogo.vue'
 import { errorMessage } from '@/core/http/errorMessage'
+import { useSplashStore } from '@/core/splash/splashStore'
 import { useAuthStore } from '../stores/authStore'
 
 /**
@@ -19,11 +20,16 @@ import { useAuthStore } from '../stores/authStore'
  * Dopo il login l'utente torna alla pagina richiesta in origine (query "redirect"),
  * altrimenti alla dashboard. Gli errori del back-end sono mostrati tramite il loro
  * codice (es. invalid_credentials, login_locked) tradotto in locales/it/errors.json.
+ *
+ * Durante la verifica delle credenziali e l'ingresso nell'app è visibile la schermata
+ * di avvio (splashStore): se il login fallisce la schermata si chiude e il modulo
+ * mostra l'errore, altrimenti si chiude sulla pagina di destinazione già caricata.
  */
 const { t, te } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const splash = useSplashStore()
 
 const email = ref('')
 const password = ref('')
@@ -41,10 +47,12 @@ async function submit(): Promise<void> {
 
   loading.value = true
   try {
-    await auth.login(email.value.trim(), password.value)
-    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
-    // Solo percorsi interni: evita redirect verso siti esterni (open redirect).
-    await router.replace(redirect.startsWith('/') && !redirect.startsWith('//') ? redirect : '/')
+    await splash.run('login', async () => {
+      await auth.login(email.value.trim(), password.value)
+      const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
+      // Solo percorsi interni: evita redirect verso siti esterni (open redirect).
+      await router.replace(redirect.startsWith('/') && !redirect.startsWith('//') ? redirect : '/')
+    })
   } catch (e) {
     error.value = errorMessage(e, t, te)
     password.value = ''

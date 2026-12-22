@@ -9,6 +9,23 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.3.4] – 2026-12-22
+
+### Modificato
+- Schermata di avvio ridisegnata: pannello traslucido su sfondo con aloni, griglia e scintille;
+  al centro la rete di distribuzione (sede, tre hub alla stessa distanza, due clienti per hub)
+  con colli che viaggiano dalla sede agli hub e dagli hub ai clienti, hub che si illuminano
+  all'arrivo e spunta di consegna sui clienti. Il nome entra lettera per lettera ed è poi
+  attraversato da un'onda; le fasi di avvio scorrono a rotazione.
+- La schermata segue il tema chiaro o scuro e il colore principale scelto; la geometria della
+  rete si calcola da parametri (distanze, angoli, tempi) invece di coordinate fisse.
+- Testi della schermata di avvio non selezionabili; con "riduci movimento" la composizione
+  resta ferma, senza colli né scintille.
+- La schermata di avvio compare anche durante **login** e **logout**, con fasi proprie e una
+  durata minima di 1,2 secondi: se il login fallisce si chiude e il modulo mostra l'errore,
+  altrimenti si chiude sulla pagina di destinazione. Il logout è ora un unico componibile
+  (`useLogout`) usato dal menu utente e dalla pagina di cambio password.
+
 ## [web 0.3.3 · API 0.3.1] – 2026-12-22
 
 ### Modificato

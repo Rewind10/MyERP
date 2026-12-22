@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-22 (web 0.3.3, API 0.3.1: passi 1, 2 e 3 completati, grafica e terminologia riviste).
+Ultimo aggiornamento: 2026-12-22 (web 0.3.4, API 0.3.1: passi 1, 2 e 3 completati, grafica e terminologia riviste).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -112,6 +112,9 @@ Fatto nel passo 1:
 - Web 0.3.3 / API 0.3.1: nell'interfaccia "magazzino" diventa "hub" e "customer" diventa "clienti"
   (tabelle, API e codice invariati); testi descrittivi più formali; menu a tendina dei filtri
   allineati ai campi di testo.
+- Web 0.3.4: nuova schermata di avvio con la rete di distribuzione animata (sede, tre hub,
+  sei clienti, colli in viaggio), nei due temi e nel colore principale scelto; la stessa
+  schermata accompagna anche login e logout.
 
 Decisioni già prese per il passo 4 (2026-12-22):
 - Giacenza della sede visibile negli articoli (elenco e dettaglio); giacenze degli agent per hub

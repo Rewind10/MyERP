@@ -17,6 +17,7 @@ import { pageTitle } from '@/core/navigation/pageTitle'
 import { useTheme } from '@/core/theme/useTheme'
 import { APP_VERSION } from '@/app/version'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
+import { useLogout } from '@/modules/auth/composables/useLogout'
 
 /**
  * Layout dell'area riservata, "a pannelli": menu laterale e barra superiore sono
@@ -32,6 +33,8 @@ const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+/** Logout con la schermata di avvio e ritorno alla pagina di login. */
+const { logout } = useLogout()
 const { dark, toggleDark } = useTheme()
 
 const COLLAPSED_KEY = 'myerp.sidebarCollapsed'
@@ -111,12 +114,6 @@ const userMenuItems = computed<MenuItem[]>(() => [
 /** Apre o chiude il menu utente. */
 function toggleUserMenu(event: Event): void {
   userMenu.value?.toggle(event)
-}
-
-/** Logout e ritorno alla pagina di login (la barra in alto segnala l'attesa). */
-async function logout(): Promise<void> {
-  await auth.logout().catch(() => undefined)
-  await router.push({ name: 'login' })
 }
 </script>
 

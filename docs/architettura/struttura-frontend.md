@@ -181,8 +181,13 @@ OFL), testo di base a 14 px. Le tabelle ricevono ricerca e filtri nello slot `to
 (`.app-tone-blue|orange|purple|teal|green|red|slate`): `PageHeader` e `SectionCard`
 accettano le proprietà `icon` e `tone`. I filtri a scelta usano `useTableFilter`, un valore
 calcolato sullo stato dell'elenco: seguono sempre l'URL e si azzerano con "Reimposta filtri".
-Durante il ripristino della sessione compare `SplashScreen` (schermata di avvio animata, statica
-con "riduci movimento"); negli altri caricamenti restano la barra in alto e gli skeleton.
+Durante il ripristino della sessione compare `SplashScreen`: la rete di distribuzione animata
+(sede, hub e clienti con i colli in viaggio), i cui nodi e percorsi si calcolano dai parametri
+`NETWORK` e `TIMING` del componente; segue tema e colore principale, testi in `common.splash`,
+statica con "riduci movimento". La stessa schermata copre login e logout tramite
+`core/splash/splashStore` (`run(motivo, operazione)`, durata minima `SPLASH_MIN_DURATION_MS`);
+il logout passa sempre da `useLogout` del modulo auth. Negli altri caricamenti restano la barra
+in alto e gli skeleton.
 
 ## Convenzioni
 - Codice in inglese, commenti TSDoc dettagliati in italiano su ogni funzione, composable e store.
