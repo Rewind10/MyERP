@@ -12,10 +12,10 @@ import InputText from 'primevue/inputtext'
 import Tag from 'primevue/tag'
 
 import { errorMessage } from '@/core/http/errorMessage'
+import StockGauge from '@/modules/stock/components/StockGauge.vue'
 import AppDataTable from '@/shared/components/AppDataTable.vue'
 import RowActionsMenu from '@/shared/components/RowActionsMenu.vue'
 import { useDebouncedFilter } from '@/shared/composables/useDebouncedFilter'
-import { useQuantity } from '@/shared/composables/useQuantity'
 import { useServerTable } from '@/shared/composables/useServerTable'
 import { assignmentsApi } from '../api/catalogApi'
 import type { Article, Assignment } from '../types/catalog'
@@ -28,7 +28,8 @@ import AssignmentDialog from './AssignmentDialog.vue'
  * - dettaglio articolo (`article`): una riga per agent, con il suo magazzino;
  * - dettaglio agent (`agentId`): una riga per articolo, con ricerca per codice e nome.
  *
- * Ogni riga mostra la giacenza massima nell'unità dell'articolo; il menu a tre pallini
+ * Ogni riga mostra la giacenza dell'agent rispetto alla giacenza massima, nell'unità
+ * dell'articolo e con una barra di riempimento; il menu a tre pallini
  * permette di modificarla o di rimuovere l'assegnazione (con conferma). L'elenco ha il
  * proprio stato in memoria: non tocca l'URL della pagina che lo contiene.
  * Emette "changed" dopo ogni modifica, per aggiornare i conteggi della pagina.
@@ -45,7 +46,6 @@ const emit = defineEmits<{ changed: [] }>()
 const { t, te } = useI18n()
 const toast = useToast()
 const confirm = useConfirm()
-const { formatQuantity } = useQuantity()
 
 /** Vista per agent: si cerca tra gli articoli. */
 const byAgent = !props.article
@@ -198,11 +198,14 @@ function rowMenu(assignment: Assignment): MenuItem[] {
         </template>
       </Column>
 
-      <Column field="max_stock" :header="t('catalog.fields.maxStock')" sortable>
+      <Column field="max_stock" :header="t('stock.fields.onHandOfMax')" sortable>
         <template #body="{ data }">
-          <strong>
-            {{ formatQuantity(data.max_stock, data.article.unit.decimals, data.article.unit.code) }}
-          </strong>
+          <StockGauge
+            :on-hand="data.stock.on_hand"
+            :max="data.max_stock"
+            :decimals="data.article.unit.decimals"
+            :unit-code="data.article.unit.code"
+          />
         </template>
       </Column>
 

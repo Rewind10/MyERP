@@ -41,6 +41,7 @@
       "general": "Generale",
       "registry": "Anagrafiche",
       "catalog": "Catalogo",
+      "warehouse": "Magazzino",
       "administration": "Amministrazione"
     },
     "dashboard": "Dashboard",
@@ -51,7 +52,9 @@
     "categories": "Categorie",
     "units": "Unità di misura",
     "myArticles": "I miei articoli",
-    "customers": "Clienti"
+    "customers": "Clienti",
+    "stockLevels": "Giacenze",
+    "stockMovements": "Movimenti"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -81,6 +84,13 @@
       "morning": "Buongiorno, {name}",
       "afternoon": "Buon pomeriggio, {name}",
       "evening": "Buonasera, {name}"
+    },
+    "stats": {
+      "activeArticles": "Articoli attivi",
+      "outOfStockHeadquarters": "Articoli esauriti in sede",
+      "recentAdjustments": "Rettifiche negli ultimi 7 giorni",
+      "assignedArticles": "Articoli assegnati",
+      "outOfStockOwn": "Articoli esauriti"
     }
   },
   "status": {

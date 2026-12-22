@@ -82,6 +82,23 @@ export const navigation: NavigationGroup[] = [
     ],
   },
   {
+    label: 'common.menu.groups.warehouse',
+    items: [
+      {
+        label: 'common.menu.stockLevels',
+        icon: 'pi pi-warehouse',
+        to: { name: 'stock-levels' },
+        roles: ['admin', 'operator'],
+      },
+      {
+        label: 'common.menu.stockMovements',
+        icon: 'pi pi-history',
+        to: { name: 'stock-movements' },
+        roles: ['admin'],
+      },
+    ],
+  },
+  {
     label: 'common.menu.groups.administration',
     items: [
       { label: 'common.menu.settings', icon: 'pi pi-cog', to: { name: 'settings' }, roles: ['su'] },

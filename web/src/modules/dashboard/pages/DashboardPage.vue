@@ -5,15 +5,19 @@ import Tag from 'primevue/tag'
 
 import SectionCard from '@/shared/components/SectionCard.vue'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
+import StatCard from '../components/StatCard.vue'
+import { useDashboardStats } from '../composables/useDashboardStats'
 import { erpModules } from '../data/modules'
 
 /**
- * Dashboard: saluto personale con la data e il ruolo, profilo dell'utente e stato dei
- * moduli dell'ERP.
- * I riepiloghi operativi (ordini, stock) verranno aggiunti con i rispettivi moduli.
+ * Dashboard: saluto personale con la data e il ruolo, schede numeriche per il ruolo
+ * (admin: articoli attivi, esauriti in sede, rettifiche recenti; agent: articoli
+ * assegnati ed esauriti), profilo dell'utente e stato dei moduli dell'ERP.
+ * Le schede degli ordini si aggiungeranno con i rispettivi moduli.
  */
 const { t, d } = useI18n()
 const auth = useAuthStore()
+const { stats } = useDashboardStats(auth.user?.role ?? 'operator')
 
 const today = computed(() => d(new Date(), 'dateLong'))
 
@@ -42,6 +46,10 @@ const greeting = computed(() => {
       </div>
       <Tag :value="t(`common.roles.${auth.user.role}`)" icon="pi pi-id-card" rounded />
     </header>
+
+    <div v-if="stats.length" class="stats">
+      <StatCard v-for="stat in stats" :key="stat.key" :stat="stat" />
+    </div>
 
     <div class="grid">
       <SectionCard :title="t('common.dashboard.profile.title')" icon="pi pi-user" tone="blue">
@@ -119,6 +127,12 @@ const greeting = computed(() => {
   .pi {
     margin-right: 0.375rem;
   }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
 }
 
 .grid {

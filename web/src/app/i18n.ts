@@ -6,6 +6,7 @@ import catalog from '@/locales/it/catalog.json'
 import customers from '@/locales/it/customers.json'
 import errors from '@/locales/it/errors.json'
 import settings from '@/locales/it/settings.json'
+import stock from '@/locales/it/stock.json'
 import users from '@/locales/it/users.json'
 import warehouses from '@/locales/it/warehouses.json'
 
@@ -25,7 +26,7 @@ export const i18n = createI18n({
   locale: 'it',
   fallbackLocale: 'it',
   messages: {
-    it: { common, auth, catalog, customers, errors, settings, users, warehouses },
+    it: { common, auth, catalog, customers, errors, settings, stock, users, warehouses },
   },
   datetimeFormats: {
     it: {

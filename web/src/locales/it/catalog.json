@@ -32,7 +32,7 @@
     "barcodeHint": "Facoltativo: 13 cifre con cifra di controllo.",
     "categoryPlaceholder": "Seleziona una categoria",
     "unitPlaceholder": "Seleziona un'unità di misura",
-    "unitLocked": "Non modificabile: l'articolo è assegnato ad almeno un agent.",
+    "unitLocked": "Non modificabile: l'articolo è assegnato ad almeno un agent o ha giacenza in sede.",
     "inactiveNotice": "Articolo disattivato: le assegnazioni restano consultabili, ma non è possibile aggiungerne di nuove né ordinarlo.",
     "notFound": "Articolo inesistente.",
     "backToList": "Torna all'elenco degli articoli",
@@ -108,7 +108,7 @@
   },
   "myArticles": {
     "title": "I miei articoli",
-    "subtitle": "Articoli ordinabili alla sede e relativa giacenza massima.",
+    "subtitle": "Articoli ordinabili alla sede, con la giacenza nel proprio hub rispetto al massimo.",
     "orderable": "Ordinabile",
     "notOrderable": "Non ordinabile"
   }

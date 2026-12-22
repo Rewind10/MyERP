@@ -1,0 +1,79 @@
+{
+  "fields": {
+    "article": "Articolo",
+    "location": "Ubicazione",
+    "agent": "Agent",
+    "onHand": "Giacenza",
+    "reserved": "Impegnato",
+    "available": "Disponibile",
+    "headquartersStock": "Giacenza sede",
+    "onHandOfMax": "Giacenza / massimo",
+    "type": "Tipo",
+    "reason": "Causale",
+    "change": "Variazione",
+    "after": "Giacenza risultante",
+    "note": "Nota",
+    "noteAndUser": "Nota e operatore",
+    "date": "Data",
+    "updatedAt": "Aggiornato il"
+  },
+  "location": {
+    "headquarters": "Sede centrale",
+    "hubs": "Hub",
+    "all": "Tutte le ubicazioni"
+  },
+  "levels": {
+    "title": "Giacenze",
+    "subtitle": "Giacenze della sede centrale e degli agent nei rispettivi hub.",
+    "operatorSubtitle": "Giacenze dell'hub di competenza, suddivise per agent.",
+    "searchPlaceholder": "Cerca per codice, nome o codice a barre dell'articolo",
+    "allWarehouses": "Tutti gli hub",
+    "allAgents": "Tutti gli agent",
+    "outOfStockOnly": "Solo esauriti",
+    "outOfStock": "Esaurito"
+  },
+  "movements": {
+    "title": "Movimenti",
+    "subtitle": "Registro delle variazioni di giacenza della sede e degli hub.",
+    "allTypes": "Tutti i tipi",
+    "allReasons": "Tutte le causali",
+    "period": "Periodo",
+    "system": "Sistema"
+  },
+  "types": {
+    "initial_load": "Carico iniziale",
+    "adjustment": "Rettifica inventariale"
+  },
+  "reasons": {
+    "physical_count": "Inventario fisico",
+    "damaged": "Merce danneggiata",
+    "lost": "Smarrimento",
+    "recording_error": "Errore di registrazione",
+    "other": "Altro"
+  },
+  "adjustment": {
+    "action": "Rettifica",
+    "title": "Rettifica inventariale",
+    "intro": "Indicare la quantità contata in sede per {article}. La differenza rispetto alla giacenza registrata viene salvata come movimento di magazzino.",
+    "current": "Giacenza registrata",
+    "difference": "Differenza",
+    "noChange": "Nessuna variazione",
+    "counted": "Quantità contata",
+    "reservedHint": "Non può essere inferiore alla quantità impegnata ({reserved}).",
+    "reasonPlaceholder": "Selezionare una causale",
+    "noteHint": "Obbligatoria con la causale \"Altro\".",
+    "noteRequired": "Con la causale \"Altro\" la nota è obbligatoria.",
+    "submit": "Registra rettifica",
+    "saved": "Rettifica registrata."
+  },
+  "article": {
+    "tab": "Giacenze",
+    "movementsTab": "Movimenti",
+    "headquartersTitle": "Sede centrale",
+    "headquartersSubtitle": "Quantità presenti in sede; eventuali differenze inventariali si correggono con la rettifica.",
+    "hubsIntro": "Giacenze degli agent nei rispettivi hub per questo articolo."
+  },
+  "gauge": {
+    "label": "Giacenza al {percent}% del massimo"
+  }
+}

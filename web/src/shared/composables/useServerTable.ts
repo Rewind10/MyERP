@@ -7,6 +7,9 @@ import type { ListQuery, Paginated } from '@/shared/types/pagination'
 /** Numeri di elementi per pagina selezionabili (il back-end ne accetta al massimo 100). */
 export const PER_PAGE_OPTIONS = [10, 25, 50, 100]
 
+/** Valore di un filtro; vuoto (null, undefined, '') per toglierlo. */
+export type FilterValue = string | number | boolean | null | undefined
+
 /** Opzioni di un elenco paginato lato server. */
 export interface ServerTableOptions<T> {
   /** Carica una pagina dell'elenco con lo stato indicato. */
@@ -154,15 +157,26 @@ export function useServerTable<T>(options: ServerTableOptions<T>) {
     navigate({ ...query.value, page: 1, sort })
   }
 
-  /** Imposta (o rimuove, con un valore vuoto) un filtro: si riparte dalla prima pagina. */
-  function setFilter(key: string, value: string | number | boolean | null | undefined): void {
+  /**
+   * Imposta (o rimuove, con un valore vuoto) più filtri in un solo passaggio, per i
+   * controlli che ne governano più di uno (es. un periodo: date_from e date_to).
+   * Si riparte dalla prima pagina.
+   */
+  function setFilters(values: Record<string, FilterValue>): void {
     const filters = { ...query.value.filters }
-    if (value === null || value === undefined || value === '') {
-      delete filters[key]
-    } else {
-      filters[key] = String(value)
+    for (const [key, value] of Object.entries(values)) {
+      if (value === null || value === undefined || value === '') {
+        delete filters[key]
+      } else {
+        filters[key] = String(value)
+      }
     }
     navigate({ ...query.value, page: 1, filters })
+  }
+
+  /** Imposta (o rimuove, con un valore vuoto) un filtro: si riparte dalla prima pagina. */
+  function setFilter(key: string, value: FilterValue): void {
+    setFilters({ [key]: value })
   }
 
   /** Filtri attivi: per mostrare "Reimposta filtri" solo quando serve. */
@@ -203,6 +217,7 @@ export function useServerTable<T>(options: ServerTableOptions<T>) {
     onPage,
     onSort,
     setFilter,
+    setFilters,
     hasFilters,
     resetFilters,
     replaceRow,

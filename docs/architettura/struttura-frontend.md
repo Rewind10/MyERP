@@ -52,8 +52,9 @@ web/
 │  │                                TopProgressBar, forms/ (FormField), detail/ (DetailHeader,
 │  │                                DetailFields), skeletons/ (SkeletonForm, SkeletonTable)
 │  ├─ shared/composables/           useServerTable, useDebouncedFilter, useStatusFilter,
-│  │                                useDetailPage, useActivation, useDialogRegistry,
-│  │                                useFormErrors, useQuantity, useClipboard
+│  │                                useTableFilter, useToggleFilter, useDetailPage,
+│  │                                useActivation, useDialogRegistry, useFormErrors,
+│  │                                useQuantity, useClipboard
 │  ├─ shared/types/pagination.ts    Tipi degli elenchi paginati e parametri delle richieste
 │  ├─ shared/utils.ts               Funzioni di utilità (es. iniziali per gli avatar)
 │  ├─ locales/it/                   Un file JSON per area: common, auth, errors, settings…
@@ -181,6 +182,17 @@ OFL), testo di base a 14 px. Le tabelle ricevono ricerca e filtri nello slot `to
 (`.app-tone-blue|orange|purple|teal|green|red|slate`): `PageHeader` e `SectionCard`
 accettano le proprietà `icon` e `tone`. I filtri a scelta usano `useTableFilter`, un valore
 calcolato sullo stato dell'elenco: seguono sempre l'URL e si azzerano con "Reimposta filtri".
+Gli interruttori sì/no (es. "Solo esauriti") usano `useToggleFilter`; i controlli che governano
+più filtri insieme (es. il periodo dei movimenti, `date_from` e `date_to`) usano `setFilters`
+di `useServerTable`, che li applica in un solo passaggio.
+
+**Giacenze (web 0.4.0).** Il modulo `stock` offre componenti riusati anche dal catalogo:
+`StockLevelsTable` e `StockMovementsTable` funzionano come pagina (stato nell'URL, filtri) o
+come scheda di un articolo (`articleId`, stato in memoria); `StockAdjustmentDialog` è la
+rettifica inventariale della sede; `AvailableQuantity` mostra il disponibile ("Esaurito" a
+zero) e `StockGauge` la giacenza di un agent rispetto al massimo. Le schede numeriche della
+dashboard (`useDashboardStats`) contano i totali degli elenchi esistenti con i filtri adatti
+e portano a quegli elenchi.
 Durante il ripristino della sessione compare `SplashScreen`: la rete di distribuzione animata
 (sede, hub e clienti con i colli in viaggio), i cui nodi e percorsi si calcolano dai parametri
 `NETWORK` e `TIMING` del componente; segue tema e colore principale, testi in `common.splash`,

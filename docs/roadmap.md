@@ -12,7 +12,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | Completato (0.1.0) |
 | 2 | Endpoint e sezione "Impostazioni" per il `su` | Completato (0.2.0) |
 | 3 | Anagrafiche: utenti, magazzini, articoli, customer | Completato (0.3.0) |
-| 4 | Stock e movimenti di magazzino | In corso (4a API 0.4.0 completata) |
+| 4 | Stock e movimenti di magazzino | Completato (0.4.0) |
 | 5 | Ordini di rifornimento | Da fare |
 | 6 | Ordini di prelievo | Da fare |
 | 7 | Notifiche, code e job schedulato | Da fare |
@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-22 (web 0.3.4, API 0.4.0: passi 1, 2 e 3 completati, passo 4a completato).
+Ultimo aggiornamento: 2026-12-22 (web 0.4.0, API 0.4.0: passi 1, 2, 3 e 4 completati).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -137,10 +137,14 @@ Sviluppo in due parti con commit separati: 4a API, 4b front-end.
   contratti `StockDirectory` e `ArticleDirectory`; `Quantity` e `QuantityForUnit` nel Core;
   giacenze iniziali di esempio (`StockSeeder`).
 
+- Passo 4b (web 0.4.0): gruppo di menu "Magazzino" con Giacenze (admin; operator per il proprio
+  hub) e Movimenti (admin); schede Giacenze (con la rettifica) e Movimenti nel dettaglio
+  dell'articolo; giacenza della sede nell'elenco articoli; giacenza rispetto al massimo in
+  "I miei articoli" e nelle assegnazioni; schede numeriche nella dashboard.
+
 Prossime attività:
-1. Passo 4b (web 0.4.0): giacenze negli articoli e in "I miei articoli", rettifica dal dettaglio
-   dell'articolo, pagine Giacenze e Movimenti, pagina dell'hub per l'operator, schede numeriche
-   nella dashboard.
+1. Passo 5 – Ordini di rifornimento: proposta da approvare prima di scrivere codice
+   (doppio limite: massimo dell'agent e disponibile della sede).
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

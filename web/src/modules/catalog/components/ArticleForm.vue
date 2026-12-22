@@ -54,7 +54,15 @@ const saving = ref(false)
 const error = ref<string | null>(null)
 
 /** Unità bloccata: l'articolo è già assegnato. */
-const unitLocked = computed(() => (props.article?.assignments_count ?? 0) > 0)
+/**
+ * Unità bloccata se l'articolo è assegnato o ha giacenza in sede. Il back-end la blocca
+ * anche quando l'articolo ha avuto movimenti (pur con giacenza a zero) e lo segnala sul campo.
+ */
+const unitLocked = computed(
+  () =>
+    (props.article?.assignments_count ?? 0) > 0 ||
+    Number(props.article?.headquarters_stock.on_hand ?? 0) > 0,
+)
 
 const categoryOptions = computed(() =>
   props.categories

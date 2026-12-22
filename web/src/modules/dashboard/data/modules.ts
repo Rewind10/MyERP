@@ -18,7 +18,7 @@ export const erpModules: ErpModule[] = [
   { key: 'auth', tone: 'blue', icon: 'pi pi-lock', available: true },
   { key: 'settings', tone: 'slate', icon: 'pi pi-cog', available: true },
   { key: 'registry', tone: 'green', icon: 'pi pi-address-book', available: true },
-  { key: 'stock', tone: 'purple', icon: 'pi pi-box', available: false },
+  { key: 'stock', tone: 'teal', icon: 'pi pi-warehouse', available: true },
   { key: 'replenishment', tone: 'orange', icon: 'pi pi-truck', available: false },
   { key: 'fulfillment', tone: 'teal', icon: 'pi pi-send', available: false },
   { key: 'notifications', tone: 'red', icon: 'pi pi-bell', available: false },

@@ -9,6 +9,25 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.4.0] – 2026-12-22
+
+### Aggiunto
+- Gruppo di menu **Magazzino** con le pagine **Giacenze** (admin: sede e hub, filtri per
+  ubicazione, hub, agent ed esauriti; operator: il proprio hub suddiviso per agent, in sola
+  lettura) e **Movimenti** (admin: filtri per ubicazione, tipo, causale e periodo).
+- Dettaglio dell'articolo: scheda **Giacenze** con giacenza, impegnato e disponibile della sede,
+  **rettifica inventariale** (quantità contata con anteprima della differenza, causale, nota) e
+  giacenze degli agent negli hub; scheda **Movimenti** con lo storico dell'articolo.
+- Elenco degli articoli con giacenza e disponibile della sede; "Esaurito" evidenziato in rosso.
+- "I miei articoli" e assegnazioni: giacenza dell'agent rispetto al massimo con una barra di
+  riempimento, impegnato e disponibile; filtro "Solo esauriti".
+- Dashboard con schede numeriche cliccabili: per l'admin articoli attivi, esauriti in sede e
+  rettifiche degli ultimi 7 giorni; per l'agent articoli assegnati ed esauriti.
+
+### Modificato
+- `useServerTable` applica più filtri in un solo passaggio (`setFilters`); nuovo `useToggleFilter`
+  per gli interruttori sì/no degli elenchi.
+
 ## [API 0.4.0] – 2026-12-22
 
 ### Aggiunto

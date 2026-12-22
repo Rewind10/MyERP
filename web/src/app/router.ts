@@ -5,6 +5,7 @@ import { catalogRoutes } from '@/modules/catalog/routes'
 import { customersRoutes } from '@/modules/customers/routes'
 import { dashboardRoutes } from '@/modules/dashboard/routes'
 import { settingsRoutes } from '@/modules/settings/routes'
+import { stockRoutes } from '@/modules/stock/routes'
 import { usersRoutes } from '@/modules/users/routes'
 import { warehousesRoutes } from '@/modules/warehouses/routes'
 import { useAuthStore } from '@/modules/auth/stores/authStore'
@@ -31,6 +32,7 @@ export const router = createRouter({
     ...usersRoutes,
     ...warehousesRoutes,
     ...catalogRoutes,
+    ...stockRoutes,
     ...customersRoutes,
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

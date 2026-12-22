@@ -1,3 +1,5 @@
+import type { StockQuantities } from '@/modules/stock/types/stock'
+
 /**
  * Tipi del modulo Catalogo, allineati alle API (docs/api/endpoints.md, sezione Catalogo).
  */
@@ -51,6 +53,8 @@ export interface Article {
   is_active: boolean
   /** Numero di agent a cui è assegnato. */
   assignments_count?: number
+  /** Giacenza, impegnato e disponibile della sede centrale. */
+  headquarters_stock: StockQuantities
   created_at: string | null
 }
 
@@ -83,6 +87,8 @@ export interface Assignment {
   }
   /** Decimale come stringa con tre cifre ("50.000"), per non perdere precisione. */
   max_stock: string
+  /** Giacenza dell'agent nel suo hub (zero se non ne ha ancora). */
+  stock: StockQuantities
   updated_at: string | null
 }
 

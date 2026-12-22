@@ -12,6 +12,7 @@ import TabPanels from 'primevue/tabpanels'
 import Tabs from 'primevue/tabs'
 import Tag from 'primevue/tag'
 
+import StockMovementsTable from '@/modules/stock/components/StockMovementsTable.vue'
 import RowActionsMenu from '@/shared/components/RowActionsMenu.vue'
 import SectionCard from '@/shared/components/SectionCard.vue'
 import StatusTag from '@/shared/components/StatusTag.vue'
@@ -22,6 +23,7 @@ import { useDetailPage } from '@/shared/composables/useDetailPage'
 import type { DetailField } from '@/shared/types/detail'
 import { articlesApi } from '../api/catalogApi'
 import ArticleForm from '../components/ArticleForm.vue'
+import ArticleStockPanel from '../components/ArticleStockPanel.vue'
 import AssignmentsPanel from '../components/AssignmentsPanel.vue'
 import { useArticleActions } from '../composables/useArticleActions'
 import { useCatalogOptions } from '../composables/useCatalogOptions'
@@ -34,7 +36,9 @@ import type { Article } from '../types/catalog'
  * - Scheda "Dati generali", modificabile nella pagina stessa (?edit=1).
  * - Scheda "Assegnazioni" (?tab=assignments): agent a cui l'articolo è assegnato, con il
  *   loro magazzino e la giacenza massima; da qui si aggiungono, modificano e rimuovono.
- * Con il passo 4 si aggiungeranno le schede di giacenze e movimenti.
+ * - Scheda "Giacenze" (?tab=stock): giacenza della sede con la rettifica inventariale e
+ *   giacenze degli agent negli hub.
+ * - Scheda "Movimenti" (?tab=movements): storico dei movimenti dell'articolo.
  */
 const { t, d } = useI18n()
 const toast = useToast()
@@ -60,7 +64,10 @@ function onSaved(updated: Article): void {
   toast.add({ severity: 'success', summary: t('catalog.articles.updated'), life: 3000 })
 }
 
-/** Dopo una modifica alle assegnazioni ricarica l'articolo, per il conteggio degli agent. */
+/**
+ * Dopo una modifica alle assegnazioni o una rettifica ricarica l'articolo, per il
+ * conteggio degli agent e la giacenza della sede.
+ */
 async function refresh(): Promise<void> {
   if (article.value) {
     apply(await articlesApi.get(article.value.id))
@@ -162,6 +169,14 @@ const fields = computed<DetailField[]>(() => {
             {{ t('catalog.assignments.tab') }}
             <Badge :value="article.assignments_count ?? 0" severity="secondary" />
           </Tab>
+          <Tab value="stock">
+            <i class="pi pi-warehouse" aria-hidden="true" />
+            {{ t('stock.article.tab') }}
+          </Tab>
+          <Tab value="movements">
+            <i class="pi pi-history" aria-hidden="true" />
+            {{ t('stock.article.movementsTab') }}
+          </Tab>
         </TabList>
         <TabPanels>
           <TabPanel value="general">
@@ -202,6 +217,12 @@ const fields = computed<DetailField[]>(() => {
               {{ t('catalog.articles.inactiveNotice') }}
             </Message>
             <AssignmentsPanel :article="article" @changed="refresh" />
+          </TabPanel>
+          <TabPanel value="stock">
+            <ArticleStockPanel :article="article" @changed="refresh" />
+          </TabPanel>
+          <TabPanel value="movements">
+            <StockMovementsTable :article-id="article.id" />
           </TabPanel>
         </TabPanels>
       </Tabs>

@@ -10,11 +10,13 @@ import InputText from 'primevue/inputtext'
 import Select from 'primevue/select'
 import Tag from 'primevue/tag'
 
+import AvailableQuantity from '@/modules/stock/components/AvailableQuantity.vue'
 import AppDataTable from '@/shared/components/AppDataTable.vue'
 import PageHeader from '@/shared/components/PageHeader.vue'
 import RowActionsMenu from '@/shared/components/RowActionsMenu.vue'
 import StatusTag from '@/shared/components/StatusTag.vue'
 import { useDebouncedFilter } from '@/shared/composables/useDebouncedFilter'
+import { useQuantity } from '@/shared/composables/useQuantity'
 import { useServerTable } from '@/shared/composables/useServerTable'
 import { useStatusFilter } from '@/shared/composables/useStatusFilter'
 import { useTableFilter } from '@/shared/composables/useTableFilter'
@@ -28,11 +30,12 @@ import type { Article } from '../types/catalog'
  *
  * Elenco paginato lato server con ricerca (codice, nome, codice a barre), filtri per
  * categoria, unità di misura e stato, ordinamenti per codice, nome e numero di agent
- * assegnati. Il clic su una riga apre il dettaglio; il menu a tre pallini offre
+ * assegnati. Ogni riga riporta la giacenza e il disponibile della sede (esaurito in rosso). Il clic su una riga apre il dettaglio; il menu a tre pallini offre
  * dettaglio, modifica, assegnazioni e attivazione/disattivazione.
  */
 const { t } = useI18n()
 const router = useRouter()
+const { formatQuantity } = useQuantity()
 
 const table = useServerTable<Article>({
   fetch: articlesApi.list,
@@ -90,7 +93,7 @@ function rowMenu(article: Article) {
 
     <AppDataTable
       :table="table"
-      :skeleton-columns="6"
+      :skeleton-columns="8"
       :row-to="(article: Article) => detailRoute(article)"
     >
       <template #toolbar>
@@ -159,6 +162,20 @@ function rowMenu(article: Article) {
       <Column :header="t('catalog.fields.unit')">
         <template #body="{ data }">
           <Tag v-tooltip.top="data.unit.name" :value="data.unit.code" severity="secondary" />
+        </template>
+      </Column>
+      <Column :header="t('stock.fields.headquartersStock')">
+        <template #body="{ data }">
+          {{ formatQuantity(data.headquarters_stock.on_hand, data.unit.decimals) }}
+        </template>
+      </Column>
+      <Column :header="t('stock.fields.available')">
+        <template #body="{ data }">
+          <AvailableQuantity
+            :value="data.headquarters_stock.available"
+            :decimals="data.unit.decimals"
+            :unit-code="data.unit.code"
+          />
         </template>
       </Column>
       <Column field="assignments_count" :header="t('catalog.fields.agentsCount')" sortable>
