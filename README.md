@@ -95,7 +95,8 @@ Indice completo in [docs/README.md](docs/README.md).
 
 ## Stato del progetto
 
-Versione **0.3.1** delle API e **0.3.4** del front-end: login completo, sezione Impostazioni e
+Versione **0.4.0** delle API e **0.3.4** del front-end: login completo, sezione Impostazioni e
 anagrafiche (utenti, hub, catalogo con assegnazioni agli agent, clienti), con la grafica
-rivista nelle versioni 0.3.1–0.3.4 del front-end (passi 1, 2 e 3).
+rivista nelle versioni 0.3.1–0.3.4 del front-end (passi 1, 2 e 3); le API 0.4.0 aggiungono
+giacenze, movimenti e rettifiche inventariali della sede (passo 4a).
 Prossimo blocco: giacenze e movimenti. Dettagli in [roadmap](docs/roadmap.md).

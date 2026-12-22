@@ -27,4 +27,8 @@ return [
 
     // Anagrafiche
     'warehouse_in_use' => 'All\'hub sono assegnati :count utenti attivi: spostarli o disattivarli prima di disattivare l\'hub.',
+
+    // Giacenze (modulo Inventory)
+    'stock_below_reserved' => 'La quantità contata non può essere inferiore alla quantità impegnata dagli ordini in corso (:reserved).',
+    'adjustment_without_change' => 'La quantità contata coincide con la giacenza registrata: non c\'è nessuna rettifica da registrare.',
 ];

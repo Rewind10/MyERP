@@ -12,12 +12,10 @@ return [
     'barcode_invalid' => 'Il codice a barre non è un EAN-13 valido (13 cifre con cifra di controllo corretta).',
     'not_active' => 'Il valore scelto per :attribute non esiste o è disattivato.',
     'unit_decimals_locked' => 'I decimali non si possono cambiare: l\'unità è già usata da almeno un articolo.',
-    'article_unit_locked' => 'L\'unità di misura non si può cambiare: l\'articolo è assegnato ad almeno un agent.',
+    'article_unit_locked' => 'L\'unità di misura non si può cambiare: l\'articolo è assegnato ad almeno un agent o ha già movimenti di magazzino.',
     'article_not_active' => 'L\'articolo selezionato non esiste o è disattivato.',
     'agent_not_active' => 'L\'utente selezionato non è un agent attivo.',
     'already_assigned' => 'L\'articolo è già assegnato a questo agent.',
-    'quantity_integer' => 'La quantità deve essere un numero intero per questa unità di misura.',
-    'quantity_decimals' => 'La quantità ammette al massimo :decimals decimali per questa unità di misura.',
 
     'attributes' => [
         'sku' => 'codice',

@@ -74,4 +74,28 @@ class EloquentUserDirectory implements UserDirectory
             )])
             ->all();
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function namesByIds(array $userIds): array
+    {
+        if ($userIds === []) {
+            return [];
+        }
+
+        return User::query()
+            ->whereKey(array_values(array_unique($userIds)))
+            ->get()
+            ->mapWithKeys(fn (User $user) => [$user->id => $user->name])
+            ->all();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function warehouseOf(int $userId): ?int
+    {
+        return User::query()->find($userId)?->profile?->warehouse_id;
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Modules\Catalog\Http\Requests;
 
 use App\Modules\Catalog\Models\Article;
 use App\Modules\Catalog\Rules\ValidEan13;
+use App\Modules\Inventory\Contracts\StockDirectory;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\DB;
@@ -15,8 +16,8 @@ use Illuminate\Validation\Rule;
  * - sku: codice univoco, in maiuscolo (lettere, numeri e trattini);
  * - category_id e unit_id: devono essere attive, salvo che siano quelle già
  *   dell'articolo (una categoria disattivata resta sugli articoli che la usano);
- * - unit_id: non modificabile se l'articolo è assegnato ad almeno un agent, perché
- *   i massimi registrati seguono i decimali dell'unità attuale;
+ * - unit_id: non modificabile se l'articolo è assegnato ad almeno un agent o ha movimenti
+ *   di magazzino, perché massimi e giacenze registrati seguono i decimali dell'unità attuale;
  * - barcode: facoltativo, EAN-13 valido e univoco.
  */
 class ArticleRequest extends FormRequest
@@ -58,7 +59,8 @@ class ArticleRequest extends FormRequest
                 'integer',
                 $this->activeOrCurrent('units', $article?->unit_id),
                 function (string $attribute, mixed $value, Closure $fail) use ($article) {
-                    if ($article !== null && (int) $value !== $article->unit_id && $article->assignments()->exists()) {
+                    if ($article !== null && (int) $value !== $article->unit_id
+                        && ($article->assignments()->exists() || app(StockDirectory::class)->hasMovements($article->id))) {
                         $fail(__('catalog.article_unit_locked'));
                     }
                 },

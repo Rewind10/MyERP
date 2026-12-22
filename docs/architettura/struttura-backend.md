@@ -18,6 +18,8 @@ api/
 │  │  │  └─ Exceptions/
 │  │  ├─ Http/ApiExceptionRenderer.php  Formato uniforme degli errori (ADR 0015)
 │  │  ├─ Exceptions/DomainException.php Base delle eccezioni di dominio (codice stabile, 409)
+│  │  ├─ Support/Quantity.php        Aritmetica esatta sulle quantità (millesimi interi)
+│  │  ├─ Validation/QuantityForUnit.php  Quantità nei decimali dell'unità di misura
 │  │  ├─ Database/Migrations/        Tabella settings
 │  │  └─ Providers/
 │  │     ├─ CoreServiceProvider.php     Binding di Settings, migrazioni del Core
@@ -78,6 +80,15 @@ Route → Middleware (auth, ruolo) → Controller → Form Request (validazione)
 | `Inventory\Contracts\WarehouseDirectory` | Inventory | Identity | Magazzino attivo, nomi per id |
 | `Identity\Contracts\UserDirectory` | Identity | Inventory, Catalog, Customers | Utenti attivi in un magazzino, agent attivi, dati essenziali degli agent per id (`AgentSummary`) |
 | `Inventory\Contracts\WarehouseDirectory` | Inventory | Catalog, Customers | Nomi dei magazzini degli agent (assegnazioni, agent dei customer) |
+| `Inventory\Contracts\StockDirectory` | Inventory | Catalog | Giacenze della sede e degli agent (`StockLevelSummary`), disponibile della sede, movimenti di un articolo, sottoquery del disponibile |
+| `Catalog\Contracts\ArticleDirectory` | Catalog | Inventory | Dati essenziali degli articoli (`ArticleSummary`), articoli assegnati, sottoquery di ricerca e ordinamento per codice |
+
+Ricerche e ordinamenti su dati di un altro modulo usano sottoquery fornite dal contratto
+(`searchQuery`, `skuQuery`, `agentAvailableQuery`): la query resta del chiamante, la conoscenza
+della tabella resta nel modulo che la possiede.
+
+Le giacenze cambiano solo tramite `Inventory\Services\StockService` (ADR 0006): transazione,
+riga bloccata con `SELECT … FOR UPDATE` e movimento registrato insieme alla variazione.
 
 Le chiavi esterne tra tabelle di moduli diversi (es. `user_profiles.warehouse_id`,
 `article_assignments.agent_id`) garantiscono
@@ -107,5 +118,6 @@ usano `Core\Database\Like::contains()`, che rende letterali i caratteri jolly di
 | Identity – utenti, ruoli, autenticazione | Completato |
 | Identity – ruoli in tabella, account/profilo separati, password temporanea, gestione utenti | Completato |
 | Inventory – magazzini | Completato |
+| Inventory – giacenze, movimenti, rettifiche inventariali della sede | Completato |
 | Catalog – categorie, unità di misura, articoli, assegnazioni agli agent | Completato |
 | Customers – customer, partita IVA, associazione agli agent | Completato |

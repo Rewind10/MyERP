@@ -2,9 +2,9 @@
 
 namespace App\Modules\Catalog\Http\Requests;
 
+use App\Core\Validation\QuantityForUnit;
 use App\Modules\Catalog\Models\Article;
 use App\Modules\Catalog\Models\ArticleAssignment;
-use App\Modules\Catalog\Rules\QuantityForUnit;
 use App\Modules\Identity\Contracts\UserDirectory;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;

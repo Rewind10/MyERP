@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Catalog\Rules;
+namespace App\Core\Validation;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -12,6 +12,9 @@ use Illuminate\Translation\PotentiallyTranslatedString;
  *
  * Il controllo è sul testo del numero, non sul valore in virgola mobile, che non
  * rappresenta esattamente i decimali (0.1 + 0.2 ≠ 0.3).
+ *
+ * Sta nel Core perché le quantità compaiono in più moduli (massimi del catalogo,
+ * rettifiche e giacenze di Inventory, poi ordini).
  */
 class QuantityForUnit implements ValidationRule
 {
@@ -30,8 +33,8 @@ class QuantityForUnit implements ValidationRule
 
         if (preg_match($pattern, $text) !== 1) {
             $fail($this->decimals > 0
-                ? __('catalog.quantity_decimals', ['decimals' => $this->decimals])
-                : __('catalog.quantity_integer'));
+                ? __('core.quantity_decimals', ['decimals' => $this->decimals])
+                : __('core.quantity_integer'));
         }
     }
 }

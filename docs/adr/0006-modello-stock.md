@@ -15,6 +15,10 @@ Ordini concorrenti non devono poter usare gli stessi pezzi; ogni variazione di s
   acquisite in ordine di id per evitare deadlock.
 - Vincoli `CHECK` a database: `on_hand ≥ 0`, `reserved ≥ 0`, `reserved ≤ on_hand`.
 - La merce "in transito" si ricava dagli ordini di rifornimento in stato spedito.
+- La sede centrale è la riga con hub e agent vuoti. L'unicità usa colonne calcolate
+  (vuoto → 0), perché MySQL non considera duplicati i NULL di un indice univoco; anche il
+  disponibile è una colonna calcolata dal database, per filtrare e ordinare.
+- Le quantità si calcolano in millesimi interi (`Core\Support\Quantity`), mai in virgola mobile.
 
 ## Alternative considerate
 - **Solo movimenti (giacenza calcolata come somma):** massima coerenza, ma letture costose.

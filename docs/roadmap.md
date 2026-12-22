@@ -12,7 +12,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 1 | Ambiente Docker, scheletri Laravel e Vue, **login completo** | Completato (0.1.0) |
 | 2 | Endpoint e sezione "Impostazioni" per il `su` | Completato (0.2.0) |
 | 3 | Anagrafiche: utenti, magazzini, articoli, customer | Completato (0.3.0) |
-| 4 | Stock e movimenti di magazzino | Da fare |
+| 4 | Stock e movimenti di magazzino | In corso (4a API 0.4.0 completata) |
 | 5 | Ordini di rifornimento | Da fare |
 | 6 | Ordini di prelievo | Da fare |
 | 7 | Notifiche, code e job schedulato | Da fare |
@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-22 (web 0.3.4, API 0.3.1: passi 1, 2 e 3 completati, grafica e terminologia riviste).
+Ultimo aggiornamento: 2026-12-22 (web 0.3.4, API 0.4.0: passi 1, 2 e 3 completati, passo 4a completato).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -125,8 +125,22 @@ Decisioni già prese per il passo 4 (2026-12-22):
   **disponibile della sede** (es. massimo 120, ordine di 100, disponibile in sede 80 → rifiutato);
   un ordine di prelievo non può superare il disponibile dell'agent nel suo hub.
 
+Decisioni del passo 4 approvate (2026-12-22): rettifica solo sulla sede, con la quantità contata
+(il sistema calcola la differenza); causali fisse con nota obbligatoria per "Altro"; pagina delle
+giacenze del proprio hub per l'operator (sola lettura); schede numeriche nella dashboard.
+Sviluppo in due parti con commit separati: 4a API, 4b front-end.
+
+- Passo 4a (API 0.4.0): tabelle `stock_levels` (sede = hub e agent vuoti, disponibile calcolato
+  dal database, vincoli CHECK) e `stock_movements` (sola aggiunta); `StockService` con transazione
+  e blocco della riga; endpoint `/stock-levels`, `/stock-movements`, `/stock-adjustments`
+  con visibilità per ruolo; giacenza della sede negli articoli e dell'agent nelle assegnazioni;
+  contratti `StockDirectory` e `ArticleDirectory`; `Quantity` e `QuantityForUnit` nel Core;
+  giacenze iniziali di esempio (`StockSeeder`).
+
 Prossime attività:
-1. Passo 4 – Giacenze e movimenti: proposta da approvare prima di scrivere codice.
+1. Passo 4b (web 0.4.0): giacenze negli articoli e in "I miei articoli", rettifica dal dettaglio
+   dell'articolo, pagine Giacenze e Movimenti, pagina dell'hub per l'operator, schede numeriche
+   nella dashboard.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

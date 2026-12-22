@@ -5,12 +5,12 @@ namespace App\Modules\Catalog\Http\Controllers;
 use App\Core\Database\Like;
 use App\Core\Http\PerPage;
 use App\Modules\Catalog\Http\Requests\ArticleRequest;
+use App\Modules\Catalog\Http\Resources\ArticleCollection;
 use App\Modules\Catalog\Http\Resources\ArticleResource;
 use App\Modules\Catalog\Models\Article;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -28,9 +28,9 @@ class ArticleController
      * Filtri: filter[search] (codice, nome, codice a barre), filter[category_id],
      * filter[unit_id], filter[is_active].
      * Ordinamenti: sku, name, assignments_count, created_at.
-     * Ogni articolo riporta il numero di agent a cui è assegnato.
+     * Ogni articolo riporta il numero di agent a cui è assegnato e la giacenza della sede.
      */
-    public function index(Request $request): AnonymousResourceCollection
+    public function index(Request $request): ArticleCollection
     {
         $articles = QueryBuilder::for(Article::query()->withCount('assignments'))
             ->allowedFilters(
@@ -50,7 +50,7 @@ class ArticleController
             ->paginate(PerPage::from($request))
             ->withQueryString();
 
-        return ArticleResource::collection($articles);
+        return new ArticleCollection($articles);
     }
 
     /**

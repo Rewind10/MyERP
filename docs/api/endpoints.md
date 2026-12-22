@@ -96,12 +96,12 @@ Categorie, unità di misura e articoli non si eliminano: si disattivano.
 | POST | `/units` | Creazione (`code` univoco, `name`, `decimals` da 0 a 3) (201) | Implementato |
 | PUT | `/units/{id}` | Modifica; `decimals` non modificabile se l'unità è usata da un articolo (422) | Implementato |
 | POST | `/units/{id}/activate`, `/deactivate` | Attivazione e disattivazione | Implementato |
-| GET | `/articles` | Elenco con numero di agent assegnati. Filtri: `search` (codice, nome, EAN), `category_id`, `unit_id`, `is_active`. Ordinamenti: `sku`, `name`, `assignments_count`, `created_at` | Implementato |
+| GET | `/articles` | Elenco con numero di agent assegnati e giacenza della sede (`headquarters_stock`). Filtri: `search` (codice, nome, EAN), `category_id`, `unit_id`, `is_active`. Ordinamenti: `sku`, `name`, `assignments_count`, `created_at` | Implementato |
 | POST | `/articles` | Creazione (`sku`, `name`, `description`, `category_id`, `unit_id`, `barcode` EAN-13 facoltativo) (201) | Implementato |
-| GET | `/articles/{id}` | Dettaglio | Implementato |
-| PUT | `/articles/{id}` | Modifica; `unit_id` non modificabile se l'articolo è assegnato (422) | Implementato |
+| GET | `/articles/{id}` | Dettaglio, con la giacenza della sede | Implementato |
+| PUT | `/articles/{id}` | Modifica; `unit_id` non modificabile se l'articolo è assegnato o ha movimenti di magazzino (422) | Implementato |
 | POST | `/articles/{id}/activate`, `/deactivate` | Attivazione e disattivazione | Implementato |
-| GET | `/article-assignments` | Assegnazioni con articolo, agent e magazzino. Filtri: `article_id`, `agent_id`, `search`. Ordinamenti: `article`, `max_stock`, `updated_at` | Implementato |
+| GET | `/article-assignments` | Assegnazioni con articolo, agent, magazzino e giacenza dell'agent (`stock`). Filtri: `article_id`, `agent_id`, `search`, `out_of_stock`. Ordinamenti: `article`, `max_stock`, `available`, `updated_at` | Implementato |
 | POST | `/article-assignments` | Assegnazione (`article_id` attivo, `agent_id` agent attivo, `max_stock`) (201) | Implementato |
 | PUT | `/article-assignments/{id}` | Modifica di `max_stock` | Implementato |
 | DELETE | `/article-assignments/{id}` | Rimozione (204) | Implementato |
@@ -109,6 +109,28 @@ Categorie, unità di misura e articoli non si eliminano: si disattivano.
 
 `max_stock` è maggiore di zero, con al più i decimali dell'unità di misura dell'articolo; nelle
 risposte è una stringa con tre decimali (`"50.000"`) per non perdere precisione.
+
+## Giacenze e movimenti (modulo Inventory)
+
+Permesso `view-stock` (admin, agent, operator) per la consultazione, `manage-stock` (solo `admin`)
+per le rettifiche. Visibilità: l'admin vede tutto, l'agent solo le proprie giacenze negli hub,
+l'operator quelle del proprio hub suddivise per agent; i filtri non allargano la visibilità.
+
+| Metodo | Percorso | Ruoli | Descrizione | Stato |
+| --- | --- | --- | --- | --- |
+| GET | `/stock-levels` | admin, agent, operator | Giacenze con articolo, hub e agent. Filtri: `location` (`headquarters`, `hubs`), `warehouse_id`, `agent_id`, `article_id`, `search` (articolo), `out_of_stock`. Ordinamenti: `article`, `on_hand`, `reserved`, `available`, `updated_at` | Implementato |
+| GET | `/stock-movements` | admin, agent, operator | Registro dei movimenti. Filtri: quelli delle giacenze più `type`, `reason`, `date_from`, `date_to` (AAAA-MM-GG). Ordinamento: `created_at` (predefinito dal più recente) | Implementato |
+| POST | `/stock-adjustments` | admin | Rettifica inventariale della sede (201 con il movimento) | Implementato |
+
+Corpo della rettifica: `article_id`, `counted_quantity` (quantità contata, zero o più, nei decimali
+dell'unità), `reason` (`physical_count`, `damaged`, `lost`, `recording_error`, `other`), `note`
+(obbligatoria con `other`). La differenza con la giacenza diventa il movimento; 409
+`adjustment_without_change` se la quantità coincide con la giacenza, 409 `stock_below_reserved`
+se è inferiore all'impegnato.
+
+Le quantità (`on_hand`, `reserved`, `available`, variazioni) sono stringhe con tre decimali.
+Tipi di movimento: `initial_load` (dati di esempio), `adjustment`; quelli degli ordini arrivano
+con i passi 5 e 6.
 
 ## Customer (modulo Customers)
 

@@ -30,7 +30,7 @@ con due flussi di ordine: il **rifornimento** (agent → sede) e il **prelievo**
 | Impostazioni di sistema | ✓ | – | – | – |
 | Utenti | gestisce gli admin | gestisce agent e operator | – | – |
 | Magazzini, articoli, categorie, unità di misura | – | ✓ | – | – |
-| Carico stock centrale | – | ✓ | – | – |
+| Rettifica inventariale della sede | – | ✓ | – | – |
 | Assegnazione articoli e quantità massima agli agent | – | ✓ | – | – |
 | Customer | – | vede tutti | crea / vede i propri | – |
 | Giacenza | – | tutte | solo la propria | del proprio magazzino, suddivisa per agent |
@@ -113,9 +113,19 @@ bozza → inviato → in preparazione → preparato → spedito al customer
 Per ogni combinazione **sede o magazzino + agent + articolo**: giacenza e impegnato
 (`disponibile = giacenza − impegnato`). Ogni variazione genera un **movimento** di magazzino.
 
+Il rifornimento della sede dai fornitori non è gestito: la giacenza iniziale arriva dai dati
+di esempio e l'admin la corregge con le **rettifiche inventariali**, solo sulla sede. Indica la
+quantità contata e il sistema registra la differenza come movimento. Causali: inventario
+fisico, merce danneggiata, smarrimento, errore di registrazione, altro (con nota obbligatoria).
+La quantità contata non può essere inferiore all'impegnato.
+
+Doppio limite sugli ordini: un rifornimento non può superare né il massimo dell'agent né il
+**disponibile della sede** (massimo 120, richiesta 100, disponibile in sede 80 → rifiutato);
+un prelievo non può superare il disponibile dell'agent nel suo hub.
+
 | Evento | Effetto |
 | --- | --- |
-| Carico centrale (admin) | sede: giacenza + |
+| Rettifica inventariale (admin) | sede: giacenza ± (differenza con la quantità contata) |
 | Rifornimento accettato | sede: impegnato + |
 | Rifornimento spedito | sede: giacenza − e impegnato −; merce in transito |
 | Rifornimento ricevuto | magazzino/agent: giacenza + |

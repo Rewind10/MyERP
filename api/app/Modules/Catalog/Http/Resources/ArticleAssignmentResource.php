@@ -4,6 +4,7 @@ namespace App\Modules\Catalog\Http\Resources;
 
 use App\Modules\Catalog\Models\ArticleAssignment;
 use App\Modules\Identity\Data\AgentSummary;
+use App\Modules\Inventory\Data\StockLevelSummary;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,6 +15,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * I dati dell'agent appartengono al modulo Identity e il nome del magazzino al modulo
  * Inventory: non si leggono qui (sarebbero query per ogni riga), li fornisce chi crea
  * la risorsa con withAgent() — ArticleAssignmentCollection per gli elenchi.
+ * Allo stesso modo `stock` (giacenza, impegnato e disponibile dell'agent nel suo hub,
+ * zero se non ha ancora giacenza) arriva dal modulo Inventory con withStock().
  *
  * @mixin ArticleAssignment
  */
@@ -23,6 +26,8 @@ class ArticleAssignmentResource extends JsonResource
 
     private ?string $warehouseName = null;
 
+    private ?StockLevelSummary $stock = null;
+
     /**
      * Imposta i dati dell'agent e il nome del suo magazzino.
      */
@@ -30,6 +35,16 @@ class ArticleAssignmentResource extends JsonResource
     {
         $this->agent = $agent;
         $this->warehouseName = $warehouseName;
+
+        return $this;
+    }
+
+    /**
+     * Imposta la giacenza dell'agent per l'articolo.
+     */
+    public function withStock(?StockLevelSummary $stock): static
+    {
+        $this->stock = $stock;
 
         return $this;
     }
@@ -60,6 +75,7 @@ class ArticleAssignmentResource extends JsonResource
                     : null,
             ],
             'max_stock' => $this->max_stock,
+            'stock' => ($this->stock ?? StockLevelSummary::empty())->toArray(),
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];
     }

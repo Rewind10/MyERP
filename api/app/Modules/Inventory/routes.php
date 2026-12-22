@@ -1,5 +1,8 @@
 <?php
 
+use App\Modules\Inventory\Http\Controllers\StockAdjustmentController;
+use App\Modules\Inventory\Http\Controllers\StockLevelController;
+use App\Modules\Inventory\Http\Controllers\StockMovementController;
 use App\Modules\Inventory\Http\Controllers\WarehouseController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,7 +12,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 |
 | Caricate da InventoryServiceProvider con il prefisso /api/v1.
-| Il permesso "manage-warehouses" è definito nel modulo Identity (ruolo admin).
+| I permessi (manage-warehouses, view-stock, manage-stock) sono definiti nel modulo
+| Identity. Catalogo completo degli endpoint: docs/api/endpoints.md
 |
 */
 
@@ -24,3 +28,14 @@ Route::middleware(['auth:sanctum', 'can:manage-warehouses'])
         Route::post('/{warehouse}/activate', [WarehouseController::class, 'activate'])->name('activate');
         Route::post('/{warehouse}/deactivate', [WarehouseController::class, 'deactivate'])->name('deactivate');
     });
+
+// Giacenze e movimenti: visibilità per ruolo nei controller (StockQuery::visibleTo).
+Route::middleware(['auth:sanctum', 'can:view-stock'])->group(function () {
+    Route::get('/stock-levels', [StockLevelController::class, 'index'])->name('stock-levels.index');
+    Route::get('/stock-movements', [StockMovementController::class, 'index'])->name('stock-movements.index');
+});
+
+// Rettifiche inventariali della sede: admin.
+Route::middleware(['auth:sanctum', 'can:manage-stock'])
+    ->post('/stock-adjustments', [StockAdjustmentController::class, 'store'])
+    ->name('stock-adjustments.store');

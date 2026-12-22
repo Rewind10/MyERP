@@ -10,6 +10,7 @@ use App\Modules\Catalog\Http\Resources\ArticleAssignmentResource;
 use App\Modules\Catalog\Models\Article;
 use App\Modules\Catalog\Models\ArticleAssignment;
 use App\Modules\Identity\Contracts\UserDirectory;
+use App\Modules\Inventory\Contracts\StockDirectory;
 use App\Modules\Inventory\Contracts\WarehouseDirectory;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,8 +35,10 @@ class ArticleAssignmentController
     /**
      * GET /api/v1/article-assignments
      *
-     * Filtri: filter[article_id], filter[agent_id], filter[search] (codice e nome dell'articolo).
-     * Ordinamenti: article (codice dell'articolo), max_stock, updated_at.
+     * Filtri: filter[article_id], filter[agent_id], filter[search] (codice e nome dell'articolo),
+     * filter[out_of_stock] (disponibile dell'agent a zero o nessuna giacenza).
+     * Ordinamenti: article (codice dell'articolo), max_stock, available (disponibile
+     * dell'agent), updated_at. Ogni assegnazione riporta la giacenza dell'agent.
      */
     public function index(Request $request): ArticleAssignmentCollection
     {
@@ -98,6 +101,12 @@ class ArticleAssignmentController
                 $descending ? 'desc' : 'asc',
             ));
 
+        // Disponibile dell'agent per l'articolo, letto con la sottoquery del modulo Inventory
+        // (NULL se l'agent non ha ancora giacenza: vale zero).
+        $available = app(StockDirectory::class)->agentAvailableQuery('article_assignments.agent_id', 'article_assignments.article_id');
+        $byAvailable = AllowedSort::callback('available', fn (Builder $query, bool $descending) => $query
+            ->orderByRaw('coalesce(('.$available->toSql().'), 0) '.($descending ? 'desc' : 'asc'), $available->getBindings()));
+
         return QueryBuilder::for($base->with('article'))
             ->allowedFilters(
                 AllowedFilter::exact('article_id'),
@@ -107,15 +116,20 @@ class ArticleAssignmentController
                     $query->whereHas('article', fn (Builder $a) => $a
                         ->where(fn (Builder $q) => $q->where('sku', 'like', $term)->orWhere('name', 'like', $term)));
                 }),
+                AllowedFilter::callback('out_of_stock', function (Builder $query, mixed $value) use ($available) {
+                    if (filter_var($value, FILTER_VALIDATE_BOOLEAN)) {
+                        $query->whereRaw('coalesce(('.$available->toSql().'), 0) <= 0', $available->getBindings());
+                    }
+                }),
             )
-            ->allowedSorts($byArticle, 'max_stock', 'updated_at')
+            ->allowedSorts($byArticle, 'max_stock', $byAvailable, 'updated_at')
             ->defaultSort($byArticle)
             ->paginate(PerPage::from($request))
             ->withQueryString();
     }
 
     /**
-     * Risorsa di una singola assegnazione, con agent e magazzino letti tramite i contratti.
+     * Risorsa di una singola assegnazione, con agent, magazzino e giacenza letti tramite i contratti.
      */
     private static function resource(ArticleAssignment $assignment): ArticleAssignmentResource
     {
@@ -125,6 +139,10 @@ class ArticleAssignmentController
             ? (app(WarehouseDirectory::class)->namesByIds([$agent->warehouseId])[$agent->warehouseId] ?? null)
             : null;
 
-        return (new ArticleAssignmentResource($assignment))->withAgent($agent, $warehouseName);
+        $stock = app(StockDirectory::class)->agentLevels([$assignment->agent_id], [$assignment->article_id]);
+
+        return (new ArticleAssignmentResource($assignment))
+            ->withAgent($agent, $warehouseName)
+            ->withStock($stock["{$assignment->agent_id}:{$assignment->article_id}"] ?? null);
     }
 }

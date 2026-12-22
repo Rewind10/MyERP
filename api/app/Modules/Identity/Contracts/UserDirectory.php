@@ -35,4 +35,18 @@ interface UserDirectory
      * @return array<int, AgentSummary>
      */
     public function agentsByIds(array $userIds): array;
+
+    /**
+     * Nomi completi degli utenti indicati, di qualunque ruolo, per id (es. autore di un
+     * movimento di magazzino). Una sola query per tutti gli id.
+     *
+     * @param  array<int, int>  $userIds
+     * @return array<int, string>
+     */
+    public function namesByIds(array $userIds): array;
+
+    /**
+     * Magazzino a cui è assegnato l'utente (agent o operator), null se nessuno.
+     */
+    public function warehouseOf(int $userId): ?int;
 }

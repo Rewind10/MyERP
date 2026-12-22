@@ -54,5 +54,14 @@ class IdentityServiceProvider extends ModuleServiceProvider
 
         // Articoli assegnati a sé stessi (con la giacenza massima): agent.
         Gate::define('view-own-articles', fn (User $user) => $user->hasRole(UserRole::Agent));
+
+        // Giacenze e movimenti di magazzino: l'admin vede tutto e rettifica la giacenza
+        // della sede; l'agent vede solo le proprie giacenze, l'operator quelle del suo hub.
+        Gate::define('view-stock', fn (User $user) => $user->hasRole(UserRole::Admin)
+            || $user->hasRole(UserRole::Agent)
+            || $user->hasRole(UserRole::Operator));
+        Gate::define('view-all-stock', fn (User $user) => $user->hasRole(UserRole::Admin));
+        Gate::define('view-own-stock', fn (User $user) => $user->hasRole(UserRole::Agent));
+        Gate::define('manage-stock', fn (User $user) => $user->hasRole(UserRole::Admin));
     }
 }

@@ -3,11 +3,13 @@
 namespace App\Modules\Inventory;
 
 use App\Core\Providers\ModuleServiceProvider;
+use App\Modules\Inventory\Contracts\StockDirectory;
 use App\Modules\Inventory\Contracts\WarehouseDirectory;
+use App\Modules\Inventory\Services\EloquentStockDirectory;
 use App\Modules\Inventory\Services\EloquentWarehouseDirectory;
 
 /**
- * Service provider del modulo Inventory (magazzini; dal passo 4 stock e movimenti).
+ * Service provider del modulo Inventory: hub (magazzini), giacenze e movimenti.
  *
  * Rotte e migrazioni sono caricate dal provider base (ModuleServiceProvider).
  */
@@ -19,5 +21,6 @@ class InventoryServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->bind(WarehouseDirectory::class, EloquentWarehouseDirectory::class);
+        $this->app->bind(StockDirectory::class, EloquentStockDirectory::class);
     }
 }

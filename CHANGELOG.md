@@ -9,6 +9,27 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [API 0.4.0] – 2026-12-22
+
+### Aggiunto
+- Giacenze per ubicazione (sede centrale o hub suddiviso per agent) con giacenza, impegnato e
+  disponibile; vincoli a database su quantità negative e impegnato oltre la giacenza.
+- Registro dei movimenti di magazzino in sola aggiunta; ogni variazione passa da un unico
+  servizio, in transazione e con la riga bloccata.
+- Rettifica inventariale della sede (solo admin): si indica la quantità contata, con causale e
+  nota; non si scende sotto l'impegnato.
+- Endpoint `/stock-levels` e `/stock-movements` con visibilità per ruolo (admin tutto, agent le
+  proprie giacenze, operator il proprio hub) e `/stock-adjustments`.
+- Giacenza della sede negli articoli; giacenza dell'agent nelle assegnazioni e in "I miei
+  articoli", con filtro degli esauriti e ordinamento per disponibile.
+- Dati di esempio: giacenza iniziale della sede per ogni articolo (due esauriti) e giacenze degli
+  agent negli hub entro il loro massimo.
+
+### Modificato
+- L'unità di misura di un articolo non si può cambiare anche quando l'articolo ha movimenti di
+  magazzino.
+- Validazione delle quantità e aritmetica esatta sui decimali spostate nel Core, comuni a tutti i moduli.
+
 ## [web 0.3.4] – 2026-12-22
 
 ### Modificato
