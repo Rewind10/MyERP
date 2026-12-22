@@ -94,8 +94,14 @@ bozza → inviato → accettato → spedito (in transito) → ricevuto
 - Ogni agent può avere **una sola bozza**; la bozza può essere eliminata.
 - Dopo l'invio l'agent non può più intervenire sull'ordine.
 - L'admin accetta o rifiuta l'ordine intero (nessuna approvazione parziale) e lo spedisce.
-- L'operator del magazzino conferma il **ricevimento**: solo allora la merce entra nella giacenza dell'agent.
-- L'admin vede tutti gli ordini con il relativo stato, filtrabili per agent.
+- L'operator del magazzino conferma il **ricevimento**: solo allora la merce entra nella giacenza
+  dell'agent. Nella demo il ricevimento è sempre completo (niente merce mancante o danneggiata).
+- L'admin vede tutti gli ordini con il relativo stato, filtrabili per agent; le bozze restano
+  visibili solo all'agent.
+- Il numero dell'ordine (`RIF-2026-00001`) si assegna all'invio, con un progressivo per anno.
+- Il motivo del rifiuto è facoltativo.
+- All'invio e all'accettazione ogni riga deve rispettare il doppio limite; l'accettazione
+  impegna la merce in sede, la spedizione la fa uscire (merce in transito).
 
 ### Prelievo (agent → magazzino → customer)
 

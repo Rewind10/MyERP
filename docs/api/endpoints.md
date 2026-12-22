@@ -101,7 +101,7 @@ Categorie, unità di misura e articoli non si eliminano: si disattivano.
 | GET | `/articles/{id}` | Dettaglio, con la giacenza della sede | Implementato |
 | PUT | `/articles/{id}` | Modifica; `unit_id` non modificabile se l'articolo è assegnato o ha movimenti di magazzino (422) | Implementato |
 | POST | `/articles/{id}/activate`, `/deactivate` | Attivazione e disattivazione | Implementato |
-| GET | `/article-assignments` | Assegnazioni con articolo, agent, magazzino e giacenza dell'agent (`stock`). Filtri: `article_id`, `agent_id`, `search`, `out_of_stock`. Ordinamenti: `article`, `max_stock`, `available`, `updated_at` | Implementato |
+| GET | `/article-assignments` | Assegnazioni con articolo, agent, magazzino, giacenza dell'agent (`stock`) e merce in arrivo (`incoming`). Filtri: `article_id`, `agent_id`, `search`, `out_of_stock`. Ordinamenti: `article`, `max_stock`, `available`, `updated_at` | Implementato |
 | POST | `/article-assignments` | Assegnazione (`article_id` attivo, `agent_id` agent attivo, `max_stock`) (201) | Implementato |
 | PUT | `/article-assignments/{id}` | Modifica di `max_stock` | Implementato |
 | DELETE | `/article-assignments/{id}` | Rimozione (204) | Implementato |
@@ -129,8 +129,38 @@ dell'unità), `reason` (`physical_count`, `damaged`, `lost`, `recording_error`, 
 se è inferiore all'impegnato.
 
 Le quantità (`on_hand`, `reserved`, `available`, variazioni) sono stringhe con tre decimali.
-Tipi di movimento: `initial_load` (dati di esempio), `adjustment`; quelli degli ordini arrivano
-con i passi 5 e 6.
+Tipi di movimento: `initial_load` (dati di esempio), `adjustment`, `replenishment_reserved`,
+`replenishment_shipped`, `replenishment_received` (con il riferimento all'ordine); quelli dei
+prelievi arrivano con il passo 6.
+
+## Ordini di rifornimento (modulo Replenishment)
+
+Permessi: `view-replenishment` (admin, agent, operator), `create-replenishment` (agent),
+`manage-replenishment` (admin), `receive-replenishment` (operator). Visibilità: l'agent vede i
+propri ordini (bozza compresa), l'admin tutti tranne le bozze, l'operator quelli destinati al
+proprio hub dalla spedizione in poi; un ordine non visibile risponde 404.
+
+| Metodo | Percorso | Ruoli | Descrizione | Stato |
+| --- | --- | --- | --- | --- |
+| GET | `/replenishment-orders` | admin, agent, operator | Elenco con numero di righe. Filtri: `status` (anche più valori separati da virgola), `agent_id`, `warehouse_id`, `search` (numero), `date_from`, `date_to` (data di invio). Ordinamenti: `number`, `submitted_at`, `updated_at` | Implementato |
+| GET | `/replenishment-orders/{id}` | admin, agent, operator | Dettaglio con righe, limiti delle righe (bozza e inviato) e storico | Implementato |
+| POST | `/replenishment-orders` | agent | Nuova bozza (`notes` facoltative) (201); 409 `draft_already_exists` | Implementato |
+| PUT | `/replenishment-orders/{id}` | agent | Note della bozza | Implementato |
+| DELETE | `/replenishment-orders/{id}` | agent | Eliminazione della bozza (204) | Implementato |
+| POST | `/replenishment-orders/{id}/lines` | agent | Nuova riga (`article_id` assegnato e attivo, `quantity`) | Implementato |
+| PUT, DELETE | `/replenishment-orders/{id}/lines/{lineId}` | agent | Modifica della quantità, rimozione | Implementato |
+| POST | `/replenishment-orders/{id}/submit` | agent | Invio: numero `RIF-<anno>-<progressivo>`, controllo del doppio limite | Implementato |
+| POST | `/replenishment-orders/{id}/accept` | admin | Accettazione: ricontrollo dei limiti e impegno della merce in sede | Implementato |
+| POST | `/replenishment-orders/{id}/reject` | admin | Rifiuto, con `reason` facoltativo | Implementato |
+| POST | `/replenishment-orders/{id}/ship` | admin | Spedizione: la merce esce dalla sede ed è in transito | Implementato |
+| POST | `/replenishment-orders/{id}/receive` | operator | Ricevimento completo: la merce entra nella giacenza dell'agent | Implementato |
+
+Ogni ordine riporta `actions`, le azioni consentite all'utente nello stato attuale (`edit`,
+`delete`, `submit`, `accept`, `reject`, `ship`, `receive`). Il limite di una riga (`limit`)
+indica `max_stock`, `on_hand`, `incoming` (ordini inviati, accettati e spediti),
+`headquarters_available` e `max_orderable`. Errori: 409 `invalid_transition`,
+`order_not_editable`, `order_empty`, `agent_without_warehouse`, `insufficient_stock`,
+`replenishment_limit_exceeded` (con le righe da correggere in `details.lines`).
 
 ## Customer (modulo Customers)
 

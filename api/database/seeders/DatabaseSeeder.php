@@ -7,13 +7,15 @@ use App\Modules\Customers\Database\Seeders\CustomersSeeder;
 use App\Modules\Identity\Database\Seeders\IdentitySeeder;
 use App\Modules\Inventory\Database\Seeders\InventorySeeder;
 use App\Modules\Inventory\Database\Seeders\StockSeeder;
+use App\Modules\Replenishment\Database\Seeders\ReplenishmentSeeder;
 use Illuminate\Database\Seeder;
 
 /**
  * Seeder principale: richiama i seeder dei moduli nell'ordine corretto
  * (i magazzini prima degli utenti, che vi vengono assegnati; il catalogo dopo gli utenti,
  * perché gli articoli vengono assegnati agli agent; lo stesso vale per i customer;
- * le giacenze iniziali dopo il catalogo, perché seguono articoli e assegnazioni).
+ * le giacenze iniziali dopo il catalogo, perché seguono articoli e assegnazioni;
+ * gli ordini di rifornimento per ultimi, perché muovono le giacenze).
  */
 class DatabaseSeeder extends Seeder
 {
@@ -28,6 +30,7 @@ class DatabaseSeeder extends Seeder
             CatalogSeeder::class,
             StockSeeder::class,
             CustomersSeeder::class,
+            ReplenishmentSeeder::class,
         ]);
     }
 }

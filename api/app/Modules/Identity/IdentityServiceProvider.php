@@ -63,5 +63,14 @@ class IdentityServiceProvider extends ModuleServiceProvider
         Gate::define('view-all-stock', fn (User $user) => $user->hasRole(UserRole::Admin));
         Gate::define('view-own-stock', fn (User $user) => $user->hasRole(UserRole::Agent));
         Gate::define('manage-stock', fn (User $user) => $user->hasRole(UserRole::Admin));
+
+        // Ordini di rifornimento: l'agent crea e invia i propri, l'admin li accetta, rifiuta
+        // e spedisce, l'operator conferma il ricevimento nel proprio hub.
+        Gate::define('view-replenishment', fn (User $user) => $user->hasRole(UserRole::Admin)
+            || $user->hasRole(UserRole::Agent)
+            || $user->hasRole(UserRole::Operator));
+        Gate::define('create-replenishment', fn (User $user) => $user->hasRole(UserRole::Agent));
+        Gate::define('manage-replenishment', fn (User $user) => $user->hasRole(UserRole::Admin));
+        Gate::define('receive-replenishment', fn (User $user) => $user->hasRole(UserRole::Operator));
     }
 }

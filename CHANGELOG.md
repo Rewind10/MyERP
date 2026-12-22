@@ -9,6 +9,26 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [API 0.5.0] – 2026-12-22
+
+### Aggiunto
+- Ordini di rifornimento (modulo Replenishment): bozza dell'agent con righe e note (una sola per
+  agent), invio con numero `RIF-<anno>-<progressivo>`, accettazione o rifiuto dell'admin (motivo
+  facoltativo), spedizione e ricevimento completo da parte dell'operator dell'hub.
+- Doppio limite all'invio e all'accettazione: giacenza massima dell'agent (giacenza + in arrivo +
+  richiesta) e disponibile della sede; il dettaglio della bozza indica quanto è ancora ordinabile.
+- Movimenti di magazzino per impegno (accettazione), uscita dalla sede (spedizione) e carico
+  nell'hub (ricevimento), con il riferimento all'ordine.
+- Storico dei cambi di stato ed eventi di dominio inviati dopo il commit; azioni consentite
+  all'utente in ogni ordine (`actions`).
+- Visibilità per ruolo: l'agent i propri ordini, l'admin tutti tranne le bozze, l'operator quelli
+  destinati al proprio hub dalla spedizione in poi.
+- Merce in arrivo (`incoming`) nelle assegnazioni e in "I miei articoli".
+- Ordini di esempio in tutti gli stati.
+
+### Modificato
+- Le operazioni di magazzino bloccano più righe di giacenza sempre in ordine di id.
+
 ## [web 0.4.1] – 2026-12-22
 
 ### Modificato

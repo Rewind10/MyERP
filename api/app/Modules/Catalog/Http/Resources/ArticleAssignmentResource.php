@@ -16,7 +16,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
  * Inventory: non si leggono qui (sarebbero query per ogni riga), li fornisce chi crea
  * la risorsa con withAgent() — ArticleAssignmentCollection per gli elenchi.
  * Allo stesso modo `stock` (giacenza, impegnato e disponibile dell'agent nel suo hub,
- * zero se non ha ancora giacenza) arriva dal modulo Inventory con withStock().
+ * zero se non ha ancora giacenza) arriva dal modulo Inventory con withStock(), e
+ * `incoming` (merce in arrivo con gli ordini di rifornimento in corso) dal modulo
+ * Replenishment con withIncoming().
  *
  * @mixin ArticleAssignment
  */
@@ -27,6 +29,8 @@ class ArticleAssignmentResource extends JsonResource
     private ?string $warehouseName = null;
 
     private ?StockLevelSummary $stock = null;
+
+    private ?string $incoming = null;
 
     /**
      * Imposta i dati dell'agent e il nome del suo magazzino.
@@ -45,6 +49,16 @@ class ArticleAssignmentResource extends JsonResource
     public function withStock(?StockLevelSummary $stock): static
     {
         $this->stock = $stock;
+
+        return $this;
+    }
+
+    /**
+     * Imposta la quantità in arrivo all'agent per l'articolo.
+     */
+    public function withIncoming(?string $incoming): static
+    {
+        $this->incoming = $incoming;
 
         return $this;
     }
@@ -76,6 +90,7 @@ class ArticleAssignmentResource extends JsonResource
             ],
             'max_stock' => $this->max_stock,
             'stock' => ($this->stock ?? StockLevelSummary::empty())->toArray(),
+            'incoming' => $this->incoming ?? '0.000',
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];
     }

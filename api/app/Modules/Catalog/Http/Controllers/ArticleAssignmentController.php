@@ -12,6 +12,7 @@ use App\Modules\Catalog\Models\ArticleAssignment;
 use App\Modules\Identity\Contracts\UserDirectory;
 use App\Modules\Inventory\Contracts\StockDirectory;
 use App\Modules\Inventory\Contracts\WarehouseDirectory;
+use App\Modules\Replenishment\Contracts\ReplenishmentDirectory;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -129,7 +130,8 @@ class ArticleAssignmentController
     }
 
     /**
-     * Risorsa di una singola assegnazione, con agent, magazzino e giacenza letti tramite i contratti.
+     * Risorsa di una singola assegnazione, con agent, magazzino, giacenza e merce in arrivo
+     * letti tramite i contratti.
      */
     private static function resource(ArticleAssignment $assignment): ArticleAssignmentResource
     {
@@ -139,10 +141,13 @@ class ArticleAssignmentController
             ? (app(WarehouseDirectory::class)->namesByIds([$agent->warehouseId])[$agent->warehouseId] ?? null)
             : null;
 
+        $key = "{$assignment->agent_id}:{$assignment->article_id}";
         $stock = app(StockDirectory::class)->agentLevels([$assignment->agent_id], [$assignment->article_id]);
+        $incoming = app(ReplenishmentDirectory::class)->incomingQuantities([$assignment->agent_id], [$assignment->article_id]);
 
         return (new ArticleAssignmentResource($assignment))
             ->withAgent($agent, $warehouseName)
-            ->withStock($stock["{$assignment->agent_id}:{$assignment->article_id}"] ?? null);
+            ->withStock($stock[$key] ?? null)
+            ->withIncoming($incoming[$key] ?? null);
     }
 }
