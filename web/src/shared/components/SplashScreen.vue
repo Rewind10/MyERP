@@ -12,9 +12,9 @@ import type { SplashReason } from '@/core/splash/splashStore'
  * mostrate a rotazione.
  *
  * Composizione:
- * - sfondo con aloni sfumati nelle tonalità del colore principale, una griglia leggera
- *   e qualche scintilla che sale;
- * - un pannello traslucido con la rete di distribuzione: la sede al centro (marchio a
+ * - sfondo uniforme, lo stesso della pagina di login (--app-background), con qualche
+ *   scintilla che sale;
+ * - al centro, senza riquadro, la rete di distribuzione: la sede al centro (marchio a
  *   quattro tessere con anello tratteggiato e alone), tre hub alla stessa distanza e due
  *   clienti per hub. I colli partono dalla sede verso gli hub, che si illuminano all'arrivo,
  *   e da ogni hub verso i suoi clienti, dove compare una spunta di consegna;
@@ -194,10 +194,6 @@ function nodeStyle(node: Point, delay = 0): Record<string, string> {
 
 <template>
   <div class="splash" role="status" :aria-label="t(`common.splash.status.${reason}`)">
-    <span class="blob blob--one" aria-hidden="true" />
-    <span class="blob blob--two" aria-hidden="true" />
-    <span class="blob blob--three" aria-hidden="true" />
-    <span class="grid" aria-hidden="true" />
     <span
       v-for="(spark, index) in SPARKS"
       :key="index"
@@ -211,7 +207,7 @@ function nodeStyle(node: Point, delay = 0): Record<string, string> {
       }"
     />
 
-    <div class="glass">
+    <div class="content">
       <div
         class="chain"
         aria-hidden="true"
@@ -285,18 +281,6 @@ $cycle: 3.6s;
 
 .splash {
   // Tema chiaro (predefinito).
-  --splash-bg: radial-gradient(
-    120% 120% at 0% 0%,
-    color-mix(in srgb, var(--p-primary-color) 14%, #fff) 0%,
-    var(--app-background) 55%,
-    #eef1f5 100%
-  );
-  --splash-blob-opacity: 0.35;
-  --splash-grid-color: var(--app-heading);
-  --splash-grid-opacity: 0.07;
-  --splash-glass-bg: rgb(255 255 255 / 0.62);
-  --splash-glass-border: rgb(255 255 255 / 0.9);
-  --splash-glass-shadow: 0 30px 70px rgb(16 24 40 / 0.14);
   --splash-text: var(--app-heading);
   --splash-text-soft: var(--p-text-muted-color);
   --splash-route: color-mix(in srgb, var(--p-primary-color) 35%, transparent);
@@ -315,25 +299,14 @@ $cycle: 3.6s;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--splash-bg);
+  // Stesso sfondo della pagina di login, nei due temi.
+  background: var(--app-background);
   color: var(--splash-text);
   user-select: none;
 }
 
 // Tema scuro.
 :global(.app-dark) .splash {
-  --splash-bg: radial-gradient(
-    120% 120% at 0% 0%,
-    color-mix(in srgb, var(--p-primary-color) 40%, #0b1220) 0%,
-    #0b1220 55%,
-    #050913 100%
-  );
-  --splash-blob-opacity: 0.55;
-  --splash-grid-color: #fff;
-  --splash-grid-opacity: 0.12;
-  --splash-glass-bg: rgb(255 255 255 / 0.07);
-  --splash-glass-border: rgb(255 255 255 / 0.14);
-  --splash-glass-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
   --splash-text: #fff;
   --splash-text-soft: rgb(255 255 255 / 0.65);
   --splash-route: color-mix(in srgb, var(--p-primary-300) 45%, transparent);
@@ -343,50 +316,6 @@ $cycle: 3.6s;
 }
 
 // ---- Sfondo -------------------------------------------------------------------
-
-.blob {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: var(--splash-blob-opacity);
-  animation: drift 10s ease-in-out infinite alternate;
-
-  &--one {
-    top: -18%;
-    left: -10%;
-    width: 46%;
-    background: var(--p-primary-color);
-  }
-
-  &--two {
-    right: -8%;
-    bottom: -20%;
-    width: 40%;
-    background: var(--p-primary-700);
-    animation-delay: -4s;
-  }
-
-  &--three {
-    bottom: 10%;
-    left: 18%;
-    width: 26%;
-    background: var(--p-primary-300);
-    opacity: calc(var(--splash-blob-opacity) * 0.6);
-    animation-delay: -7s;
-  }
-}
-
-.grid {
-  position: absolute;
-  inset: 0;
-  opacity: var(--splash-grid-opacity);
-  background-image:
-    linear-gradient(var(--splash-grid-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--splash-grid-color) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask: radial-gradient(60% 60% at 50% 50%, #000 0%, transparent 100%);
-}
 
 .spark {
   position: absolute;
@@ -399,22 +328,16 @@ $cycle: 3.6s;
   animation: rise linear infinite;
 }
 
-// ---- Pannello traslucido ------------------------------------------------------
+// ---- Contenuto centrale (senza riquadro) ---------------------------------------
 
-.glass {
+.content {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.875rem;
-  padding: 1.75rem 2.5rem 1.625rem;
-  border-radius: 24px;
-  background: var(--splash-glass-bg);
-  border: 1px solid var(--splash-glass-border);
-  backdrop-filter: blur(18px);
-  box-shadow: var(--splash-glass-shadow);
 
-  // Su schermi bassi o stretti il pannello si riduce in proporzione.
+  // Su schermi bassi o stretti il contenuto si riduce in proporzione.
   @media (max-height: 820px) {
     zoom: 0.85;
   }
@@ -734,12 +657,6 @@ $cycle: 3.6s;
 }
 
 // ---- Animazioni ---------------------------------------------------------------
-
-@keyframes drift {
-  to {
-    transform: translate(40px, 30px) scale(1.12);
-  }
-}
 
 @keyframes rise {
   0% {

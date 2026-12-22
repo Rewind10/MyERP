@@ -9,6 +9,12 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.4.1] – 2026-12-22
+
+### Modificato
+- Schermata di avvio: sfondo uniforme, lo stesso della pagina di login, senza aloni né griglia;
+  la rete di distribuzione e i testi non sono più racchiusi in un riquadro con bordo e ombra.
+
 ## [web 0.4.0] – 2026-12-22
 
 ### Aggiunto

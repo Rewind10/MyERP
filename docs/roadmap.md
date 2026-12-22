@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-22 (web 0.4.0, API 0.4.0: passi 1, 2, 3 e 4 completati).
+Ultimo aggiornamento: 2026-12-22 (web 0.4.1, API 0.4.0: passi 1, 2, 3 e 4 completati).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -141,6 +141,7 @@ Sviluppo in due parti con commit separati: 4a API, 4b front-end.
   hub) e Movimenti (admin); schede Giacenze (con la rettifica) e Movimenti nel dettaglio
   dell'articolo; giacenza della sede nell'elenco articoli; giacenza rispetto al massimo in
   "I miei articoli" e nelle assegnazioni; schede numeriche nella dashboard.
+- Web 0.4.1: schermata di avvio con lo sfondo uniforme della pagina di login e senza riquadro.
 
 Prossime attività:
 1. Passo 5 – Ordini di rifornimento: proposta da approvare prima di scrivere codice
