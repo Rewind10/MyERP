@@ -26,5 +26,5 @@ return [
     'password_change_required' => 'Devi cambiare la password temporanea prima di continuare.',
 
     // Anagrafiche
-    'warehouse_in_use' => 'Il magazzino ha :count utenti attivi assegnati: spostali o disattivali prima di disattivarlo.',
+    'warehouse_in_use' => 'All\'hub sono assegnati :count utenti attivi: spostarli o disattivarli prima di disattivare l\'hub.',
 ];

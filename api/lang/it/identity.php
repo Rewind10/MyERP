@@ -7,13 +7,13 @@
 */
 
 return [
-    'warehouse_not_active' => 'Il magazzino selezionato non esiste o non è attivo.',
+    'warehouse_not_active' => 'L\'hub selezionato non esiste o non è attivo.',
 
     'attributes' => [
         'first_name' => 'nome',
         'last_name' => 'cognome',
         'role' => 'ruolo',
-        'warehouse' => 'magazzino',
+        'warehouse' => 'hub',
     ],
 
     'mail' => [

@@ -26,8 +26,8 @@ class WarehouseFactory extends Factory
         $city = fake()->city();
 
         return [
-            'code' => 'MAG-'.Str::upper(Str::random(5)),
-            'name' => 'Magazzino '.$city,
+            'code' => 'HUB-'.Str::upper(Str::random(5)),
+            'name' => 'Hub '.$city,
             'address' => fake()->streetAddress(),
             'city' => $city,
             'province' => Str::upper(fake()->lexify('??')),

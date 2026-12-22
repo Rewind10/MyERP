@@ -18,7 +18,7 @@ return new class extends Migration
     {
         Schema::create('warehouses', function (Blueprint $table) {
             $table->id();
-            // Codice breve e univoco, es. "MAG-MI".
+            // Codice breve e univoco, es. "HUB-MI".
             $table->string('code', 20)->unique();
             $table->string('name', 100);
             $table->string('address', 150);
