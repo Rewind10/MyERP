@@ -1,0 +1,1 @@
+import{k as e}from"./index-Qm3s8lFP.js";function t(){let{n:t}=e();return{formatQuantity:function(e,n,r){let i=t(Number(e),{minimumFractionDigits:0,maximumFractionDigits:n});return r?`${i} ${r}`:i}}}export{t};

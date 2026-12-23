@@ -1,0 +1,1 @@
+var e={su:{severity:`contrast`,icon:`pi pi-shield`,tone:`slate`},admin:{severity:`info`,icon:`pi pi-building-columns`,tone:`blue`},agent:{severity:`success`,icon:`pi pi-briefcase`,tone:`green`},operator:{severity:`warn`,icon:`pi pi-box`,tone:`orange`}};export{e as t};

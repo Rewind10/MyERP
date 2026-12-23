@@ -1,0 +1,1 @@
+import{k as e}from"./index-Qm3s8lFP.js";import{t}from"./useTableFilter-DxA5MzSH.js";function n(n){let{t:r}=e();return{status:t(n,`is_active`),statusOptions:[{label:r(`common.status.active`),value:`1`},{label:r(`common.status.inactive`),value:`0`}]}}export{n as t};

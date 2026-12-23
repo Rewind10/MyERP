@@ -1,0 +1,1 @@
+import{Ht as e}from"./index-Qm3s8lFP.js";function t(t,n,r=!1){return e({get:()=>{let e=t.query.filters[n];return e===void 0?null:r?Number(e):e},set:e=>t.setFilter(n,e)})}export{t};

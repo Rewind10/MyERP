@@ -1,0 +1,1 @@
+var e=`https://github.com/Rewind10/MyERP`,t=`${e}/tree/main/docs`;export{e as n,t};

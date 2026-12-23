@@ -1,0 +1,1 @@
+import{pn as e,y as t}from"./index-Qm3s8lFP.js";function n(){let n=e({});function r(){Object.keys(n).forEach(e=>delete n[e])}return{errors:n,clear:r,apply:function(e){if(r(),!(e instanceof t)||e.status!==422)return!1;for(let[t,r]of Object.entries(e.details)){let e=Array.isArray(r)?r[0]:r;typeof e==`string`&&(n[t]=e)}return!0}}}export{n as t};

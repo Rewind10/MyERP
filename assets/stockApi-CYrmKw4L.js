@@ -1,0 +1,1 @@
+import{h as e,v as t}from"./index-Qm3s8lFP.js";var n={async levels(n){let{data:r}=await t.get(`/stock-levels`,{params:e(n)});return r},async movements(n){let{data:r}=await t.get(`/stock-movements`,{params:e(n)});return r},async adjust(e){let{data:n}=await t.post(`/stock-adjustments`,e);return n.data}};export{n as t};

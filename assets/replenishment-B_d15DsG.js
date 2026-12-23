@@ -1,0 +1,1 @@
+var e=[`draft`,`submitted`,`accepted`,`shipped`,`received`,`rejected`],t=[`submitted`,`accepted`,`shipped`];export{e as n,t};

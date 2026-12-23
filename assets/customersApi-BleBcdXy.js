@@ -1,0 +1,1 @@
+import{v as e}from"./index-Qm3s8lFP.js";import{n as t}from"./resourceApi-DIyi8QaB.js";var n={...t(`/customers`),async attachAgent(t,n){let{data:r}=await e.post(`/customers/${t}/agents`,{agent_id:n});return r.data},async detachAgent(t,n){await e.delete(`/customers/${t}/agents/${n}`)}};export{n as t};

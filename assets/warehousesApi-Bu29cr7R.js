@@ -1,0 +1,1 @@
+import{n as e,t}from"./resourceApi-DIyi8QaB.js";var n={...e(`/warehouses`),async options(){return(await n.list(t(`name`))).data}};export{n as t};

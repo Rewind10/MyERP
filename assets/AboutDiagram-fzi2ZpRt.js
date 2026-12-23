@@ -1,0 +1,1 @@
+import{Kt as e,Xt as t,en as n,nn as r}from"./index-Qm3s8lFP.js";var i=[`aria-label`],a=t({__name:`AboutDiagram`,props:{label:{}},setup(t){return(a,o)=>(n(),e(`figure`,{class:`about-diagram`,role:`img`,"aria-label":t.label},[r(a.$slots,`default`)],8,i))}});export{a as t};
