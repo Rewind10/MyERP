@@ -198,6 +198,8 @@ front-end con la build, l'analisi di sicurezza del codice (SAST) e delle dipende
   super admin escluso), account demo non modificabili e ripristino notturno
   (`myerp:demo-reset` da cron); script `scripts/release.ps1` e guida `docs/deploy.md`.
 
+- API 1.0.1: Faker tra le dipendenze di produzione, necessario ai seeder dei dati demo sul server.
+
 Prossime attività: nessuna pianificata; eventuali correzioni come versioni 1.0.x.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,

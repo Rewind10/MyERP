@@ -9,6 +9,13 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [API 1.0.1] – 2026-12-23
+
+### Corretto
+- `fakerphp/faker` spostato tra le dipendenze di produzione: i seeder dei dati demo usano le
+  factory anche sul server (dove il ripristino notturno ricrea i dati), e senza Faker il
+  seed si interrompeva con "Call to undefined function fake()".
+
 ## [web 1.0.0] – 2026-12-23
 
 ### Aggiunto
