@@ -15,7 +15,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 4 | Stock e movimenti di magazzino | Completato (0.4.0) |
 | 5 | Ordini di rifornimento | Completato (0.5.0) |
 | 6 | Ordini di prelievo | Completato (0.6.0) |
-| 7 | Notifiche, code e job schedulato | Da fare |
+| 7 | Notifiche, code e job schedulato | Completato in forma ridotta per la demo (web 0.7.0) |
 | 8 | CI con GitHub Actions e SAST | Da fare |
 | 9 | Deploy su Serverplan: branch `release-api` e `release-web`, script di rilascio, guida (ADR 0013, 0016) | Da fare |
 
@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-23 (web 0.6.0, API 0.6.0: passi 1-6 completati).
+Ultimo aggiornamento: 2026-12-23 (web 0.7.0, API 0.6.0: passi 1-6 completati, passo 7 ridotto per la demo).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -172,9 +172,22 @@ componenti condivisi del front-end, con l'adattamento dei rifornimenti. Due part
   `useOrderActions`, `useDraftOrder`, `locales/it/orders.json`) con i rifornimenti adattati;
   voce "Prelievi" per agent, operator e admin, scelta del cliente, schede della dashboard.
 
+Decisione del passo 7 (2026-12-23): per la demo niente email, cron, code, Horizon né
+`Idempotency-Key`. Le notifiche sono dimostrative, ricavate dallo stato degli ordini nel
+front-end, con una finestra che descrive il flusso previsto in produzione. Gli ADR 0008 e 0013
+restano validi e descrivono la soluzione completa da realizzare in caso di messa in produzione:
+ascoltatori in coda idempotenti per gli eventi degli ordini, notifiche in-app ed email (tabella
+`notifications`, endpoint di lettura), job giornaliero delle spedizioni non ricevute
+(`replenishment.unreceived_alert_days`), `Idempotency-Key` sulle API di creazione, Horizon in
+sviluppo e cron con `schedule:run` in produzione.
+
+- Web 0.7.0: campanella con le notifiche dimostrative (destinatari per ruolo come da requisiti,
+  stato "letta" nel browser, aggiornamento ogni minuto) e finestra del flusso di produzione.
+
 Prossime attività:
-1. Passo 7 – Notifiche, code e job schedulato: proposta da approvare prima di scrivere codice
-   (ascoltatori degli eventi degli ordini, `Idempotency-Key`, spedizioni non ricevute).
+1. Web 0.7.1: pagina pubblica "Tecnologie e architettura" (link dal login e dall'area riservata),
+   divisa in sezioni con brevi esempi di codice; anteprima di una sezione da approvare prima.
+2. Passo 8 – CI con GitHub Actions e SAST.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

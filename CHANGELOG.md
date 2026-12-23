@@ -9,6 +9,21 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.7.0] – 2026-12-23
+
+### Aggiunto
+- **Notifiche dimostrative**: campanella nella barra in alto con il numero delle non lette e il
+  pannello delle ultime notifiche, ricavate dallo stato attuale degli ordini visibili
+  all'utente, con gli stessi destinatari previsti per le notifiche reali; il clic apre l'ordine.
+  Lo stato "letta" resta nel browser; aggiornamento ogni minuto.
+- Finestra "Come funzionerebbe in produzione", con il flusso previsto: eventi di dominio dopo il
+  commit, ascoltatori in coda idempotenti, notifiche in-app ed email, cron con scheduler,
+  worker della coda e controllo giornaliero delle spedizioni non ricevute.
+
+### Note
+- Passo 7 ridotto per la demo: ascoltatori, email, code, job schedulato e `Idempotency-Key` non
+  sono implementati; la soluzione completa resta descritta negli ADR 0008 e 0013.
+
 ## [web 0.6.0] – 2026-12-23
 
 ### Aggiunto

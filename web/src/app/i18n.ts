@@ -5,6 +5,7 @@ import auth from '@/locales/it/auth.json'
 import catalog from '@/locales/it/catalog.json'
 import customers from '@/locales/it/customers.json'
 import errors from '@/locales/it/errors.json'
+import notifications from '@/locales/it/notifications.json'
 import orders from '@/locales/it/orders.json'
 import picking from '@/locales/it/picking.json'
 import replenishment from '@/locales/it/replenishment.json'
@@ -35,6 +36,7 @@ export const i18n = createI18n({
       catalog,
       customers,
       errors,
+      notifications,
       orders,
       picking,
       replenishment,

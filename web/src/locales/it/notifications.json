@@ -1,0 +1,71 @@
+{
+  "title": "Notifiche",
+  "unread": "Non letta",
+  "unreadLabel": "Notifiche, {count} non lette",
+  "markAllRead": "Segna tutte come lette",
+  "empty": "Nessuna notifica.",
+  "demo": {
+    "notice": "Notifiche dimostrative, ricavate dallo stato attuale degli ordini.",
+    "link": "Come funzionerebbe in produzione"
+  },
+  "messages": {
+    "replenishment": {
+      "submitted": "{agent} ha inviato il rifornimento {number}.",
+      "accepted": "Il rifornimento {number} è stato accettato dalla sede.",
+      "rejected": "Il rifornimento {number} è stato rifiutato.",
+      "shipped": "Il rifornimento {number} è stato spedito all'hub {warehouse}.",
+      "received": "Il rifornimento {number} è stato ricevuto nell'hub {warehouse}."
+    },
+    "picking": {
+      "submitted": "{agent} ha inviato il prelievo {number} per {customer}.",
+      "in_preparation": "Il prelievo {number} per {customer} è in preparazione.",
+      "prepared": "Il prelievo {number} per {customer} è pronto per la spedizione.",
+      "shipped": "Il prelievo {number} è stato spedito a {customer}.",
+      "rejected": "Il prelievo {number} per {customer} è stato rifiutato."
+    }
+  },
+  "flow": {
+    "title": "Notifiche in produzione",
+    "intro": "Nella demo le notifiche sono ricavate dallo stato degli ordini. In un ambiente di produzione sono generate dagli eventi di dominio, elaborate in coda e inviate anche via email, secondo il flusso descritto di seguito.",
+    "events": {
+      "title": "Dal passaggio di stato alla notifica",
+      "transition": {
+        "title": "Passaggio di stato",
+        "text": "Un'Action aggiorna l'ordine in transazione e ne registra lo storico."
+      },
+      "event": {
+        "title": "Evento di dominio",
+        "text": "Inviato solo dopo il commit: un'operazione annullata non genera notifiche."
+      },
+      "listener": {
+        "title": "Ascoltatore in coda",
+        "text": "Elaborato in background, con tentativi ripetuti e attesa crescente; idempotente, senza doppioni."
+      },
+      "channels": {
+        "title": "Notifica ed email",
+        "text": "Notifica in-app ed email ai destinatari previsti per ruolo e hub."
+      }
+    },
+    "schedule": {
+      "title": "Processi pianificati",
+      "cron": {
+        "title": "Cron ogni minuto",
+        "text": "Unico processo richiesto anche su hosting condiviso."
+      },
+      "scheduler": {
+        "title": "Scheduler di Laravel",
+        "text": "Esegue i comandi pianificati alle scadenze previste."
+      },
+      "worker": {
+        "title": "Worker della coda",
+        "text": "Elabora i job in attesa e si arresta a coda vuota."
+      },
+      "alert": {
+        "title": "Controllo giornaliero",
+        "text": "Segnala all'admin le spedizioni non ricevute oltre i giorni impostati dal super admin."
+      }
+    },
+    "footnote": "In sviluppo la coda usa Redis con Horizon; in produzione la coda su database e il cron. Le API di creazione accettano un'intestazione Idempotency-Key. Riferimenti: ADR 0008 e 0013 nella documentazione del progetto.",
+    "close": "Chiudi"
+  }
+}

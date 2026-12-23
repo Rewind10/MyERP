@@ -205,6 +205,11 @@ la propria configurazione (`config.ts`: testi, stati, pulsanti, chiamate, rotte)
 righe, gli articoli proponibili e le parti proprie (il cliente dei prelievi). I pulsanti
 dipendono dalle azioni consentite (`actions`) che il back-end indica in ogni ordine.
 
+**Notifiche dimostrative (web 0.7.0).** Il modulo `notifications` ricava le notifiche dallo
+stato degli ordini recenti visibili all'utente (`notificationsStore`, destinatari per ruolo
+come da requisiti) e conserva le lette nel browser; `NotificationBell` sta nella barra in alto
+e `ProductionFlowDialog` descrive il flusso previsto in produzione (ADR 0008, 0013).
+
 ## Convenzioni
 - Codice in inglese, commenti TSDoc dettagliati in italiano su ogni funzione, composable e store.
 - Componenti in PascalCase, composable `useXxx`, store `useXxxStore`.

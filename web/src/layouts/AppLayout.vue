@@ -10,6 +10,7 @@ import Menu from 'primevue/menu'
 import Tag from 'primevue/tag'
 
 import AppLogo from '@/shared/components/AppLogo.vue'
+import NotificationBell from '@/modules/notifications/components/NotificationBell.vue'
 import ThemeControls from '@/shared/components/ThemeControls.vue'
 import UserAvatar from '@/shared/components/UserAvatar.vue'
 import { navigationFor, type NavigationItem } from '@/app/navigation'
@@ -26,7 +27,8 @@ import { useLogout } from '@/modules/auth/composables/useLogout'
  * - Menu laterale (a tutta altezza, fisso durante lo scorrimento): logo e pulsante per
  *   comprimerlo, voci raggruppate e filtrate per ruolo; compresso mostra solo le icone
  *   (con suggerimento al passaggio del mouse). In fondo la versione dell'applicazione.
- * - Barra superiore: percorso (breadcrumb) a sinistra; a destra il passaggio chiaro/scuro
+ * - Barra superiore: percorso (breadcrumb) a sinistra; a destra la campanella delle
+ *   notifiche (dimostrative), il passaggio chiaro/scuro
  *   e l'utente (nome, ruolo ed email) con il suo menu (profilo, aspetto, cambio password, logout).
  */
 const { t } = useI18n()
@@ -185,6 +187,8 @@ function toggleUserMenu(event: Event): void {
         </Breadcrumb>
 
         <div class="topbar-actions">
+          <NotificationBell />
+
           <button
             v-tooltip.bottom="dark ? t('common.theme.toggleLight') : t('common.theme.toggleDark')"
             type="button"

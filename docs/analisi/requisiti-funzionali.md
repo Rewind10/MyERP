@@ -147,6 +147,15 @@ un prelievo non può superare il disponibile dell'agent nel suo hub.
 | Prelievo rifiutato | magazzino/agent: impegnato − |
 
 ## Notifiche e processi automatici
+
+**Nella demo** (web 0.7.0) le notifiche sono dimostrative: il front-end le ricava dallo stato
+attuale degli ordini visibili all'utente, con i destinatari indicati sotto; email e processi
+automatici non sono attivi. Quanto segue descrive la soluzione prevista in produzione.
+
+Destinatari: rifornimento inviato → admin; accettato o rifiutato → agent; spedito → agent e
+operator dell'hub; ricevuto → agent e admin. Prelievo inviato → operator dell'hub; avviato,
+preparato, spedito o rifiutato → agent.
+
 - Notifica (in-app ed email di test con Mailpit) a ogni cambio di stato di un ordine.
 - Job schedulato giornaliero: segnala all'admin le spedizioni non ricevute dopo X giorni
   (default 3, parametro configurabile dal `su`).
