@@ -1,0 +1,8 @@
+# .gitignore del branch release-api (copiato dallo script di rilascio).
+# A differenza di api/.gitignore include vendor/: il server non usa Composer.
+# Le sottocartelle di storage/ e bootstrap/cache/ hanno i propri .gitignore.
+/.env
+/.env.backup
+/public/storage
+/storage/*.key
+*.log
