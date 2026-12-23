@@ -8,14 +8,14 @@ import Textarea from 'primevue/textarea'
 import FormField from '@/shared/components/forms/FormField.vue'
 
 /**
- * Finestra del rifiuto di un ordine, con il motivo facoltativo che l'agent vedrà
- * nel dettaglio. Emette "confirm" con il motivo (null se vuoto); la chiamata la esegue
- * chi apre la finestra.
+ * Finestra del rifiuto di un ordine (di ogni tipo), con il motivo facoltativo che l'agent
+ * vedrà nel dettaglio. Titolo, testo e pulsante arrivano dal modulo; emette "confirm" con
+ * il motivo (null se vuoto) e la chiamata la esegue la pagina.
  */
 defineProps<{
-  /** Numero dell'ordine, per il testo della finestra. */
-  number: string | null
-  /** Rifiuto in corso. */
+  title: string
+  message: string
+  confirmLabel: string
   loading?: boolean
 }>()
 
@@ -31,20 +31,15 @@ watch(visible, (open) => {
 </script>
 
 <template>
-  <Dialog
-    v-model:visible="visible"
-    modal
-    :header="t('replenishment.actions.reject.confirmTitle')"
-    :style="{ width: 'min(520px, 95vw)' }"
-  >
+  <Dialog v-model:visible="visible" modal :header="title" :style="{ width: 'min(520px, 95vw)' }">
     <div class="app-dialog-form">
-      <p class="app-muted">{{ t('replenishment.actions.reject.confirmMessage', { number: number ?? '' }) }}</p>
+      <p class="app-muted">{{ message }}</p>
       <FormField
-        :label="t('replenishment.fields.rejectionReason')"
-        input-id="reject-reason"
-        :hint="t('replenishment.actions.reject.reasonHint')"
+        :label="t('orders.fields.rejectionReason')"
+        input-id="order-reject-reason"
+        :hint="t('orders.reject.reasonHint')"
       >
-        <Textarea id="reject-reason" v-model="reason" maxlength="500" rows="3" auto-resize fluid />
+        <Textarea id="order-reject-reason" v-model="reason" maxlength="500" rows="3" auto-resize fluid />
       </FormField>
     </div>
     <template #footer>
@@ -55,7 +50,7 @@ watch(visible, (open) => {
         @click="visible = false"
       />
       <Button
-        :label="t('replenishment.actions.reject.label')"
+        :label="confirmLabel"
         icon="pi pi-times"
         severity="danger"
         :loading="loading"

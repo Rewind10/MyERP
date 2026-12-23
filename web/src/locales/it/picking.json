@@ -1,0 +1,81 @@
+{
+  "fields": {
+    "customer": "Cliente",
+    "warehouse": "Hub di partenza",
+    "available": "Disponibile",
+    "startedAt": "Preparazione avviata il",
+    "preparedAt": "Preparato il",
+    "shippedAt": "Spedito il"
+  },
+  "status": {
+    "draft": "Bozza",
+    "submitted": "Inviato",
+    "in_preparation": "In preparazione",
+    "prepared": "Preparato",
+    "shipped": "Spedito",
+    "rejected": "Rifiutato"
+  },
+  "list": {
+    "title": "Ordini di prelievo",
+    "subtitle": {
+      "agent": "Spedizioni ai propri clienti dalla giacenza nel proprio hub.",
+      "operator": "Ordini da preparare e spedire dall'hub di competenza.",
+      "admin": "Consultazione degli ordini di prelievo degli agent."
+    },
+    "new": "Nuovo prelievo",
+    "newTitle": "Nuovo ordine di prelievo",
+    "newIntro": "Selezionare il cliente di destinazione: l'indirizzo di spedizione verrà copiato nell'ordine.",
+    "create": "Crea bozza"
+  },
+  "customer": {
+    "placeholder": "Selezionare un cliente",
+    "none": "Nessun cliente attivo associato.",
+    "change": "Cambia cliente",
+    "saved": "Cliente aggiornato."
+  },
+  "detail": {
+    "title": "Dettaglio prelievo",
+    "draftNotice": "Bozza non ancora inviata: aggiungere gli articoli e inviare l'ordine all'hub. Le quantità non possono superare il disponibile nella propria giacenza; all'invio la merce viene impegnata."
+  },
+  "lines": {
+    "availableHint": "Disponibile nella giacenza: {quantity}."
+  },
+  "actions": {
+    "submit": {
+      "label": "Invia all'hub",
+      "confirmTitle": "Inviare l'ordine?",
+      "confirmMessage": "Dopo l'invio l'ordine non potrà più essere modificato né annullato. La merce verrà impegnata nella giacenza.",
+      "done": "Ordine inviato all'hub."
+    },
+    "delete": {
+      "label": "Elimina bozza",
+      "confirmTitle": "Eliminare la bozza?",
+      "confirmMessage": "La bozza e i suoi articoli verranno eliminati definitivamente.",
+      "done": "Bozza eliminata."
+    },
+    "start": {
+      "label": "Avvia preparazione",
+      "confirmTitle": "Avviare la preparazione?",
+      "confirmMessage": "L'ordine {number} verrà preso in carico e non potrà più essere rifiutato.",
+      "done": "Preparazione avviata."
+    },
+    "prepare": {
+      "label": "Segna come preparato",
+      "confirmTitle": "Ordine preparato?",
+      "confirmMessage": "Confermare che la merce dell'ordine {number} è pronta per la spedizione.",
+      "done": "Ordine preparato."
+    },
+    "ship": {
+      "label": "Spedisci al cliente",
+      "confirmTitle": "Spedire l'ordine?",
+      "confirmMessage": "La merce dell'ordine {number} uscirà dalla giacenza dell'agent e verrà spedita al cliente.",
+      "done": "Ordine spedito al cliente."
+    },
+    "reject": {
+      "label": "Rifiuta",
+      "confirmTitle": "Rifiutare l'ordine?",
+      "confirmMessage": "L'ordine {number} verrà rifiutato e la merce tornerà disponibile; l'agent potrà vederne il motivo.",
+      "done": "Ordine rifiutato."
+    }
+  }
+}

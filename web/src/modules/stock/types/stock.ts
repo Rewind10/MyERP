@@ -47,13 +47,16 @@ export interface StockLevel extends StockQuantities {
   updated_at: string | null
 }
 
-/** Tipi di movimento disponibili (quelli dei prelievi arriveranno con il passo 6). */
+/** Tipi di movimento disponibili. */
 export const MOVEMENT_TYPES = [
   'initial_load',
   'adjustment',
   'replenishment_reserved',
   'replenishment_shipped',
   'replenishment_received',
+  'picking_reserved',
+  'picking_released',
+  'picking_shipped',
 ] as const
 export type MovementType = (typeof MOVEMENT_TYPES)[number]
 

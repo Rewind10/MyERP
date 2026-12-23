@@ -3,6 +3,8 @@ import type { RouteLocationRaw } from 'vue-router'
 
 import type { UserRole } from '@/modules/auth/types/auth'
 import { articlesApi, assignmentsApi } from '@/modules/catalog/api/catalogApi'
+import { pickingApi } from '@/modules/picking/api/pickingApi'
+import { PICKING_IN_PROGRESS } from '@/modules/picking/types/picking'
 import { replenishmentApi } from '@/modules/replenishment/api/replenishmentApi'
 import { IN_PROGRESS_STATUSES } from '@/modules/replenishment/types/replenishment'
 import { stockApi } from '@/modules/stock/api/stockApi'
@@ -38,6 +40,19 @@ function daysAgo(days: number): string {
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
   return `${date.getFullYear()}-${month}-${day}`
+}
+
+/** Prelievi in corso (inviati, in preparazione, preparati), per admin e agent. */
+function pickingInProgress(): StatDefinition {
+  const status = PICKING_IN_PROGRESS.join(',')
+  return {
+    key: 'pickingInProgress',
+    icon: 'pi pi-send',
+    tone: 'teal',
+    count: pickingApi.list,
+    filters: { status },
+    to: { name: 'picking-orders', query: { status } },
+  }
 }
 
 /** Schede per ruolo (admin, agent, operator); il su non ne ha. */
@@ -85,6 +100,7 @@ function definitionsFor(role: UserRole): StatDefinition[] {
         filters: { status: 'accepted' },
         to: { name: 'replenishment-orders', query: { status: 'accepted' } },
       },
+      pickingInProgress(),
     ]
   }
   if (role === 'agent') {
@@ -113,6 +129,7 @@ function definitionsFor(role: UserRole): StatDefinition[] {
         filters: { status: IN_PROGRESS_STATUSES.join(',') },
         to: { name: 'replenishment-orders', query: { status: IN_PROGRESS_STATUSES.join(',') } },
       },
+      pickingInProgress(),
     ]
   }
   if (role === 'operator') {
@@ -124,6 +141,14 @@ function definitionsFor(role: UserRole): StatDefinition[] {
         count: replenishmentApi.list,
         filters: { status: 'shipped' },
         to: { name: 'replenishment-orders', query: { status: 'shipped' } },
+      },
+      {
+        key: 'pickingToPrepare',
+        icon: 'pi pi-send',
+        tone: 'teal',
+        count: pickingApi.list,
+        filters: { status: 'submitted,in_preparation' },
+        to: { name: 'picking-orders', query: { status: 'submitted,in_preparation' } },
       },
     ]
   }

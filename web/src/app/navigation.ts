@@ -107,6 +107,12 @@ export const navigation: NavigationGroup[] = [
         to: { name: 'replenishment-orders' },
         roles: ['admin', 'agent', 'operator'],
       },
+      {
+        label: 'common.menu.picking',
+        icon: 'pi pi-send',
+        to: { name: 'picking-orders' },
+        roles: ['admin', 'agent', 'operator'],
+      },
     ],
   },
   {

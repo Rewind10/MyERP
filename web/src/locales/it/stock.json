@@ -47,7 +47,10 @@
     "adjustment": "Rettifica inventariale",
     "replenishment_reserved": "Impegno per rifornimento",
     "replenishment_shipped": "Spedizione rifornimento",
-    "replenishment_received": "Ricevimento rifornimento"
+    "replenishment_received": "Ricevimento rifornimento",
+    "picking_reserved": "Impegno per prelievo",
+    "picking_released": "Rilascio prelievo rifiutato",
+    "picking_shipped": "Spedizione al cliente"
   },
   "reasons": {
     "physical_count": "Inventario fisico",

@@ -9,6 +9,27 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.6.0] – 2026-12-23
+
+### Aggiunto
+- Voce **Prelievi** nel gruppo Ordini:
+  - **agent**: "Nuovo prelievo" chiede il cliente e apre la bozza; articoli scelti tra quelli
+    con disponibile nella propria giacenza, quantità oltre il disponibile evidenziate, cliente
+    modificabile nella bozza, invio all'hub;
+  - **operator**: avvio della preparazione, preparato, spedizione al cliente e rifiuto finché
+    l'ordine è inviato;
+  - **admin**: consultazione.
+- Dettaglio del prelievo con il cliente e l'indirizzo di spedizione, articoli, riepilogo delle
+  date, note e cronologia.
+- Movimenti: tipi per impegno, rilascio e spedizione dei prelievi.
+- Dashboard: prelievi in corso (admin, agent) e da preparare (operator).
+
+### Modificato
+- Parti comuni agli ordini estratte in componenti condivisi (`shared/components/orders`:
+  elenco, dettaglio, stato, righe, finestra delle righe, note, cronologia, azioni, rifiuto) e
+  componibili (`useOrderActions`, `useDraftOrder`); i rifornimenti li usano con lo stesso
+  comportamento. Testi comuni in `locales/it/orders.json`.
+
 ## [API 0.6.0] – 2026-12-23
 
 ### Aggiunto

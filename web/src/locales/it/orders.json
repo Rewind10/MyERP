@@ -1,0 +1,62 @@
+{
+  "draftTitle": "Bozza",
+  "linesCount": "{count} righe",
+  "fields": {
+    "number": "Numero",
+    "agent": "Agent",
+    "warehouse": "Hub",
+    "status": "Stato",
+    "lines": "Righe",
+    "article": "Articolo",
+    "quantity": "Quantità",
+    "submittedAt": "Inviato il",
+    "updatedAt": "Ultima modifica",
+    "rejectionReason": "Motivo del rifiuto"
+  },
+  "status": {
+    "inProgress": "In corso"
+  },
+  "detail": {
+    "title": "Dettaglio ordine",
+    "summary": "Riepilogo",
+    "notFound": "Ordine inesistente.",
+    "backToList": "Torna all'elenco degli ordini",
+    "loadError": "Impossibile caricare l'ordine.",
+    "rejectedBecause": "Ordine rifiutato: {reason}"
+  },
+  "lines": {
+    "title": "Articoli",
+    "add": "Aggiungi articolo",
+    "addTitle": "Aggiungi articolo",
+    "editTitle": "Modifica quantità",
+    "editQuantity": "Modifica quantità",
+    "remove": "Rimuovi",
+    "empty": "Nessun articolo nell'ordine.",
+    "articlePlaceholder": "Selezionare un articolo",
+    "noArticles": "Nessun altro articolo disponibile.",
+    "notAllowed": "Non ammesso",
+    "exceeded": "Oltre il limite",
+    "saved": "Ordine aggiornato.",
+    "confirmRemove": {
+      "title": "Rimuovere l'articolo?",
+      "message": "{article} verrà tolto dall'ordine."
+    },
+    "limitHint": "Massimo ammesso al momento: {quantity}."
+  },
+  "notes": {
+    "title": "Note",
+    "placeholder": "Indicazioni facoltative.",
+    "empty": "Nessuna nota.",
+    "saved": "Note salvate."
+  },
+  "history": {
+    "title": "Cronologia",
+    "system": "Sistema"
+  },
+  "reject": {
+    "reasonHint": "Facoltativo, visibile all'agent."
+  },
+  "list": {
+    "searchPlaceholder": "Cerca per numero"
+  }
+}

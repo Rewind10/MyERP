@@ -2,9 +2,6 @@ import { http } from '@/core/http/apiClient'
 import { toListParams, type ListQuery, type Paginated } from '@/shared/types/pagination'
 import type { ReplenishmentOrder } from '../types/replenishment'
 
-/** Passaggi di stato disponibili come endpoint POST /replenishment-orders/{id}/<passaggio>. */
-export type OrderTransition = 'submit' | 'accept' | 'reject' | 'ship' | 'receive'
-
 /**
  * Chiamate HTTP del modulo Rifornimenti. Visibilità e azioni consentite le decide il
  * back-end; ogni modifica restituisce il dettaglio aggiornato dell'ordine.
@@ -69,12 +66,11 @@ export const replenishmentApi = {
     return data.data
   },
 
-  /** POST /replenishment-orders/{id}/<passaggio>; il rifiuto accetta un motivo facoltativo. */
-  async transition(
-    id: number,
-    transition: OrderTransition,
-    reason?: string | null,
-  ): Promise<ReplenishmentOrder> {
+  /**
+   * POST /replenishment-orders/{id}/<passaggio> (submit, accept, reject, ship, receive);
+   * il rifiuto accetta un motivo facoltativo.
+   */
+  async transition(id: number, transition: string, reason?: string | null): Promise<ReplenishmentOrder> {
     const { data } = await http.post<{ data: ReplenishmentOrder }>(
       `/replenishment-orders/${id}/${transition}`,
       transition === 'reject' ? { reason: reason ?? null } : {},

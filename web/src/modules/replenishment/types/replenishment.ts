@@ -1,8 +1,8 @@
-import type { StockArticle, StockUser } from '@/modules/stock/types/stock'
+import type { OrderBase } from '@/shared/types/orders'
 
 /**
  * Tipi del modulo Rifornimenti, allineati alle API (docs/api/endpoints.md, sezione
- * Ordini di rifornimento). Le quantità sono stringhe con tre decimali ("12.500").
+ * Ordini di rifornimento). I campi comuni a tutti gli ordini sono in shared/types/orders.
  */
 
 /** Stati dell'ordine, nell'ordine del flusso. */
@@ -34,49 +34,10 @@ export interface LineLimit {
   max_orderable: string
 }
 
-/** Riga dell'ordine. */
-export interface OrderLine {
-  id: number
-  article: StockArticle | null
-  quantity: string
-  /** Presente finché l'ordine è in bozza o inviato. */
-  limit: LineLimit | null
-}
-
-/** Passaggio di stato dello storico. */
-export interface StatusChange {
-  from: OrderStatus | null
-  to: OrderStatus
-  user: StockUser | null
-  note: string | null
-  created_at: string
-}
-
-/** Ordine di rifornimento (righe e storico solo nel dettaglio). */
-export interface ReplenishmentOrder {
-  id: number
-  /** Assegnato all'invio; null per la bozza. */
-  number: string | null
-  status: OrderStatus
-  agent: StockUser
-  warehouse: { id: number; name: string | null }
-  notes: string | null
-  rejection_reason: string | null
-  lines_count: number | null
-  submitted_at: string | null
+/** Ordine di rifornimento. */
+export interface ReplenishmentOrder extends OrderBase<OrderStatus, OrderAction, LineLimit> {
   accepted_at: string | null
   rejected_at: string | null
   shipped_at: string | null
   received_at: string | null
-  created_at: string | null
-  updated_at: string | null
-  actions: OrderAction[]
-  lines?: OrderLine[]
-  history?: StatusChange[]
-}
-
-/** Riga del dettaglio dell'errore replenishment_limit_exceeded. */
-export interface LimitViolation extends LineLimit {
-  article_id: number
-  requested: string
 }

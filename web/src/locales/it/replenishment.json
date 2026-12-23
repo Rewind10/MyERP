@@ -1,21 +1,10 @@
 {
-  "draftTitle": "Bozza",
-  "linesCount": "{count} righe",
   "fields": {
-    "number": "Numero",
-    "agent": "Agent",
     "warehouse": "Hub di destinazione",
-    "status": "Stato",
-    "lines": "Righe",
-    "article": "Articolo",
-    "quantity": "Quantità",
     "maxOrderable": "Ordinabile",
-    "submittedAt": "Inviato il",
     "acceptedAt": "Accettato il",
     "shippedAt": "Spedito il",
-    "receivedAt": "Ricevuto il",
-    "updatedAt": "Ultima modifica",
-    "rejectionReason": "Motivo del rifiuto"
+    "receivedAt": "Ricevuto il"
   },
   "status": {
     "draft": "Bozza",
@@ -23,8 +12,7 @@
     "accepted": "Accettato",
     "shipped": "Spedito",
     "received": "Ricevuto",
-    "rejected": "Rifiutato",
-    "inProgress": "In corso"
+    "rejected": "Rifiutato"
   },
   "list": {
     "title": "Ordini di rifornimento",
@@ -33,48 +21,15 @@
       "admin": "Ordini degli agent da valutare, spedire e monitorare.",
       "operator": "Ordini spediti all'hub di competenza, da ricevere o già ricevuti."
     },
-    "new": "Nuovo ordine",
-    "searchPlaceholder": "Cerca per numero"
+    "new": "Nuovo ordine"
   },
   "detail": {
-    "title": "Dettaglio ordine",
-    "summary": "Riepilogo",
-    "notFound": "Ordine inesistente.",
-    "backToList": "Torna all'elenco degli ordini",
-    "loadError": "Impossibile caricare l'ordine.",
-    "draftNotice": "Bozza non ancora inviata: aggiungere gli articoli e inviare l'ordine alla sede. La quantità ordinabile tiene conto della giacenza massima, della giacenza attuale, della merce in arrivo e del disponibile della sede.",
-    "rejectedBecause": "Ordine rifiutato: {reason}"
+    "title": "Dettaglio rifornimento",
+    "draftNotice": "Bozza non ancora inviata: aggiungere gli articoli e inviare l'ordine alla sede. La quantità ordinabile tiene conto della giacenza massima, della giacenza attuale, della merce in arrivo e del disponibile della sede."
   },
   "lines": {
-    "title": "Articoli",
-    "add": "Aggiungi articolo",
-    "addTitle": "Aggiungi articolo",
-    "editTitle": "Modifica quantità",
-    "editQuantity": "Modifica quantità",
-    "remove": "Rimuovi",
-    "empty": "Nessun articolo nell'ordine.",
-    "articlePlaceholder": "Selezionare un articolo",
-    "noArticles": "Nessun altro articolo ordinabile.",
     "remainingHint": "Massimo residuo: {quantity} (soggetto anche al disponibile della sede).",
-    "limitHint": "Ordinabile al momento: {quantity}.",
-    "limitDetail": "Giacenza massima {max} · giacenza {onHand} · in arrivo {incoming} · disponibile in sede {available}",
-    "notOrderable": "Non ordinabile",
-    "exceeded": "Oltre il limite",
-    "saved": "Ordine aggiornato.",
-    "confirmRemove": {
-      "title": "Rimuovere l'articolo?",
-      "message": "{article} verrà tolto dall'ordine."
-    }
-  },
-  "notes": {
-    "title": "Note",
-    "placeholder": "Indicazioni facoltative per la sede.",
-    "empty": "Nessuna nota.",
-    "saved": "Note salvate."
-  },
-  "history": {
-    "title": "Cronologia",
-    "system": "Sistema"
+    "limitDetail": "Giacenza massima {max} · giacenza {onHand} · in arrivo {incoming} · disponibile in sede {available}"
   },
   "actions": {
     "submit": {
@@ -99,7 +54,6 @@
       "label": "Rifiuta",
       "confirmTitle": "Rifiutare l'ordine?",
       "confirmMessage": "L'ordine {number} verrà rifiutato per intero; l'agent potrà vederne il motivo.",
-      "reasonHint": "Facoltativo, visibile all'agent.",
       "done": "Ordine rifiutato."
     },
     "ship": {

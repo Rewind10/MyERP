@@ -11,9 +11,8 @@ import { erpModules } from '../data/modules'
 
 /**
  * Dashboard: saluto personale con la data e il ruolo, schede numeriche per il ruolo
- * (admin: articoli attivi, esauriti in sede, rettifiche recenti, ordini da valutare e da
- * spedire; agent: articoli assegnati, esauriti, ordini in corso; operator: ordini da
- * ricevere), profilo dell'utente e stato dei moduli dell'ERP.
+ * (useDashboardStats: giacenze, rifornimenti e prelievi), profilo dell'utente e stato dei
+ * moduli dell'ERP.
  */
 const { t, d } = useI18n()
 const auth = useAuthStore()

@@ -1,14 +1,20 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
-import type { StatusChange } from '../types/replenishment'
+import type { OrderConfig, StatusChange } from '@/shared/types/orders'
 import OrderStatusTag from './OrderStatusTag.vue'
 
 /**
- * Cronologia dei passaggi di stato dell'ordine, dal più vecchio: stato raggiunto, chi
- * l'ha eseguito, quando ed eventuale nota (es. motivo del rifiuto).
+ * Cronologia dei passaggi di stato di un ordine (di ogni tipo), dal più vecchio: stato
+ * raggiunto, chi l'ha eseguito, quando ed eventuale nota (es. motivo del rifiuto).
+ * Il pallino è rosso per i rifiuti, verde per lo stato finale (`finalStatus`).
  */
-defineProps<{ history: StatusChange[] }>()
+defineProps<{
+  config: Pick<OrderConfig, 'i18n' | 'statusStyles'>
+  history: StatusChange[]
+  /** Stato che conclude il flusso con successo (es. received, shipped). */
+  finalStatus: string
+}>()
 
 const { t, d } = useI18n()
 </script>
@@ -16,15 +22,17 @@ const { t, d } = useI18n()
 <template>
   <ol class="history">
     <li v-for="(change, index) in history" :key="index" class="step">
-      <span class="dot" :class="`dot--${change.to}`" aria-hidden="true" />
+      <span
+        class="dot"
+        :class="{ 'dot--rejected': change.to === 'rejected', 'dot--final': change.to === finalStatus }"
+        aria-hidden="true"
+      />
       <div class="body">
         <div class="head">
-          <OrderStatusTag :status="change.to" />
+          <OrderStatusTag :config="config" :status="change.to" />
           <span class="app-muted">{{ d(new Date(change.created_at), 'long') }}</span>
         </div>
-        <span class="user">
-          {{ change.user?.name ?? t('replenishment.history.system') }}
-        </span>
+        <span class="user">{{ change.user?.name ?? t('orders.history.system') }}</span>
         <p v-if="change.note" class="note">{{ change.note }}</p>
       </div>
     </li>
@@ -71,7 +79,7 @@ const { t, d } = useI18n()
     background: var(--p-red-500);
   }
 
-  &--received {
+  &--final {
     background: var(--p-green-500);
   }
 }

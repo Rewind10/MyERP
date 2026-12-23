@@ -319,3 +319,22 @@
     font-size: 0.875rem;
   }
 }
+
+// Dettaglio di un ordine (rifornimenti, prelievi): righe a sinistra, riepilogo, note e
+// cronologia in colonna a destra; una sola colonna sugli schermi stretti.
+.app-order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app-order-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}

@@ -54,8 +54,10 @@ web/
 │  ├─ shared/composables/           useServerTable, useDebouncedFilter, useStatusFilter,
 │  │                                useTableFilter, useToggleFilter, useDetailPage,
 │  │                                useActivation, useDialogRegistry, useFormErrors,
-│  │                                useQuantity, useClipboard
+│  │                                useQuantity, useClipboard, useOrderActions, useDraftOrder
+│  ├─ shared/components/orders/     Componenti comuni agli ordini (elenco, dettaglio, righe…)
 │  ├─ shared/types/pagination.ts    Tipi degli elenchi paginati e parametri delle richieste
+│  ├─ shared/types/orders.ts        Tipi e configurazione comuni agli ordini
 │  ├─ shared/utils.ts               Funzioni di utilità (es. iniziali per gli avatar)
 │  ├─ locales/it/                   Un file JSON per area: common, auth, errors, settings…
 │  └─ assets/styles/                Stili globali SCSS (vedi "Stili")
@@ -194,17 +196,14 @@ zero) e `StockGauge` la giacenza di un agent rispetto al massimo. Le schede nume
 dashboard (`useDashboardStats`) contano i totali degli elenchi esistenti con i filtri adatti
 e portano a quegli elenchi.
 
-**Rifornimenti (web 0.5.0).** Il modulo `replenishment` ha un solo elenco e un solo dettaglio per
-tutti i ruoli: i pulsanti dipendono dalle azioni consentite (`actions`) che il back-end indica in
-ogni ordine, eseguite da `useOrderActions` con conferma. `useDraftOrder` apre la bozza dell'agent
-(o quella esistente). Le righe mostrano la quantità ancora ordinabile calcolata dal back-end.
-Durante il ripristino della sessione compare `SplashScreen`: la rete di distribuzione animata
-(sede, hub e clienti con i colli in viaggio), i cui nodi e percorsi si calcolano dai parametri
-`NETWORK` e `TIMING` del componente; segue tema e colore principale, testi in `common.splash`,
-statica con "riduci movimento". La stessa schermata copre login e logout tramite
-`core/splash/splashStore` (`run(motivo, operazione)`, durata minima `SPLASH_MIN_DURATION_MS`);
-il logout passa sempre da `useLogout` del modulo auth. Negli altri caricamenti restano la barra
-in alto e gli skeleton.
+**Ordini (web 0.5.0–0.6.0).** Rifornimenti (`replenishment`) e prelievi (`picking`) condividono
+componenti e componibili: `shared/components/orders` (elenco `OrderListTable`, dettaglio
+`OrderDetail`, stato, righe, finestra delle righe, note, cronologia, pulsanti delle azioni,
+rifiuto), `useOrderActions` (azioni con conferma) e `useDraftOrder` (bozza unica), con i tipi in
+`shared/types/orders.ts` e i testi comuni in `locales/it/orders.json`. Ogni modulo fornisce solo
+la propria configurazione (`config.ts`: testi, stati, pulsanti, chiamate, rotte), i limiti delle
+righe, gli articoli proponibili e le parti proprie (il cliente dei prelievi). I pulsanti
+dipendono dalle azioni consentite (`actions`) che il back-end indica in ogni ordine.
 
 ## Convenzioni
 - Codice in inglese, commenti TSDoc dettagliati in italiano su ogni funzione, composable e store.

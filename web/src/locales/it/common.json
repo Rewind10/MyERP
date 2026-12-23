@@ -56,7 +56,8 @@
     "customers": "Clienti",
     "stockLevels": "Giacenze",
     "stockMovements": "Movimenti",
-    "replenishment": "Rifornimenti"
+    "replenishment": "Rifornimenti",
+    "picking": "Prelievi"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -96,7 +97,9 @@
       "ordersToReview": "Ordini da valutare",
       "ordersToShip": "Ordini da spedire",
       "ordersInProgress": "Ordini in corso",
-      "ordersToReceive": "Ordini da ricevere"
+      "ordersToReceive": "Ordini da ricevere",
+      "pickingToPrepare": "Prelievi da preparare",
+      "pickingInProgress": "Prelievi in corso"
     }
   },
   "status": {
