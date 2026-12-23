@@ -12,8 +12,11 @@ declare module 'vue-router' {
     public?: boolean
     /** Ruoli ammessi; se assente la rotta è aperta a tutti gli utenti autenticati. */
     roles?: UserRole[]
-    /** Layout in cui mostrare la pagina. */
-    layout?: 'auth' | 'app'
+    /**
+     * Layout in cui mostrare la pagina: auth (accesso), public (pagine pubbliche di
+     * contenuto, es. Tecnologie e architettura), app (area riservata, predefinito).
+     */
+    layout?: 'auth' | 'public' | 'app'
     /** Chiave di traduzione del titolo della pagina, mostrato nel percorso (breadcrumb). */
     title?: string
     /**
@@ -25,6 +28,12 @@ declare module 'vue-router' {
 }
 
 declare global {
+  /** Variabili d'ambiente del front-end (file .env, prefisso VITE_). */
+  interface ImportMetaEnv {
+    /** Indirizzo del repository mostrato nella pagina "Tecnologie e architettura" (facoltativo). */
+    readonly VITE_REPOSITORY_URL?: string
+  }
+
   /** Versione dell'applicazione (da package.json), iniettata da Vite. */
   const __APP_VERSION__: string
 }

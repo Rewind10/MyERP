@@ -1,6 +1,7 @@
 import { createI18n } from 'vue-i18n'
 
 import common from '@/locales/it/common.json'
+import about from '@/locales/it/about.json'
 import auth from '@/locales/it/auth.json'
 import catalog from '@/locales/it/catalog.json'
 import customers from '@/locales/it/customers.json'
@@ -32,6 +33,7 @@ export const i18n = createI18n({
   messages: {
     it: {
       common,
+      about,
       auth,
       catalog,
       customers,

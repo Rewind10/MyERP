@@ -29,7 +29,8 @@ import { useLogout } from '@/modules/auth/composables/useLogout'
  *   (con suggerimento al passaggio del mouse). In fondo la versione dell'applicazione.
  * - Barra superiore: percorso (breadcrumb) a sinistra; a destra la campanella delle
  *   notifiche (dimostrative), il passaggio chiaro/scuro
- *   e l'utente (nome, ruolo ed email) con il suo menu (profilo, aspetto, cambio password, logout).
+ *   e l'utente (nome, ruolo ed email) con il suo menu (profilo, aspetto, cambio password,
+ *   pagina "Tecnologie e architettura", logout).
  */
 const { t } = useI18n()
 const route = useRoute()
@@ -109,6 +110,11 @@ const userMenuItems = computed<MenuItem[]>(() => [
     label: t('common.layout.changePassword'),
     icon: 'pi pi-key',
     command: () => router.push({ name: 'change-password' }),
+  },
+  {
+    label: t('common.layout.about'),
+    icon: 'pi pi-info-circle',
+    command: () => router.push('/about'),
   },
   { label: t('common.layout.logout'), icon: 'pi pi-sign-out', command: logout },
 ])

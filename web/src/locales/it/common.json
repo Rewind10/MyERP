@@ -34,7 +34,10 @@
     "expandMenu": "Espandi il menu",
     "breadcrumb": "Percorso",
     "home": "Home",
-    "changePassword": "Cambia password"
+    "changePassword": "Cambia password",
+    "backToLogin": "Torna all'accesso",
+    "backToApp": "Torna all'applicazione",
+    "about": "Tecnologie e architettura"
   },
   "menu": {
     "groups": {

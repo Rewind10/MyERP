@@ -10,6 +10,7 @@ import Password from 'primevue/password'
 import Message from 'primevue/message'
 
 import AppLogo from '@/shared/components/AppLogo.vue'
+import ProjectPanel from '../components/ProjectPanel.vue'
 import { errorMessage } from '@/core/http/errorMessage'
 import { useSplashStore } from '@/core/splash/splashStore'
 import { useAuthStore } from '../stores/authStore'
@@ -27,6 +28,7 @@ import { useAuthStore } from '../stores/authStore'
  */
 const { t, te } = useI18n()
 const route = useRoute()
+
 const router = useRouter()
 const auth = useAuthStore()
 const splash = useSplashStore()
@@ -63,72 +65,94 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <div class="app-card login-card">
-    <AppLogo size="md" />
+  <div class="login-page">
+    <div class="app-card login-card">
+      <AppLogo size="md" />
 
-    <div class="heading">
-      <h1>{{ t('auth.login.title') }}</h1>
-      <p class="app-muted">{{ t('auth.login.subtitle') }}</p>
+      <div class="heading">
+        <h1>{{ t('auth.login.title') }}</h1>
+        <p class="app-muted">{{ t('auth.login.subtitle') }}</p>
+      </div>
+
+      <Message v-if="error" severity="error" role="alert">{{ error }}</Message>
+
+      <form class="form" novalidate @submit.prevent="submit">
+        <div class="field">
+          <label for="email">{{ t('auth.login.email') }}</label>
+          <InputGroup>
+            <InputGroupAddon>
+              <i class="pi pi-envelope" aria-hidden="true" />
+            </InputGroupAddon>
+            <InputText
+              id="email"
+              v-model="email"
+              type="email"
+              autocomplete="username"
+              :placeholder="t('auth.login.emailPlaceholder')"
+            />
+          </InputGroup>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="password">{{ t('auth.login.password') }}</label>
+            <span class="forgot" :title="t('auth.login.forgotPasswordUnavailable')" aria-disabled="true">
+              {{ t('auth.login.forgotPassword') }}
+            </span>
+          </div>
+          <InputGroup>
+            <InputGroupAddon>
+              <i class="pi pi-lock" aria-hidden="true" />
+            </InputGroupAddon>
+            <Password
+              v-model="password"
+              input-id="password"
+              autocomplete="current-password"
+              :feedback="false"
+              toggle-mask
+            />
+          </InputGroup>
+        </div>
+
+        <Button
+          type="submit"
+          :label="t('auth.login.submit')"
+          icon="pi pi-sign-in"
+          icon-pos="right"
+          :loading="loading"
+          fluid
+        />
+      </form>
     </div>
 
-    <Message v-if="error" severity="error" role="alert">{{ error }}</Message>
-
-    <form class="form" novalidate @submit.prevent="submit">
-      <div class="field">
-        <label for="email">{{ t('auth.login.email') }}</label>
-        <InputGroup>
-          <InputGroupAddon>
-            <i class="pi pi-envelope" aria-hidden="true" />
-          </InputGroupAddon>
-          <InputText
-            id="email"
-            v-model="email"
-            type="email"
-            autocomplete="username"
-            :placeholder="t('auth.login.emailPlaceholder')"
-          />
-        </InputGroup>
-      </div>
-
-      <div class="field">
-        <div class="label-row">
-          <label for="password">{{ t('auth.login.password') }}</label>
-          <span class="forgot" :title="t('auth.login.forgotPasswordUnavailable')" aria-disabled="true">
-            {{ t('auth.login.forgotPassword') }}
-          </span>
-        </div>
-        <InputGroup>
-          <InputGroupAddon>
-            <i class="pi pi-lock" aria-hidden="true" />
-          </InputGroupAddon>
-          <Password
-            v-model="password"
-            input-id="password"
-            autocomplete="current-password"
-            :feedback="false"
-            toggle-mask
-          />
-        </InputGroup>
-      </div>
-
-      <Button
-        type="submit"
-        :label="t('auth.login.submit')"
-        icon="pi pi-sign-in"
-        icon-pos="right"
-        :loading="loading"
-        fluid
-      />
-    </form>
+    <ProjectPanel />
   </div>
 </template>
 
 <style scoped lang="scss">
 @use '@/assets/styles/variables' as *;
+@use '@/assets/styles/mixins' as *;
+
+// Pagina su due colonne: accesso a sinistra, presentazione del progetto a destra, con la
+// stessa altezza. Sul telefono la presentazione va sotto l'accesso.
+.login-page {
+  width: 100%;
+  max-width: calc(800px + 1.75rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-items: stretch;
+
+  @include mobile {
+    max-width: 400px;
+    grid-template-columns: 1fr;
+  }
+}
 
 .login-card {
   width: 100%;
-  max-width: 400px;
+  // Contenuto centrato in verticale: il riquadro è alto quanto il pannello del progetto.
+  justify-content: center;
   padding: 2.5rem;
   border-radius: $radius-xl;
   display: flex;

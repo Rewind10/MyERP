@@ -8,11 +8,12 @@ import TopProgressBar from '@/shared/components/TopProgressBar.vue'
 import SplashScreen from '@/shared/components/SplashScreen.vue'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import AppLayout from '@/layouts/AppLayout.vue'
+import PublicLayout from '@/layouts/PublicLayout.vue'
 import { useSplashStore, type SplashReason } from '@/core/splash/splashStore'
 
 /**
- * Componente radice: sceglie il layout indicato dalla rotta (meta.layout)
- * e vi mostra la pagina corrente.
+ * Componente radice: sceglie il layout indicato dalla rotta (meta.layout: auth, public
+ * o, se assente, quello dell'area riservata) e vi mostra la pagina corrente.
  *
  * La schermata di avvio (SplashScreen) copre l'applicazione:
  * - finché la prima navigazione non è conclusa (ripristino della sessione in corso,
@@ -24,7 +25,8 @@ import { useSplashStore, type SplashReason } from '@/core/splash/splashStore'
 const route = useRoute()
 const splash = useSplashStore()
 
-const layout = computed(() => (route.meta.layout === 'auth' ? AuthLayout : AppLayout))
+const layouts = { auth: AuthLayout, public: PublicLayout, app: AppLayout }
+const layout = computed(() => layouts[route.meta.layout ?? 'app'])
 
 /** Motivo della schermata di avvio da mostrare, null se nessuna. */
 const splashReason = computed<SplashReason | null>(() =>

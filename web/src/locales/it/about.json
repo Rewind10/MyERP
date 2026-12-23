@@ -1,0 +1,1451 @@
+{
+  "title": "Tecnologie e architettura",
+  "navLabel": "Sezioni della pagina",
+  "github": "Codice su GitHub",
+  "docsLink": "Apri la documentazione",
+  "codeLabel": "Esempio di codice",
+  "code": {
+    "baseProvider": "la classe base di tutti i moduli",
+    "moduleProvider": "il provider di un modulo",
+    "registration": "la riga che attiva il modulo",
+    "contract": "il contratto",
+    "binding": "la registrazione nel container",
+    "injection": "l'uso, tramite il costruttore",
+    "routes": "chi può fare cosa",
+    "action": "le regole del caso d'uso",
+    "domainException": "la base delle regole di dominio",
+    "renderer": "un'unica conversione per tutte le eccezioni",
+    "errorResponse": "risposta 409 a un ordine con quantità oltre il limite",
+    "orderDocument": "ciò che ogni tipo di ordine deve dichiarare",
+    "workflow": "il passaggio di stato, uguale per tutti",
+    "moduleRoutes": "le rotte di un modulo",
+    "guard": "l'unione delle rotte e l'unica guardia",
+    "i18nRegistration": "la registrazione dei file di traduzione",
+    "i18nTemplate": "nel template compaiono solo chiavi",
+    "httpClient": "token e rinnovo della sessione su 401",
+    "resourceApi": "le chiamate comuni a ogni anagrafica",
+    "resourceUsage": "l'uso in un modulo",
+    "listUsage": "la pagina dichiara solo cosa le serve",
+    "toggleFilter": "un filtro sì/no collegato all'URL",
+    "orderConfig": "la configurazione del modulo",
+    "orderPage": "il template della pagina di dettaglio",
+    "stockSchema": "la tabella delle giacenze",
+    "stockOperations": "le operazioni del contratto StockLedger",
+    "stockMove": "il metodo comune: blocco, verifica, variazione",
+    "quantity": "i calcoli in millesimi interi",
+    "statusEnum": "gli stati e i passaggi consentiti",
+    "acceptOrder": "accettazione: stato e giacenze nella stessa transazione",
+    "orderEvent": "la base degli eventi degli ordini",
+    "rotation": "la rotazione del refresh token",
+    "gates": "i permessi dei rifornimenti"
+  },
+  "sections": {
+    "overview": "Panoramica",
+    "frontend": "Front-end",
+    "backend": "Back-end",
+    "data": "Dati e giacenze",
+    "orders": "Ordini",
+    "security": "Sicurezza",
+    "quality": "Qualità e rilascio"
+  },
+  "overview": {
+    "intro": [
+      "MyERP è un gestionale per la distribuzione di merce da una **sede centrale** a una rete di **hub** territoriali, dove lavorano gli **agent** e gli **operator**. Copre il ciclo completo della merce: dall'anagrafica degli articoli al rifornimento degli hub, fino alla consegna ai clienti finali.",
+      "Il progetto è diviso in due applicazioni indipendenti che comunicano solo tramite API REST: un **back-end** in Laravel, che custodisce i dati e applica tutte le regole, e un **front-end** in Vue 3, che le presenta. Entrambi sono organizzati per moduli di dominio, con la stessa suddivisione.",
+      "Questa pagina descrive come è stato pensato e realizzato, con esempi tratti dal codice reale. Il codice completo e la documentazione tecnica sono pubblicati su GitHub."
+    ],
+    "chips": [
+      "Vue 3",
+      "TypeScript",
+      "PrimeVue",
+      "Laravel 13",
+      "PHP 8.4",
+      "MySQL 8",
+      "Redis",
+      "Docker"
+    ],
+    "purpose": {
+      "nav": "Il dominio",
+      "title": "Il percorso della merce",
+      "text": [
+        "La merce parte dalla sede centrale e arriva ai clienti passando per gli hub. Ogni agent ha in un hub una **propria giacenza**: la rifornisce ordinando alla sede e la usa per servire i propri clienti.",
+        "I due flussi principali sono quindi gli **ordini di rifornimento**, dall'agent alla sede, e gli **ordini di prelievo**, dall'agent all'hub verso un cliente. Ogni passaggio aggiorna le giacenze in modo tracciato."
+      ],
+      "diagram": {
+        "headquarters": "Sede centrale",
+        "headquartersSub": "giacenza della sede",
+        "hub": "Hub",
+        "hubSub": "giacenza di ogni agent",
+        "customer": "Cliente",
+        "customerSub": "destinatario finale",
+        "replenishment": "Ordine di rifornimento",
+        "picking": "Ordine di prelievo",
+        "adminRole": "Admin: accetta e spedisce",
+        "operatorRole": "Operator: riceve e prepara",
+        "agentRole": "Agent: ordina e invia i prelievi"
+      }
+    },
+    "roles": {
+      "nav": "I ruoli",
+      "title": "Chi usa l'applicazione",
+      "text": [
+        "Ogni utente ha un solo ruolo, che determina il menu, le pagine raggiungibili e le operazioni consentite. I permessi sono verificati dal back-end a ogni richiesta; il front-end si limita a non mostrare ciò che l'utente non può usare."
+      ],
+      "headers": {
+        "role": "Ruolo",
+        "scope": "Ambito",
+        "actions": "Operazioni principali"
+      },
+      "rows": [
+        {
+          "role": "Super admin",
+          "scope": "Amministrazione tecnica",
+          "actions": "Parametri di sistema (durata della sessione, tentativi di accesso, soglie) e account degli amministratori."
+        },
+        {
+          "role": "Admin",
+          "scope": "Sede centrale",
+          "actions": "Anagrafiche di hub, articoli e utenti; giacenze e rettifiche della sede; accettazione e spedizione dei rifornimenti."
+        },
+        {
+          "role": "Agent",
+          "scope": "Propria giacenza e propri clienti",
+          "actions": "Ordini di rifornimento alla sede, anagrafica dei propri clienti, ordini di prelievo verso i clienti."
+        },
+        {
+          "role": "Operator",
+          "scope": "Il proprio hub",
+          "actions": "Ricevimento della merce in arrivo dalla sede, preparazione e spedizione dei prelievi."
+        }
+      ]
+    },
+    "architecture": {
+      "nav": "Architettura",
+      "title": "Come sono collegate le parti",
+      "text": [
+        "Il browser carica il front-end come insieme di file statici e da quel momento dialoga solo con le API, in JSON. Il back-end è l'unico a conoscere il database: valida ogni richiesta, applica le regole e restituisce risposte in un formato uniforme.",
+        "In sviluppo tutto gira in container Docker, compreso un server di posta di prova; in produzione bastano un server web con PHP e un database MySQL, anche su un hosting condiviso."
+      ],
+      "diagram": {
+        "browser": "Browser",
+        "browserSub": "Vue 3 · single page application",
+        "web": "Server web",
+        "webSub": "file statici e inoltro delle API",
+        "api": "API Laravel",
+        "apiSub": "PHP 8.4 · moduli di dominio",
+        "db": "MySQL 8",
+        "dbSub": "dati, giacenze, movimenti",
+        "cache": "Redis",
+        "cacheSub": "cache e code (sviluppo)",
+        "json": "JSON su HTTPS",
+        "token": "access token + cookie di sessione"
+      },
+      "points": [
+        "**Due rilasci indipendenti.** Front-end e back-end hanno versioni separate e si aggiornano l'uno senza l'altro.",
+        "**API versionate.** Tutte le rotte stanno sotto il prefisso `/api/v1`: una modifica incompatibile richiederebbe una nuova versione, senza rompere i client esistenti.",
+        "**Nessuna regola nel browser.** Il front-end mostra stati e azioni che il back-end dichiara; ogni operazione viene comunque ricontrollata dal server.",
+        "**Stesso indirizzo per pagine e API.** Il cookie della sessione viaggia senza configurare richieste tra domini diversi."
+      ]
+    },
+    "repository": {
+      "nav": "Repository",
+      "title": "Un unico repository, due applicazioni",
+      "text": [
+        "Il codice sta in un solo repository Git (monorepo), con le due applicazioni in cartelle separate. Ogni modifica è versionata insieme alla documentazione che la descrive."
+      ],
+      "rows": [
+        {
+          "group": "Applicazioni"
+        },
+        {
+          "path": "api/",
+          "text": "Il back-end Laravel: moduli di dominio in `app/Modules`, infrastruttura comune in `app/Core`."
+        },
+        {
+          "path": "web/",
+          "text": "Il front-end Vue 3 e TypeScript: moduli in `src/modules`, parti condivise in `src/shared`."
+        },
+        {
+          "group": "Ambiente e documentazione"
+        },
+        {
+          "path": "infra/docker/",
+          "text": "Dockerfile e configurazioni dei container di sviluppo (PHP, Nginx, MySQL, Node)."
+        },
+        {
+          "path": "docs/adr/",
+          "text": "Le decisioni architetturali, una per file, con contesto, alternative e conseguenze."
+        },
+        {
+          "path": "docs/architettura/",
+          "text": "La struttura del back-end e del front-end, con le regole per aggiungere un modulo."
+        },
+        {
+          "path": "docs/api/",
+          "text": "Il catalogo degli endpoint, con permessi, filtri e codici d'errore."
+        },
+        {
+          "path": "docs/analisi/",
+          "text": "Requisiti funzionali e valutazione dello stack tecnologico."
+        },
+        {
+          "path": "docs/roadmap.md",
+          "text": "Lo stato di avanzamento, passo per passo."
+        },
+        {
+          "path": "CHANGELOG.md",
+          "text": "Le modifiche di ogni versione, separate per API e front-end."
+        },
+        {
+          "path": "docker-compose.yml",
+          "text": "L'ambiente di sviluppo completo, avviabile con un solo comando."
+        }
+      ]
+    },
+    "stack": {
+      "nav": "Tecnologie",
+      "title": "Le tecnologie e il motivo della scelta",
+      "text": [
+        "Le scelte privilegiano strumenti maturi e diffusi, adatti a un gestionale che deve durare nel tempo. Ogni scelta importante è documentata in una decisione architetturale."
+      ],
+      "headers": {
+        "area": "Area",
+        "tech": "Tecnologie",
+        "why": "Perché"
+      },
+      "rows": [
+        {
+          "area": "Interfaccia",
+          "tech": "Vue 3, Composition API, TypeScript",
+          "why": "Logica riutilizzabile nei componibili e tipi verificati dalla risposta delle API fino al template."
+        },
+        {
+          "area": "Componenti",
+          "tech": "PrimeVue 4, tema Aura",
+          "why": "Tabelle, finestre e campi accessibili e completi, personalizzati con i token del tema."
+        },
+        {
+          "area": "Stato e testi",
+          "tech": "Pinia, Vue Router, vue-i18n",
+          "why": "Stato globale minimo, rotte per modulo, nessun testo scritto nei template."
+        },
+        {
+          "area": "API",
+          "tech": "Laravel 13, PHP 8.4",
+          "why": "Framework completo per validazione, autorizzazione, migrazioni ed eventi, con tipi stretti."
+        },
+        {
+          "area": "Autenticazione",
+          "tech": "Laravel Sanctum, refresh token",
+          "why": "Token di accesso brevi e sessione rinnovata in modo sicuro."
+        },
+        {
+          "area": "Dati",
+          "tech": "MySQL 8",
+          "why": "Transazioni, blocchi di riga, vincoli e colonne calcolate per giacenze sempre coerenti."
+        },
+        {
+          "area": "Qualità",
+          "tech": "Pest, Larastan, Pint, Vitest, ESLint, Oxlint",
+          "why": "Test automatici, analisi statica e stile uniforme su entrambe le parti."
+        },
+        {
+          "area": "Ambiente",
+          "tech": "Docker Compose",
+          "why": "Lo stesso ambiente per chiunque apra il progetto, avviabile con un comando."
+        }
+      ]
+    },
+    "scope": {
+      "nav": "Versione demo",
+      "title": "Cosa include questa versione",
+      "text": [
+        "Questa è una versione dimostrativa, con dati di fantasia. Alcune parti tipiche di un'installazione reale sono **progettate e documentate**, ma volutamente non attive, per mantenere la demo semplice da installare."
+      ],
+      "points": [
+        "**Notifiche.** Nella demo sono ricavate dallo stato degli ordini; in produzione arriverebbero da eventi elaborati in coda, con invio di email.",
+        "**Attività pianificate.** Gli avvisi periodici, come i rifornimenti non ricevuti, sono previsti ma non programmati.",
+        "**Spedizioni parziali.** Ogni ordine si spedisce per intero; la gestione delle consegne parziali è esclusa.",
+        "**Integrazione continua.** I controlli si lanciano in locale prima di ogni rilascio, invece che su un servizio esterno."
+      ]
+    },
+    "docs": "Approfondimenti: requisiti funzionali, valutazione dello stack tecnologico, ADR 0001 (monorepo) e 0011 (esclusioni della demo)."
+  },
+  "frontend": {
+    "intro": [
+      "Il front-end è una single page application in **Vue 3** con **Composition API** e **TypeScript**, costruita con Vite e i componenti di **PrimeVue**. Comunica con il back-end solo attraverso le API REST e non contiene regole di dominio: mostra ciò che il server restituisce e le azioni che il server dichiara consentite.",
+      "La struttura rispecchia quella del back-end: ogni area è un **modulo** con pagine, componenti, chiamate HTTP, tipi e rotte propri. Ciò che si ripete in più moduli (tabelle paginate, schede di dettaglio, ordini) è scritto una volta sola in componenti e componibili condivisi, configurati da ogni modulo.",
+      "Nessun testo è scritto nei template: tutti i testi sono raccolti nelle traduzioni. Tema chiaro e scuro e colore principale seguono la scelta dell'utente."
+    ],
+    "chips": [
+      "Vue 3",
+      "TypeScript",
+      "Vite",
+      "PrimeVue 4",
+      "Pinia",
+      "Vue Router",
+      "vue-i18n",
+      "Axios",
+      "SCSS",
+      "Vitest",
+      "ESLint"
+    ],
+    "structure": {
+      "nav": "Struttura",
+      "title": "Come sono organizzate le cartelle",
+      "text": [
+        "Il codice in `src` è diviso per responsabilità: l'avvio dell'applicazione, l'infrastruttura senza interfaccia, i layout, i moduli di dominio, le parti condivise e le traduzioni. Un modulo può usare `core` e `shared`, ma non le cartelle interne di un altro modulo."
+      ],
+      "rows": [
+        {
+          "group": "Avvio e infrastruttura"
+        },
+        {
+          "path": "src/app/",
+          "text": "Avvio dell'applicazione: `main.ts`, router, traduzioni, configurazione di PrimeVue, voci del menu, versione."
+        },
+        {
+          "path": "src/core/",
+          "text": "Infrastruttura senza schermate di dominio."
+        },
+        {
+          "path": "  http/",
+          "text": "Client Axios, normalizzazione degli errori, barra di avanzamento, chiamate generiche per le anagrafiche."
+        },
+        {
+          "path": "  auth/",
+          "text": "Access token in memoria e notifica di sessione scaduta, senza dipendere dal router."
+        },
+        {
+          "path": "  theme/ · splash/ · navigation/",
+          "text": "Tema e colore principale, schermata di avvio, titolo della pagina."
+        },
+        {
+          "path": "src/layouts/",
+          "text": "Il layout dell'accesso, quello dell'area riservata con barra laterale e intestazione, quello delle pagine pubbliche."
+        },
+        {
+          "group": "Un modulo di dominio"
+        },
+        {
+          "path": "src/modules/picking/",
+          "text": "Gli ordini di prelievo verso i clienti."
+        },
+        {
+          "path": "  routes.ts",
+          "text": "Le pagine del modulo, con ruoli ammessi, titolo e layout."
+        },
+        {
+          "path": "  config.ts",
+          "text": "La configurazione passata ai componenti condivisi degli ordini."
+        },
+        {
+          "path": "  pages/",
+          "text": "Le pagine, sottili: compongono i componenti e caricano i dati."
+        },
+        {
+          "path": "  components/",
+          "text": "I componenti propri del modulo (scelta del cliente, nuova bozza, scheda del cliente)."
+        },
+        {
+          "path": "  api/ · types/",
+          "text": "Le chiamate HTTP del modulo e i tipi TypeScript delle risposte."
+        },
+        {
+          "path": "  stores/ · composables/ · __tests__/",
+          "text": "Dove servono: stato condiviso, logica riutilizzata nel modulo, test."
+        },
+        {
+          "group": "Parti condivise"
+        },
+        {
+          "path": "src/shared/components/",
+          "text": "`AppDataTable`, `PageHeader`, `SectionCard`, dettaglio, moduli, scheletri di caricamento e la cartella `orders/`."
+        },
+        {
+          "path": "src/shared/composables/",
+          "text": "Logica senza interfaccia: elenchi dal server, filtri, pagine di dettaglio, azioni degli ordini, quantità."
+        },
+        {
+          "path": "src/locales/it/",
+          "text": "Tutte le traduzioni, un file JSON per modulo."
+        },
+        {
+          "path": "src/assets/styles/",
+          "text": "SCSS: variabili e token del tema, mixin, stili di base e classi comuni dei componenti."
+        }
+      ]
+    },
+    "modules": {
+      "nav": "Moduli e rotte",
+      "title": "Come si aggancia un modulo",
+      "text": [
+        "Ogni modulo esporta le proprie rotte, che il router unisce in un elenco unico. Le pagine sono caricate solo quando servono, così il primo caricamento resta leggero.",
+        "I metadati di ogni rotta dicono chi può aprirla, quale titolo mostrare e con quale layout; un'unica guardia applica le regole a tutta l'applicazione."
+      ],
+      "points": [
+        "**Un modulo, una riga.** Per aggiungere un modulo basta aggiungere le sue rotte all'elenco; menu e titoli leggono gli stessi metadati.",
+        "**Metadati tipizzati.** `layout`, `roles` e `title` sono dichiarati in TypeScript: un ruolo scritto male non compila.",
+        "**Dopo l'accesso si torna dove si voleva andare.** La pagina richiesta resta nel parametro `redirect`.",
+        "**Difesa in profondità.** La guardia migliora l'esperienza, ma ogni permesso è ricontrollato dal back-end."
+      ]
+    },
+    "i18n": {
+      "nav": "Traduzioni",
+      "title": "Tutti i testi in un unico posto",
+      "text": [
+        "Nessun testo dell'interfaccia è scritto in un template o in un componente: etichette, titoli, messaggi, conferme e stati sono tutti in `src/locales/it`. I file sono divisi per modulo e registrati in `i18n.ts` con il nome del modulo come prefisso: la chiave `stock.adjustment.title` si trova in `stock.json`.",
+        "Anche gli errori del server passano da qui: il front-end li riconosce dal codice e mostra la traduzione di `errors.json`, usando il messaggio del server solo se manca una traduzione propria."
+      ],
+      "points": [
+        "**Una lingua in più è una cartella in più.** Basta aggiungere `locales/en` con gli stessi file e registrarla.",
+        "**Testi coerenti.** Etichette comuni come Salva, Annulla e gli stati degli ordini sono definite una volta sola e riutilizzate.",
+        "**Date e quantità formattate.** Le date seguono i formati della lingua; le quantità rispettano i decimali dell'unità di misura di ogni articolo.",
+        "**Correzioni senza toccare il codice.** Cambiare un testo non richiede di modificare componenti o pagine."
+      ]
+    },
+    "http": {
+      "nav": "Client HTTP",
+      "title": "Livelli dell'applicazione",
+      "text": [
+        "Le pagine compongono componenti e componibili condivisi; nessuna pagina chiama direttamente il server, ma passa dalle API del proprio modulo e da un unico client HTTP. È il client che aggiunge il token, rinnova la sessione quando scade e trasforma ogni errore in un oggetto con codice e messaggio."
+      ],
+      "diagram": {
+        "pages": "Pagine dei moduli",
+        "pagesSub": "Articoli · Giacenze · Rifornimenti · Prelievi · Utenti · Clienti · Impostazioni",
+        "components": "Componenti condivisi",
+        "componentsSub": "AppDataTable · OrderDetail · PageHeader · SectionCard",
+        "composables": "Componibili",
+        "composablesSub": "useServerTable · useDetailPage · useOrderActions · useQuantity",
+        "api": "API dei moduli",
+        "apiSub": "stockApi · pickingApi · resourceApi",
+        "stores": "Store Pinia",
+        "storesSub": "sessione · schermata di avvio · notifiche",
+        "client": "Client HTTP",
+        "clientSub": "token · rinnovo su 401 · barra di avanzamento · errori normalizzati"
+      },
+      "points": [
+        "**Nessuna dipendenza circolare.** Il client non conosce lo store della sessione: la funzione di rinnovo gli viene passata all'avvio dell'applicazione.",
+        "**Rinnovo trasparente.** Una richiesta respinta per token scaduto viene ripetuta in automatico, senza che l'utente se ne accorga.",
+        "**Errori in una forma sola.** Pagine e componenti ricevono sempre un `ApiError` e decidono in base al codice.",
+        "**Barra di avanzamento.** Conta le richieste in corso; quelle in background, come il rinnovo, sono silenziose."
+      ]
+    },
+    "api": {
+      "nav": "Chiamate alle API",
+      "title": "Chiamate generiche, specializzate per modulo",
+      "text": [
+        "Le anagrafiche (articoli, categorie, unità di misura, utenti, clienti) seguono tutte le stesse convenzioni REST. Una funzione generica e tipizzata genera le chiamate comuni; ogni modulo la usa e aggiunge solo ciò che gli è proprio."
+      ],
+      "points": [
+        "**Tipi dalla risposta alla pagina.** Il tipo restituito dalle API arriva fino al template: un campo inesistente è un errore di compilazione.",
+        "**Convenzioni allineate al back-end.** Filtri, ordinamento e paginazione si traducono sempre nello stesso formato di parametri."
+      ]
+    },
+    "lists": {
+      "nav": "Elenchi",
+      "title": "Elenchi dal server, con lo stato nell'indirizzo",
+      "text": [
+        "Ogni elenco è paginato, filtrato e ordinato dal server, perché i dati di un gestionale crescono nel tempo. Lo stato (pagina, ordinamento, filtri) vive nell'URL: un ricaricamento, un link condiviso o i pulsanti avanti e indietro del browser riportano esattamente allo stesso elenco."
+      ],
+      "mock": {
+        "search": "Cerca per codice o nome…",
+        "location": "Sede centrale",
+        "outOfStock": "Solo esauriti",
+        "article": "Articolo",
+        "position": "Posizione",
+        "available": "Disponibile",
+        "status": "Stato",
+        "rows": [
+          {
+            "code": "CAN-0001",
+            "name": "Risma carta A4",
+            "quantity": "0 pz"
+          },
+          {
+            "code": "CAN-0002",
+            "name": "Penna a sfera blu",
+            "quantity": "0 pz"
+          }
+        ],
+        "empty": "Esaurito",
+        "url": "/stock-levels?**location=headquarters**&**out_of_stock=1**&sort=-available&page=1"
+      },
+      "points": [
+        "**Un'unica fonte di verità.** I filtri non sono copie: sono valori calcolati sull'URL, quindi seguono sempre i pulsanti del browser e Reimposta filtri.",
+        "**Risposte fuori ordine ignorate.** Se l'utente digita velocemente, vale solo l'ultima richiesta partita.",
+        "**Riutilizzabile ovunque.** Lo stesso componibile governa articoli, giacenze, movimenti, utenti, clienti e ordini.",
+        "**Usabile anche dentro un dettaglio.** Con `syncUrl` disattivato lo stesso elenco diventa una tabella interna, per esempio le giacenze di un articolo."
+      ]
+    },
+    "orders": {
+      "nav": "Ordini condivisi",
+      "title": "Componenti condivisi, configurati per modulo",
+      "text": [
+        "Rifornimenti e prelievi usano lo stesso elenco, lo stesso dettaglio, la stessa tabella delle righe, le stesse finestre di conferma e la stessa cronologia. Ogni modulo fornisce solo una configurazione: il prefisso dei testi, l'aspetto degli stati, i pulsanti, le chiamate e le rotte.",
+        "I componenti sono generici in TypeScript, quindi ogni configurazione è verificata sul tipo di ordine del modulo. Qui sotto gli stati dei prelievi, disegnati dal componente condiviso con la configurazione del modulo."
+      ],
+      "points": [
+        "**Nessuna duplicazione.** Righe, note, cronologia, conferme e gestione degli errori sono scritte una volta sola.",
+        "**Il server decide i pulsanti.** Compaiono solo le azioni che la risposta dichiara consentite; le altre non vengono mostrate.",
+        "**Punti di estensione.** Gli slot permettono a ogni modulo di aggiungere le proprie parti, come la scheda del cliente nei prelievi.",
+        "**Errori di dominio in chiaro.** Un 409 sui limiti evidenzia le righe da correggere con la quantità massima consentita."
+      ]
+    },
+    "state": {
+      "nav": "Stato e tema",
+      "title": "Poco stato globale, tema configurabile",
+      "text": [
+        "Lo stato globale è ridotto al minimo e gestito con **Pinia**: la sessione dell'utente, la schermata di avvio e le notifiche. Tutto il resto vive nelle pagine e nei componibili, oppure nell'URL. La sessione si ripristina a ogni ricaricamento dal cookie del refresh token, mentre la schermata di avvio copre il tempo di attesa, anche durante l'accesso e l'uscita.",
+        "L'aspetto si basa sul tema Aura di PrimeVue, personalizzato con token SCSS: tema chiaro e scuro, tre colori principali a scelta, focus visibile da tastiera, etichette per i lettori di schermo e animazioni ridotte quando il sistema lo richiede."
+      ]
+    },
+    "quality": {
+      "nav": "Qualità",
+      "title": "Controlli automatici",
+      "text": [
+        "Il front-end è verificato da più strumenti, che si lanciano con un comando prima di ogni rilascio."
+      ],
+      "points": [
+        "**TypeScript rigoroso.** Controllo dei tipi su tutto il progetto, template compresi, con `vue-tsc`.",
+        "**ESLint e Oxlint.** Regole di Vue e TypeScript; Prettier mantiene uniforme la formattazione.",
+        "**Vitest.** Test unitari della logica più delicata, come la gestione della sessione.",
+        "**Build di Vite.** Pagine caricate a richiesta e risorse ottimizzate per la produzione."
+      ]
+    },
+    "docs": "Approfondimenti: struttura del front-end, ADR 0009 (convenzioni e traduzioni), 0014 e 0017 (PrimeVue e tema)."
+  },
+  "backend": {
+    "intro": [
+      "Il back-end è un'API REST in **Laravel 13** su **PHP 8.4** e MySQL. È un **monolite modulare**: un'unica applicazione, un unico database e un unico rilascio, ma suddivisa all'interno in moduli di dominio (utenti, articoli, giacenze, clienti, rifornimenti, prelievi) con confini netti.",
+      "La scelta nasce da due esigenze: poter installare il progetto anche su un hosting tradizionale, senza un'infrastruttura a microservizi, e mantenere comunque il codice ordinato come se ogni area fosse un servizio a sé. Ogni modulo possiede le proprie tabelle, i propri modelli e le proprie rotte; gli altri moduli lo usano solo attraverso interfacce pubbliche. Se un giorno un'area dovesse diventare un servizio separato, i punti di contatto sono già tutti dichiarati.",
+      "All'interno di ogni modulo le responsabilità sono separate: le **rotte** dichiarano chi può fare cosa, le **Form Request** validano, i **controller** fanno solo da tramite, le **Actions** contengono le regole di dominio, le **Resource** decidono la forma del JSON."
+    ],
+    "chips": [
+      "PHP 8.4",
+      "Laravel 13",
+      "MySQL 8",
+      "Redis",
+      "Sanctum",
+      "spatie/laravel-query-builder",
+      "Pest",
+      "Larastan",
+      "Pint",
+      "Docker"
+    ],
+    "structure": {
+      "nav": "Struttura",
+      "title": "Come sono organizzate le cartelle",
+      "text": [
+        "Il codice applicativo sta in due cartelle: `app/Core`, con l'infrastruttura condivisa da tutti, e `app/Modules`, con un'unica cartella per ogni area di dominio. Ogni modulo segue la stessa struttura, così chi conosce un modulo sa già dove cercare in tutti gli altri.",
+        "Qui sotto la struttura completa, con il modulo dei rifornimenti come esempio."
+      ],
+      "rows": [
+        {
+          "group": "Infrastruttura comune"
+        },
+        {
+          "path": "app/Core/",
+          "text": "Ciò che serve a tutti i moduli e non appartiene a nessun dominio."
+        },
+        {
+          "path": "  Providers/",
+          "text": "`ModuleServiceProvider`: la classe base da cui partono i provider di tutti i moduli."
+        },
+        {
+          "path": "  Http/ · Exceptions/",
+          "text": "Formato uniforme degli errori e dimensione massima delle pagine."
+        },
+        {
+          "path": "  Orders/",
+          "text": "Le parti comuni a ogni tipo di ordine: stati, flusso, storico, numerazione, bozza."
+        },
+        {
+          "path": "  Settings/",
+          "text": "Le impostazioni modificabili dal super admin, con valori predefiniti e limiti."
+        },
+        {
+          "path": "  Support/ · Validation/ · Database/",
+          "text": "Quantità calcolate in millesimi interi, validazione dei decimali per unità di misura, ricerche testuali sicure."
+        },
+        {
+          "group": "Un modulo di dominio"
+        },
+        {
+          "path": "app/Modules/Replenishment/",
+          "text": "Gli ordini di rifornimento dagli agent alla sede."
+        },
+        {
+          "path": "  ReplenishmentServiceProvider.php",
+          "text": "Registra i contratti del modulo e le regole delle rotte."
+        },
+        {
+          "path": "  routes.php",
+          "text": "Gli endpoint del modulo, ciascuno con il permesso richiesto."
+        },
+        {
+          "path": "  Actions/",
+          "text": "Un caso d'uso per classe: `SubmitOrder`, `AcceptOrder`, `ShipOrder`, `ReceiveOrder`…"
+        },
+        {
+          "path": "  Contracts/",
+          "text": "Le interfacce che il modulo offre agli altri moduli."
+        },
+        {
+          "path": "  Services/",
+          "text": "Le implementazioni dei contratti e le regole riutilizzate (per esempio i limiti ordinabili)."
+        },
+        {
+          "path": "  Models/ · Enums/ · Data/",
+          "text": "Modelli Eloquent, stati dell'ordine come enum, oggetti dati restituiti ad altri moduli."
+        },
+        {
+          "path": "  Events/ · Exceptions/",
+          "text": "Un evento per ogni passaggio di stato; le violazioni delle regole con il loro codice d'errore."
+        },
+        {
+          "path": "  Http/",
+          "text": "Controllers, Requests (validazione), Resources (forma del JSON), Support (visibilità degli ordini)."
+        },
+        {
+          "path": "  Database/",
+          "text": "Migrazioni e dati dimostrativi del solo modulo."
+        },
+        {
+          "group": "Fuori da app/"
+        },
+        {
+          "path": "lang/it/",
+          "text": "I testi restituiti dalle API, un file per modulo."
+        },
+        {
+          "path": "tests/",
+          "text": "`Arch` (regole sul codice), `Feature` e `Unit`, divisi per modulo come l'applicazione."
+        },
+        {
+          "path": "config/myerp.php",
+          "text": "Versione e parametri propri dell'applicazione, con i limiti delle impostazioni modificabili."
+        }
+      ]
+    },
+    "loading": {
+      "nav": "Caricamento dei moduli",
+      "title": "Un modulo si collega con una riga",
+      "text": [
+        "Ogni modulo ha un proprio service provider che estende una classe base comune. La classe base trova da sola la cartella del modulo e carica in modo uniforme le rotte, sotto il prefisso `/api/v1`, e le migrazioni.",
+        "Il provider del modulo contiene così solo ciò che è davvero suo: quale implementazione usare per i contratti che offre e le regole particolari delle rotte."
+      ],
+      "points": [
+        "**Nessun codice ripetuto.** La logica di caricamento è scritta una volta sola; aggiungere un modulo significa creare la cartella, il provider e registrarlo.",
+        "**Pronto per la produzione.** Con la cache delle rotte attiva il file non viene riletto: Laravel usa la versione già compilata.",
+        "**Sicurezza nel binding.** Il controllo di visibilità avviene prima ancora del controller: un ordine che l'utente non può vedere, per lui, non esiste.",
+        "**Versione nelle rotte.** Il prefisso `/api/v1` permette in futuro una seconda versione delle API senza rompere i client esistenti."
+      ]
+    },
+    "contracts": {
+      "nav": "Moduli e contratti",
+      "title": "Chi dipende da chi",
+      "text": [
+        "Ogni riquadro è un modulo; le frecce sono le dipendenze, sempre verso un contratto pubblico e mai verso le tabelle o i modelli di un altro modulo. I moduli degli ordini stanno in alto perché usano tutti gli altri; il Core sta in basso perché è usato da tutti e non dipende da nessuno."
+      ],
+      "diagram": {
+        "replenishment": "Replenishment",
+        "replenishmentSub": "ordini di rifornimento",
+        "fulfillment": "Fulfillment",
+        "fulfillmentSub": "ordini di prelievo",
+        "identity": "Identity",
+        "identitySub": "utenti, ruoli, permessi",
+        "catalog": "Catalog",
+        "catalogSub": "articoli, assegnazioni",
+        "inventory": "Inventory",
+        "inventorySub": "hub, giacenze, movimenti",
+        "customers": "Customers",
+        "customersSub": "clienti degli agent",
+        "core": "Core",
+        "coreSub": "impostazioni · errori uniformi · quantità esatte · parti comuni agli ordini",
+        "between": "Inventory e Catalog"
+      },
+      "headers": {
+        "name": "Contratto",
+        "module": "Modulo",
+        "purpose": "A cosa serve"
+      },
+      "rows": [
+        {
+          "name": "UserDirectory",
+          "module": "Identity",
+          "purpose": "Nomi e hub degli utenti, verifica che un agent sia attivo, elenco degli agent."
+        },
+        {
+          "name": "WarehouseDirectory",
+          "module": "Inventory",
+          "purpose": "Dati essenziali degli hub e verifica che un hub sia attivo."
+        },
+        {
+          "name": "ArticleDirectory",
+          "module": "Catalog",
+          "purpose": "Dati sintetici degli articoli, articoli assegnati a un agent, ricerca per codice e nome."
+        },
+        {
+          "name": "StockDirectory",
+          "module": "Inventory",
+          "purpose": "Lettura delle giacenze della sede e degli agent, disponibilità, presenza di movimenti."
+        },
+        {
+          "name": "StockLedger",
+          "module": "Inventory",
+          "purpose": "L'unico modo per cambiare le giacenze: impegnare, spedire, ricevere, rilasciare."
+        },
+        {
+          "name": "ReplenishmentDirectory",
+          "module": "Replenishment",
+          "purpose": "Quantità in arrivo per agent e articolo, mostrate nelle giacenze."
+        },
+        {
+          "name": "CustomerDirectory",
+          "module": "Customers",
+          "purpose": "Clienti attivi di un agent e loro dati sintetici."
+        }
+      ]
+    },
+    "di": {
+      "nav": "Dependency injection",
+      "title": "Il contratto in pratica",
+      "text": [
+        "Il modulo Identity dichiara che cosa offre agli altri con un'interfaccia, ne registra l'implementazione nel container di Laravel, e chi ne ha bisogno la riceve nel costruttore. L'Action dei rifornimenti sa che può chiedere l'hub di un agent, ma non sa come e dove quel dato sia salvato."
+      ],
+      "points": [
+        "**Confini espliciti.** Ogni dipendenza tra moduli è un'interfaccia con un nome e uno scopo, elencata nella documentazione dell'architettura.",
+        "**Nessuna query incrociata.** Un modulo non interroga le tabelle di un altro. I dati si chiedono in blocco per un'intera pagina, così un elenco non genera una query per riga (problema N+1).",
+        "**Sostituibile.** L'implementazione può cambiare, per esempio diventare una chiamata a un servizio esterno, senza toccare il codice che la usa.",
+        "**Testabile.** Nei test un contratto si può sostituire con una versione finta, isolando il comportamento da verificare."
+      ]
+    },
+    "request": {
+      "nav": "Percorso di una richiesta",
+      "title": "Dall'URL alla risposta",
+      "text": [
+        "Esempio: l'agent invia alla sede un ordine di rifornimento. Ogni passaggio ha una sola responsabilità e, se qualcosa non va, si ferma con una risposta d'errore nel formato comune."
+      ],
+      "steps": [
+        {
+          "title": "Rotta",
+          "text": "L'endpoint di invio richiede il permesso `create-replenishment`."
+        },
+        {
+          "title": "Accesso",
+          "text": "Token valido, permesso del ruolo, ordine visibile all'utente oppure 404."
+        },
+        {
+          "title": "Validazione",
+          "text": "Form Request: dati e decimali dell'unità di misura."
+        },
+        {
+          "title": "Controller",
+          "text": "Verifica che l'ordine sia dell'agent e chiama l'Action."
+        },
+        {
+          "title": "Action",
+          "text": "Transazione, stato, limiti, numero, storico, evento."
+        },
+        {
+          "title": "Dati",
+          "text": "Modelli del modulo e contratti degli altri moduli."
+        },
+        {
+          "title": "Resource",
+          "text": "JSON con le azioni consentite all'utente."
+        }
+      ],
+      "points": [
+        "**Permessi sulle rotte.** I permessi sono Gate definiti nel modulo Identity, l'unico che conosce i ruoli. Gli altri moduli dichiarano solo quale permesso serve.",
+        "**Controller sottili.** Il controller non contiene regole: riceve la richiesta, chiama l'Action e restituisce la Resource.",
+        "**Tutto o niente.** L'Action lavora in una transazione con la riga bloccata: due richieste contemporanee sullo stesso ordine non possono riuscire entrambe.",
+        "**Il server dichiara le azioni.** La Resource indica quali pulsanti l'utente può usare in quello stato; il front-end li mostra, il back-end li ricontrolla a ogni richiesta."
+      ]
+    },
+    "errors": {
+      "nav": "Errori uniformi",
+      "title": "Un solo formato, codici stabili",
+      "text": [
+        "Qualunque errore, che sia una validazione, un permesso mancante, un ordine inesistente o una regola di dominio violata, arriva al client nella stessa forma: un **codice** stabile che il front-end usa per decidere come reagire, un **messaggio** già tradotto in italiano e dei **dettagli** facoltativi.",
+        "Le regole di dominio sono eccezioni che estendono una classe base comune: ciascuna dichiara il proprio codice e lo stato HTTP (409 per impostazione predefinita). Un unico gestore converte tutto nel formato comune."
+      ],
+      "points": [
+        "**Il front-end non legge i messaggi.** Decide in base al codice: per esempio evidenzia le righe indicate nei dettagli o riporta l'utente all'accesso su `unauthenticated`.",
+        "**Nessuna informazione interna esposta.** Gli errori imprevisti diventano un generico `server_error`; i dettagli tecnici restano nel log."
+      ]
+    },
+    "orders": {
+      "nav": "Parti comuni degli ordini",
+      "title": "Due tipi di ordine, un solo meccanismo",
+      "text": [
+        "Rifornimenti e prelievi hanno stati, righe e regole diverse, ma lo stesso ciclo di vita: una bozza unica per agent, passaggi di stato controllati, storico di chi ha fatto cosa, numerazione progressiva per anno ed eventi. Questa parte comune vive in `app/Core/Orders`; i due moduli forniscono solo ciò che li distingue."
+      ],
+      "points": [
+        "**Stati come enum.** Ogni modulo ha il proprio enum degli stati, che dichiara quali passaggi sono consentiti: un passaggio non previsto risponde `409 invalid_transition`.",
+        "**Eventi dopo il commit.** Gli eventi partono solo se la transazione è andata a buon fine: nessuna notifica per un'operazione annullata.",
+        "**Anche l'HTTP è condiviso.** Elenchi, risorse, righe e motivo del rifiuto usano classi base comuni nel Core.",
+        "**Un terzo tipo di ordine** richiederebbe solo i modelli, l'enum degli stati e le proprie Actions."
+      ]
+    },
+    "i18n": {
+      "nav": "Traduzioni",
+      "title": "Nessun testo nel codice",
+      "text": [
+        "Tutti i testi che le API restituiscono (messaggi di validazione, errori, nomi degli stati, motivi dei movimenti) stanno nella cartella `lang/it`, con un file per modulo: `errors.php`, `orders.php`, `inventory.php`, `replenishment.php`, `fulfillment.php`… Nel codice compaiono solo le chiavi, come `errors.invalid_transition`. Aggiungere una lingua significa aggiungere una cartella."
+      ]
+    },
+    "quality": {
+      "nav": "Qualità",
+      "title": "Controlli automatici",
+      "text": [
+        "Il codice è verificato da più strumenti, che si lanciano con un comando nel container di sviluppo."
+      ],
+      "points": [
+        "**Pest.** Test di funzionalità divisi per modulo come l'applicazione, eseguiti su un database dedicato: flussi completi degli ordini, permessi per ruolo, giacenze, formati delle risposte.",
+        "**Test architetturali.** Regole verificate su tutto il codice: nessuna funzione di debug dimenticata, nessuna funzione deprecata o insicura.",
+        "**Larastan.** Analisi statica dei tipi, compresi i generici delle relazioni Eloquent, prima ancora di eseguire il codice.",
+        "**Pint.** Stile del codice uniforme e verificato in automatico."
+      ]
+    },
+    "docs": "Approfondimenti: struttura del back-end, catalogo degli endpoint, ADR 0002 (monolite modulare), 0007 (macchine a stati), 0015 (convenzioni delle API)."
+  },
+  "data": {
+    "intro": [
+      "Le giacenze sono il cuore di un gestionale di magazzino: un errore qui significa merce che risulta disponibile quando non c'è, o il contrario. Per questo il modello è stato progettato perché le quantità siano **sempre coerenti**, anche con più utenti che lavorano nello stesso momento.",
+      "Le regole sono applicate su tre livelli: il **database** impedisce i valori impossibili, il **servizio delle giacenze** è l'unico punto in cui le quantità cambiano, e ogni variazione lascia un **movimento** che non si modifica più."
+    ],
+    "chips": [
+      "MySQL 8",
+      "Transazioni",
+      "Blocco delle righe",
+      "Colonne calcolate",
+      "Vincoli CHECK",
+      "Movimenti in sola aggiunta"
+    ],
+    "model": {
+      "nav": "Il modello",
+      "title": "Una riga per articolo e posizione",
+      "text": [
+        "Ogni giacenza è una riga che lega un **articolo** a una **posizione**: la sede centrale, oppure un hub insieme all'agent a cui appartiene la merce. Due agent nello stesso hub hanno quindi giacenze separate.",
+        "Per ogni riga si conservano due quantità: la **giacenza** fisica e l'**impegnato**, cioè la merce già promessa a un ordine ma non ancora uscita. Il **disponibile**, che è ciò che si può ancora ordinare, è la loro differenza e lo calcola il database stesso."
+      ],
+      "diagram": {
+        "onHand": "Giacenza",
+        "onHandSub": "merce presente",
+        "reserved": "Impegnato",
+        "reservedSub": "promesso agli ordini",
+        "available": "Disponibile",
+        "availableSub": "giacenza meno impegnato",
+        "headquarters": "Sede centrale",
+        "headquartersSub": "hub e agent vuoti",
+        "hub": "Hub + agent",
+        "hubSub": "una giacenza per agent"
+      },
+      "points": [
+        "**Una sola riga per combinazione.** Un indice univoco su articolo, hub e agent impedisce le giacenze doppie.",
+        "**Disponibile mai disallineato.** È una colonna calcolata dal database, non un valore aggiornato a mano."
+      ]
+    },
+    "constraints": {
+      "nav": "Vincoli nel database",
+      "title": "I valori impossibili non si possono salvare",
+      "text": [
+        "Le regole fondamentali sono scritte anche nello schema del database, come ultima linea di difesa: anche un errore nel codice non potrebbe salvare una giacenza negativa o un impegnato superiore alla merce presente."
+      ],
+      "points": [
+        "**Colonne calcolate.** `available` è sempre giacenza meno impegnato; `warehouse_key` e `agent_key` trasformano i valori vuoti in zero, così l'indice univoco vale anche per la sede.",
+        "**Vincoli CHECK.** La giacenza non scende mai sotto zero e l'impegnato resta tra zero e la giacenza.",
+        "**Chiavi esterne restrittive.** Un articolo, un hub o un utente con giacenze non si può cancellare: si disattiva.",
+        "**Decimali esatti.** Le quantità sono decimali con tre cifre, per gestire anche chili e litri."
+      ]
+    },
+    "movements": {
+      "nav": "Movimenti",
+      "title": "Ogni variazione lascia una traccia",
+      "text": [
+        "Le giacenze non si modificano mai senza registrare un **movimento**: tipo, quantità variate, giacenza risultante, ordine di riferimento, utente e data. I movimenti sono **in sola aggiunta**: non si correggono né si cancellano, e insieme ricostruiscono la storia di ogni giacenza.",
+        "Ogni tipo di movimento ha un effetto preciso su giacenza e impegnato."
+      ],
+      "headers": {
+        "type": "Tipo",
+        "when": "Quando",
+        "onHand": "Giacenza",
+        "reserved": "Impegnato"
+      },
+      "rows": [
+        {
+          "type": "initial_load",
+          "when": "Carico iniziale dei dati",
+          "onHand": "aumenta",
+          "reserved": "—"
+        },
+        {
+          "type": "adjustment",
+          "when": "Rettifica della sede dopo un conteggio, con causale",
+          "onHand": "diventa il contato",
+          "reserved": "—"
+        },
+        {
+          "type": "replenishment_reserved",
+          "when": "La sede accetta un rifornimento",
+          "onHand": "—",
+          "reserved": "aumenta in sede"
+        },
+        {
+          "type": "replenishment_shipped",
+          "when": "La sede spedisce il rifornimento",
+          "onHand": "diminuisce in sede",
+          "reserved": "diminuisce in sede"
+        },
+        {
+          "type": "replenishment_received",
+          "when": "L'operator riceve la merce nell'hub",
+          "onHand": "aumenta per l'agent",
+          "reserved": "—"
+        },
+        {
+          "type": "picking_reserved",
+          "when": "L'agent invia un prelievo",
+          "onHand": "—",
+          "reserved": "aumenta per l'agent"
+        },
+        {
+          "type": "picking_released",
+          "when": "L'operator rifiuta il prelievo",
+          "onHand": "—",
+          "reserved": "diminuisce per l'agent"
+        },
+        {
+          "type": "picking_shipped",
+          "when": "L'operator spedisce al cliente",
+          "onHand": "diminuisce per l'agent",
+          "reserved": "diminuisce per l'agent"
+        }
+      ]
+    },
+    "concurrency": {
+      "nav": "Concorrenza",
+      "title": "Più utenti, nessuna giacenza sbagliata",
+      "text": [
+        "Due operazioni contemporanee sulla stessa merce, per esempio due ordini accettati nello stesso istante, potrebbero leggere lo stesso disponibile e impegnarlo due volte. Per evitarlo, tutte le variazioni passano da un unico metodo del servizio delle giacenze.",
+        "Il metodo apre una transazione, **blocca le righe** interessate, verifica la quantità e solo allora applica la variazione e registra il movimento. Le altre operazioni sulle stesse righe attendono il loro turno."
+      ],
+      "points": [
+        "**Righe bloccate in ordine di id.** Due operazioni che toccano gli stessi articoli li bloccano sempre nella stessa sequenza, così non possono attendersi a vicenda all'infinito (deadlock).",
+        "**Verifica dopo il blocco.** Il disponibile viene controllato solo quando nessun altro può modificarlo; se non basta, l'operazione si annulla per intero con l'elenco degli articoli mancanti.",
+        "**Righe create al bisogno.** La prima ricezione in un hub crea la giacenza dell'agent in modo sicuro anche in caso di richieste simultanee.",
+        "**Un solo punto di modifica.** Gli altri moduli usano il contratto `StockLedger`: non esiste un altro modo per cambiare una giacenza."
+      ]
+    },
+    "quantities": {
+      "nav": "Quantità esatte",
+      "title": "Nessun errore di arrotondamento",
+      "text": [
+        "I numeri decimali dei linguaggi di programmazione non rappresentano esattamente valori come 0,1: sommando e sottraendo si accumulano piccoli errori. Per le giacenze non è accettabile.",
+        "Le quantità viaggiano quindi come testo e i calcoli si fanno in **millesimi interi**: 2,5 kg diventano 2500, si somma e si sottrae senza perdita, e il risultato si riconverte. Una regola di validazione dedicata controlla inoltre che ogni quantità rispetti i decimali dell'unità di misura dell'articolo: i pezzi sono interi, i chili ammettono decimali."
+      ]
+    },
+    "docs": "Approfondimenti: modello dei dati, ADR 0003 (MySQL) e 0006 (modello delle giacenze)."
+  },
+  "orders": {
+    "intro": [
+      "Gli ordini sono il modo in cui la merce si muove. Ogni ordine attraversa una sequenza di **stati** ben definita, e ogni passaggio è un'operazione con regole precise: chi può farlo, in quale stato, con quali effetti sulle giacenze.",
+      "Rifornimenti e prelievi condividono lo stesso meccanismo (bozza, invio, storico, numerazione, eventi), mentre stati, permessi e limiti sono propri di ciascun tipo."
+    ],
+    "chips": ["Macchine a stati", "Actions", "Storico dei passaggi", "Eventi", "Limiti ordinabili"],
+    "lifecycle": {
+      "nav": "Ciclo di vita",
+      "title": "Gli stati e i passaggi consentiti",
+      "text": [
+        "Gli stati di ciascun tipo di ordine sono un enum che dichiara i passaggi ammessi. Un passaggio non previsto, per esempio spedire un ordine non ancora accettato, viene rifiutato dal back-end con un errore esplicito. Sotto ogni passaggio, chi lo esegue."
+      ],
+      "replenishment": "Ordine di rifornimento",
+      "picking": "Ordine di prelievo",
+      "actors": {
+        "agent": "agent",
+        "admin": "admin",
+        "operator": "operator"
+      }
+    },
+    "stock": {
+      "nav": "Effetti sulle giacenze",
+      "title": "Cosa succede alla merce a ogni passaggio",
+      "text": [
+        "Gli effetti sulle giacenze avvengono nella stessa transazione del cambio di stato: o riescono entrambi, o nessuno dei due. La merce viene prima **impegnata**, così nessun altro ordine può usarla, e solo alla spedizione esce dalla giacenza."
+      ],
+      "headers": {
+        "transition": "Passaggio",
+        "effect": "Effetto sulle giacenze"
+      },
+      "rows": [
+        {
+          "transition": "Rifornimento inviato",
+          "effect": "Nessuno: la sede deve ancora decidere."
+        },
+        {
+          "transition": "Rifornimento accettato",
+          "effect": "La merce viene impegnata in sede, se disponibile."
+        },
+        {
+          "transition": "Rifornimento spedito",
+          "effect": "Esce dalla giacenza della sede."
+        },
+        {
+          "transition": "Rifornimento ricevuto",
+          "effect": "Entra nella giacenza dell'agent nell'hub."
+        },
+        {
+          "transition": "Prelievo inviato",
+          "effect": "La merce viene impegnata nella giacenza dell'agent."
+        },
+        {
+          "transition": "Prelievo rifiutato",
+          "effect": "L'impegno viene rilasciato e la merce torna disponibile."
+        },
+        {
+          "transition": "Prelievo spedito",
+          "effect": "Esce dalla giacenza dell'agent verso il cliente."
+        }
+      ]
+    },
+    "rules": {
+      "nav": "Regole",
+      "title": "Le regole applicate dal back-end",
+      "text": [
+        "Le regole di dominio vivono nelle Actions, una per ogni passaggio di stato. Il front-end le conosce solo attraverso le azioni che il server dichiara consentite e gli errori che restituisce."
+      ],
+      "points": [
+        "**Una sola bozza per agent.** Ogni agent ha al massimo una bozza per tipo di ordine, che può modificare liberamente prima dell'invio.",
+        "**Limiti ordinabili.** Un rifornimento non può superare la giacenza massima assegnata all'agent per l'articolo, né il disponibile della sede; un prelievo non può superare il disponibile dell'agent.",
+        "**Numerazione all'invio.** Il numero leggibile, come RIF-2026-00001 o PRE-2026-00001, viene assegnato con un progressivo per anno solo quando la bozza viene inviata.",
+        "**Storico completo.** Ogni passaggio registra stato di partenza, stato di arrivo, utente, data ed eventuale nota, come il motivo di un rifiuto.",
+        "**Dati di spedizione fissati.** All'invio di un prelievo l'indirizzo del cliente viene copiato nell'ordine: una modifica successiva all'anagrafica non cambia gli ordini già inviati.",
+        "**Visibilità per ruolo.** L'agent vede solo i propri ordini, l'operator quelli del proprio hub, l'admin tutti."
+      ]
+    },
+    "events": {
+      "nav": "Eventi e notifiche",
+      "title": "Dagli eventi alle notifiche",
+      "text": [
+        "Ogni passaggio di stato emette un **evento di dominio**, inviato solo dopo che la transazione è stata salvata. Nella demo le notifiche dell'interfaccia sono ricavate dallo stato degli ordini; il flusso di produzione è già progettato e documentato, ed è questo:"
+      ],
+      "steps": [
+        {
+          "title": "Action",
+          "text": "Cambia lo stato e registra lo storico nella transazione."
+        },
+        {
+          "title": "Evento",
+          "text": "Viene emesso solo dopo il salvataggio, per esempio rifornimento spedito."
+        },
+        {
+          "title": "Ascoltatori",
+          "text": "Ogni modulo interessato reagisce in modo indipendente."
+        },
+        {
+          "title": "Coda",
+          "text": "Il lavoro lento, come le email, viene eseguito in background su Redis."
+        },
+        {
+          "title": "Notifica",
+          "text": "In app e via email, alle persone coinvolte."
+        },
+        {
+          "title": "Attività pianificate",
+          "text": "Controlli periodici, come i rifornimenti spediti e non ancora ricevuti."
+        }
+      ],
+      "points": [
+        "**Moduli disaccoppiati.** Chi emette l'evento non sa chi lo ascolta: aggiungere una notifica non richiede di modificare l'Action.",
+        "**Nessun effetto per operazioni annullate.** Un evento emesso dopo il commit non può riferirsi a dati poi annullati."
+      ]
+    },
+    "docs": "Approfondimenti: requisiti funzionali, ADR 0007 (macchine a stati degli ordini) e 0008 (eventi e code)."
+  },
+  "security": {
+    "intro": [
+      "Un gestionale custodisce dati aziendali e operazioni con effetti reali sulle giacenze. La sicurezza è stata quindi considerata fin dalla progettazione, su più livelli: **sessione**, **accesso**, **permessi** e **protezione dei dati**.",
+      "Il principio di fondo è che il back-end non si fida mai del client: ogni richiesta viene autenticata, autorizzata e validata, qualunque cosa mostri l'interfaccia."
+    ],
+    "chips": [
+      "Sanctum",
+      "Refresh token",
+      "Cookie httpOnly",
+      "Gate per ruolo",
+      "Rate limiting",
+      "SHA-256",
+      "bcrypt"
+    ],
+    "session": {
+      "nav": "La sessione",
+      "title": "Token brevi, sessione rinnovata",
+      "text": [
+        "La sessione usa due token con ruoli diversi. L'**access token** autorizza le chiamate, dura pochi minuti e resta solo nella memoria della pagina. Il **refresh token** serve solo a ottenere un nuovo access token, dura più a lungo ed è custodito in un cookie che JavaScript non può leggere."
+      ],
+      "steps": [
+        {
+          "title": "Accesso",
+          "text": "Email e password verificate; il server restituisce l'access token e imposta il cookie del refresh token."
+        },
+        {
+          "title": "Uso",
+          "text": "Ogni chiamata invia l'access token nell'intestazione della richiesta."
+        },
+        {
+          "title": "Rinnovo",
+          "text": "Prima della scadenza, o su un 401, il cookie viene scambiato con una nuova coppia di token."
+        },
+        {
+          "title": "Ricaricamento",
+          "text": "La memoria si svuota: la sessione si ripristina dal cookie, se ancora valido."
+        },
+        {
+          "title": "Uscita",
+          "text": "Access token e refresh token vengono revocati sul server."
+        }
+      ],
+      "points": [
+        "**Access token mai salvato nel browser.** Non sta nel localStorage: uno script malevolo iniettato nella pagina non lo troverebbe dopo un ricaricamento.",
+        "**Cookie protetto.** Il refresh token viaggia in un cookie httpOnly, Secure, SameSite Strict e limitato agli indirizzi di autenticazione.",
+        "**Durate configurabili.** Durata dei token, tentativi di accesso e tempo di blocco si modificano dalle impostazioni, entro limiti prestabiliti.",
+        "**Un solo rinnovo alla volta.** Anche con molte chiamate contemporanee, il front-end esegue un'unica richiesta di rinnovo."
+      ]
+    },
+    "rotation": {
+      "nav": "Rotazione",
+      "title": "Rotazione e rilevamento del riuso",
+      "text": [
+        "A ogni rinnovo il refresh token usato viene revocato e sostituito da uno nuovo della stessa **famiglia**. Un token rubato e riusato si riconosce subito: risulta già revocato. In quel caso l'intera famiglia viene revocata e sia il legittimo proprietario sia l'eventuale attaccante devono accedere di nuovo."
+      ],
+      "points": [
+        "**Mai salvato in chiaro.** A database c'è solo l'impronta SHA-256 del token: chi leggesse la tabella non potrebbe usarli.",
+        "**Revoca che resta.** L'errore viene sollevato dopo il salvataggio, così la revoca della famiglia non viene annullata dal rollback.",
+        "**Utente disattivato.** Al primo rinnovo dopo la disattivazione la sessione termina.",
+        "**Token casuali e lunghi.** 64 caratteri generati con un generatore crittograficamente sicuro."
+      ]
+    },
+    "login": {
+      "nav": "Protezione dell'accesso",
+      "title": "Accesso protetto",
+      "text": [
+        "La pagina di accesso è il punto più esposto dell'applicazione, ed è protetta contro i tentativi ripetuti e le password deboli o condivise."
+      ],
+      "points": [
+        "**Tentativi limitati.** Dopo un numero configurabile di errori l'accesso viene bloccato per un tempo configurabile.",
+        "**Password con hash bcrypt.** Le password non sono mai salvate né restituite; non si possono leggere nemmeno a database.",
+        "**Password temporanea obbligatoria da cambiare.** Un utente creato o reimpostato dall'amministratore deve scegliere una nuova password prima di usare l'applicazione, e il back-end blocca ogni altra richiesta.",
+        "**Chiusura di tutte le sessioni.** Disattivare un utente o reimpostarne la password revoca tutte le sue sessioni aperte."
+      ]
+    },
+    "authorization": {
+      "nav": "Permessi",
+      "title": "Permessi per ruolo, verificati a ogni richiesta",
+      "text": [
+        "I permessi sono **Gate** di Laravel definiti nel modulo Identity, l'unico che conosce i ruoli. Gli altri moduli dichiarano sulle rotte quale permesso serve, senza sapere quali ruoli lo possiedono. Oltre al permesso conta la **visibilità**: un agent può aprire un ordine solo se è suo."
+      ],
+      "headers": {
+        "permission": "Permesso",
+        "roles": "Ruoli",
+        "meaning": "Consente di"
+      },
+      "rows": [
+        {
+          "permission": "manage-settings",
+          "roles": "Super admin",
+          "meaning": "Modificare i parametri di sistema."
+        },
+        {
+          "permission": "manage-catalog",
+          "roles": "Admin",
+          "meaning": "Gestire articoli, categorie, unità di misura e assegnazioni."
+        },
+        {
+          "permission": "manage-stock",
+          "roles": "Admin",
+          "meaning": "Rettificare le giacenze della sede."
+        },
+        {
+          "permission": "create-replenishment",
+          "roles": "Agent",
+          "meaning": "Preparare e inviare ordini di rifornimento."
+        },
+        {
+          "permission": "manage-replenishment",
+          "roles": "Admin",
+          "meaning": "Accettare, rifiutare e spedire i rifornimenti."
+        },
+        {
+          "permission": "receive-replenishment",
+          "roles": "Operator",
+          "meaning": "Ricevere la merce nel proprio hub."
+        },
+        {
+          "permission": "create-picking",
+          "roles": "Agent",
+          "meaning": "Preparare e inviare ordini di prelievo."
+        },
+        {
+          "permission": "process-picking",
+          "roles": "Operator",
+          "meaning": "Lavorare e spedire i prelievi del proprio hub."
+        }
+      ],
+      "points": [
+        "**Ciò che non si vede non esiste.** Un ordine non visibile all'utente risponde 404, non 403: non si rivela nemmeno che esiste.",
+        "**Interfaccia coerente.** Menu, pagine e pulsanti seguono il ruolo, ma sono solo una comodità: il controllo vero è sul server."
+      ]
+    },
+    "protection": {
+      "nav": "Protezione dei dati",
+      "title": "Altre misure",
+      "text": ["Alcune scelte meno visibili completano il quadro."],
+      "points": [
+        "**Validazione di ogni input.** Ogni richiesta passa da una Form Request; i filtri degli elenchi accettano solo i parametri dichiarati.",
+        "**Ricerche sicure.** I caratteri speciali digitati in una ricerca sono trattati come testo, e le query usano sempre parametri.",
+        "**Nessun segreto nel codice.** Credenziali e chiavi stanno solo nel file di ambiente, escluso dal repository.",
+        "**Nessun HTML da fonti esterne.** L'interfaccia mostra i dati come testo, senza inserire HTML ricevuto dal server.",
+        "**Errori senza dettagli interni.** In produzione un errore imprevisto restituisce solo un codice generico.",
+        "**Controlli automatici sul codice.** I test architetturali vietano funzioni insicure come l'esecuzione di comandi o la valutazione di codice."
+      ]
+    },
+    "docs": "Approfondimenti: ADR 0004 (access token e refresh token), 0005 (autorizzazione per ruoli) e 0012 (impostazioni parametrizzate)."
+  },
+  "quality": {
+    "intro": [
+      "Un progetto si giudica anche da come viene mantenuto. MyERP è sviluppato a **passi incrementali**, ciascuno con una versione, i propri test, la documentazione aggiornata e un registro delle modifiche.",
+      "Le decisioni importanti sono scritte in **ADR** (Architecture Decision Record), così chi arriva sul progetto trova non solo cosa è stato fatto, ma anche perché e con quali alternative."
+    ],
+    "chips": [
+      "Pest",
+      "Larastan",
+      "Pint",
+      "Vitest",
+      "vue-tsc",
+      "ESLint",
+      "Docker Compose",
+      "Conventional Commits",
+      "ADR"
+    ],
+    "checks": {
+      "nav": "Controlli",
+      "title": "I controlli prima di ogni rilascio",
+      "text": [
+        "Prima di ogni versione vengono eseguiti i controlli di entrambe le parti. Una versione si chiude solo con tutti i controlli superati."
+      ],
+      "headers": {
+        "part": "Parte",
+        "tool": "Strumento",
+        "checks": "Cosa verifica"
+      },
+      "rows": [
+        {
+          "part": "API",
+          "tool": "Pest",
+          "checks": "Test di funzionalità e unitari per modulo, su un database di test dedicato."
+        },
+        {
+          "part": "API",
+          "tool": "Test architetturali",
+          "checks": "Nessuna funzione di debug, deprecata o insicura nel codice."
+        },
+        {
+          "part": "API",
+          "tool": "Larastan",
+          "checks": "Analisi statica dei tipi su tutta l'applicazione."
+        },
+        {
+          "part": "API",
+          "tool": "Pint",
+          "checks": "Stile del codice secondo le convenzioni di Laravel."
+        },
+        {
+          "part": "Web",
+          "tool": "vue-tsc",
+          "checks": "Tipi di tutto il progetto, template compresi."
+        },
+        {
+          "part": "Web",
+          "tool": "ESLint e Oxlint",
+          "checks": "Regole di Vue e TypeScript."
+        },
+        {
+          "part": "Web",
+          "tool": "Vitest",
+          "checks": "Test unitari della logica più delicata."
+        },
+        {
+          "part": "Web",
+          "tool": "Vite",
+          "checks": "Compilazione di produzione."
+        }
+      ]
+    },
+    "environment": {
+      "nav": "Ambiente di sviluppo",
+      "title": "Un comando per avviare tutto",
+      "text": [
+        "L'ambiente di sviluppo è descritto in un file Docker Compose: chiunque apra il progetto ottiene gli stessi servizi, con le stesse versioni, senza installare nulla oltre a Docker. Le porte e le credenziali si configurano nel file di ambiente."
+      ],
+      "headers": {
+        "service": "Servizio",
+        "role": "Ruolo"
+      },
+      "rows": [
+        {
+          "service": "php",
+          "role": "PHP 8.4 FPM con OPcache, esegue le API."
+        },
+        {
+          "service": "nginx",
+          "role": "Server web davanti alle API."
+        },
+        {
+          "service": "mysql",
+          "role": "MySQL 8.4, con un database separato per i test."
+        },
+        {
+          "service": "redis",
+          "role": "Cache e code."
+        },
+        {
+          "service": "mailpit",
+          "role": "Server di posta di prova, con interfaccia web per leggere le email inviate."
+        },
+        {
+          "service": "node",
+          "role": "Node 24 con il server di sviluppo di Vite e il ricaricamento immediato."
+        }
+      ]
+    },
+    "documentation": {
+      "nav": "Documentazione",
+      "title": "Decisioni scritte e motivate",
+      "text": [
+        "Ogni ADR descrive il contesto, la decisione, le alternative considerate e le conseguenze. Insieme raccontano come il progetto ha preso forma."
+      ],
+      "headers": {
+        "number": "ADR",
+        "topic": "Decisione"
+      },
+      "rows": [
+        {
+          "number": "0001",
+          "topic": "Monorepo con API e front-end separati"
+        },
+        {
+          "number": "0002",
+          "topic": "Monolite modulare"
+        },
+        {
+          "number": "0003",
+          "topic": "Database MySQL"
+        },
+        {
+          "number": "0004",
+          "topic": "Autenticazione con access token e refresh token"
+        },
+        {
+          "number": "0005",
+          "topic": "Autorizzazione per ruoli"
+        },
+        {
+          "number": "0006",
+          "topic": "Modello delle giacenze"
+        },
+        {
+          "number": "0007",
+          "topic": "Macchine a stati degli ordini"
+        },
+        {
+          "number": "0008",
+          "topic": "Eventi, code e outbox"
+        },
+        {
+          "number": "0009",
+          "topic": "Convenzioni del codice e traduzioni"
+        },
+        {
+          "number": "0010",
+          "topic": "Strategia dei test"
+        },
+        {
+          "number": "0011",
+          "topic": "Esclusioni della versione demo"
+        },
+        {
+          "number": "0012",
+          "topic": "Impostazioni parametrizzate"
+        },
+        {
+          "number": "0013",
+          "topic": "Rilascio su hosting condiviso"
+        },
+        {
+          "number": "0014",
+          "topic": "Libreria di componenti PrimeVue"
+        },
+        {
+          "number": "0015",
+          "topic": "Convenzioni delle API"
+        },
+        {
+          "number": "0016",
+          "topic": "Rilascio con branch separati"
+        },
+        {
+          "number": "0017",
+          "topic": "Tema dell'interfaccia con PrimeVue 4"
+        }
+      ]
+    },
+    "versions": {
+      "nav": "Versioni",
+      "title": "Versioni, commit e registro delle modifiche",
+      "text": [
+        "API e front-end hanno versioni indipendenti, perché spesso si aggiorna una sola delle due parti. Il numero segue il passo della roadmap: la seconda cifra è il passo, la terza le correzioni."
+      ],
+      "points": [
+        "**Commit separati per parte.** Ogni commit riguarda le API o il front-end, con messaggi secondo Conventional Commits e l'ambito della parte modificata.",
+        "**Registro delle modifiche.** Ogni versione ha la sua voce nel CHANGELOG, con novità, correzioni e note per l'aggiornamento.",
+        "**Documentazione allineata.** A ogni versione si aggiornano roadmap, struttura e catalogo degli endpoint, nello stesso repository del codice.",
+        "**Compatibilità tra le parti.** Entro la versione 1 delle API le modifiche sono solo aggiunte, così un front-end più vecchio continua a funzionare."
+      ]
+    },
+    "release": {
+      "nav": "Rilascio",
+      "title": "Dal codice al server",
+      "text": [
+        "La demo è pensata per un hosting condiviso con accesso SSH. Il branch principale contiene solo sorgenti; per ogni parte esiste un branch di rilascio con i soli file pronti per la produzione, così il server scarica solo ciò che deve eseguire."
+      ],
+      "steps": [
+        {
+          "title": "Controlli",
+          "text": "Test, analisi e stile di entrambe le parti."
+        },
+        {
+          "title": "Build",
+          "text": "Compilazione del front-end e dipendenze di produzione delle API."
+        },
+        {
+          "title": "Branch di rilascio",
+          "text": "Commit e tag della versione nel branch della parte rilasciata."
+        },
+        {
+          "title": "Server",
+          "text": "Aggiornamento del clone, migrazioni e cache di configurazione e rotte."
+        },
+        {
+          "title": "Ripristino",
+          "text": "In caso di problemi si torna al tag precedente."
+        }
+      ],
+      "points": [
+        "**Rilasci indipendenti.** Una correzione del front-end non richiede di toccare le API, e viceversa.",
+        "**Integrazione continua.** Per la demo i controlli si eseguono in locale; la stessa sequenza è pronta per essere spostata su un servizio di integrazione continua."
+      ]
+    },
+    "docs": "Approfondimenti: roadmap, CHANGELOG, ADR 0010 (strategia dei test), 0013 e 0016 (rilascio)."
+  }
+}

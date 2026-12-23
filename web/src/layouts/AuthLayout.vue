@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
-
+import LayoutFooter from '@/shared/components/LayoutFooter.vue'
 import ThemeControls from '@/shared/components/ThemeControls.vue'
-import { APP_VERSION } from '@/app/version'
 
-/** Layout delle pagine pubbliche (login): contenuto centrato, controlli del tema in alto. */
-const { t } = useI18n()
+/** Layout delle pagine di accesso (login, cambio password): contenuto centrato, controlli del tema in alto. */
 </script>
 
 <template>
@@ -16,9 +13,7 @@ const { t } = useI18n()
     <main class="content">
       <slot />
     </main>
-    <footer class="footer">
-      {{ t('common.footer') }} · {{ t('common.version', { version: APP_VERSION }) }}
-    </footer>
+    <LayoutFooter />
   </div>
 </template>
 
@@ -40,13 +35,6 @@ const { t } = useI18n()
     align-items: center;
     justify-content: center;
     padding: 1rem;
-  }
-
-  .footer {
-    padding: 1.5rem;
-    text-align: center;
-    font-size: 0.8125rem;
-    color: var(--p-text-muted-color);
   }
 }
 </style>
