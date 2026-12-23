@@ -2,36 +2,32 @@
 
 namespace App\Modules\Replenishment\Models;
 
+use App\Core\Orders\Models\OrderDocument;
+use App\Core\Orders\OrderStatus;
 use App\Modules\Replenishment\Enums\ReplenishmentStatus;
+use App\Modules\Replenishment\Events\ReplenishmentOrderAccepted;
+use App\Modules\Replenishment\Events\ReplenishmentOrderReceived;
+use App\Modules\Replenishment\Events\ReplenishmentOrderRejected;
+use App\Modules\Replenishment\Events\ReplenishmentOrderShipped;
+use App\Modules\Replenishment\Events\ReplenishmentOrderSubmitted;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
- * Ordine di rifornimento di un agent alla sede centrale.
+ * Ordine di rifornimento di un agent alla sede centrale (colonne comuni in OrderDocument).
  *
- * Lo stato cambia solo tramite le Actions del modulo (OrderWorkflow), che verificano il
- * passaggio, registrano lo storico ed emettono l'evento di dominio: mai con update diretti.
+ * Lo stato cambia solo tramite le Actions del modulo, che usano OrderWorkflow del Core:
+ * verifica del passaggio, storico ed evento di dominio. Mai con update diretti.
  *
- * @property int $id
- * @property int|null $year
- * @property int|null $sequence
- * @property string|null $number
- * @property int $agent_id
- * @property int $warehouse_id
  * @property ReplenishmentStatus $status
- * @property string|null $notes
- * @property string|null $rejection_reason
  * @property Carbon|null $submitted_at
  * @property Carbon|null $accepted_at
  * @property Carbon|null $rejected_at
  * @property Carbon|null $shipped_at
  * @property Carbon|null $received_at
  * @property int|null $lines_count
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
  * @property-read Collection<int, ReplenishmentOrderLine> $lines
  * @property-read Collection<int, ReplenishmentStatusChange> $statusChanges
  */
@@ -39,11 +35,8 @@ use Illuminate\Support\Carbon;
     'year', 'sequence', 'number', 'agent_id', 'warehouse_id', 'status', 'notes', 'rejection_reason',
     'submitted_at', 'accepted_at', 'rejected_at', 'shipped_at', 'received_at',
 ])]
-class ReplenishmentOrder extends Model
+class ReplenishmentOrder extends OrderDocument
 {
-    /** Tipo di riferimento usato nei movimenti di magazzino causati dall'ordine. */
-    public const REFERENCE_TYPE = 'replenishment_order';
-
     /**
      * @return array<string, string>
      */
@@ -59,9 +52,34 @@ class ReplenishmentOrder extends Model
         ];
     }
 
+    public static function numberPrefix(): string
+    {
+        return 'RIF';
+    }
+
+    public static function draftStatus(): OrderStatus
+    {
+        return ReplenishmentStatus::Draft;
+    }
+
+    public static function referenceType(): string
+    {
+        return 'replenishment_order';
+    }
+
+    public function domainEvent(OrderStatus $to, ?int $userId): ?object
+    {
+        return match ($to) {
+            ReplenishmentStatus::Submitted => new ReplenishmentOrderSubmitted($this->id, $userId),
+            ReplenishmentStatus::Accepted => new ReplenishmentOrderAccepted($this->id, $userId),
+            ReplenishmentStatus::Rejected => new ReplenishmentOrderRejected($this->id, $userId),
+            ReplenishmentStatus::Shipped => new ReplenishmentOrderShipped($this->id, $userId),
+            ReplenishmentStatus::Received => new ReplenishmentOrderReceived($this->id, $userId),
+            default => null,
+        };
+    }
+
     /**
-     * Righe dell'ordine, in ordine di inserimento.
-     *
      * @return HasMany<ReplenishmentOrderLine, $this>
      */
     public function lines(): HasMany
@@ -70,22 +88,10 @@ class ReplenishmentOrder extends Model
     }
 
     /**
-     * Storico dei cambi di stato, dal più vecchio.
-     *
      * @return HasMany<ReplenishmentStatusChange, $this>
      */
     public function statusChanges(): HasMany
     {
         return $this->hasMany(ReplenishmentStatusChange::class, 'order_id')->orderBy('id');
-    }
-
-    /**
-     * Quantità delle righe per id dell'articolo (per le operazioni di magazzino).
-     *
-     * @return array<int, string>
-     */
-    public function quantities(): array
-    {
-        return $this->lines->mapWithKeys(fn (ReplenishmentOrderLine $line) => [$line->article_id => $line->quantity])->all();
     }
 }

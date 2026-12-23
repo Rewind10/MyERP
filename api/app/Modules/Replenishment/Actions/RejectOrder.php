@@ -2,9 +2,9 @@
 
 namespace App\Modules\Replenishment\Actions;
 
+use App\Core\Orders\OrderWorkflow;
 use App\Modules\Replenishment\Enums\ReplenishmentStatus;
 use App\Modules\Replenishment\Models\ReplenishmentOrder;
-use App\Modules\Replenishment\Services\OrderWorkflow;
 use Illuminate\Support\Facades\DB;
 
 /**

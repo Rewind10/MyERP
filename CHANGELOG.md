@@ -9,6 +9,26 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [API 0.6.0] – 2026-12-23
+
+### Aggiunto
+- Ordini di prelievo (modulo Fulfillment): bozza dell'agent per un suo cliente attivo, con righe
+  e note (una sola per agent); invio con numero `PRE-<anno>-<progressivo>`, indirizzo di
+  spedizione copiato dal cliente e merce impegnata nella giacenza dell'agent; lavorazione
+  dell'operator dell'hub (avvio della preparazione, preparato, spedizione completa) e rifiuto
+  finché l'ordine è inviato, con la merce che torna disponibile.
+- Limite: ogni riga non può superare il disponibile dell'agent; si possono prelevare anche
+  articoli non più assegnati.
+- Movimenti di magazzino per impegno, rilascio e uscita dei prelievi, con il riferimento all'ordine.
+- Contratto `CustomerDirectory` del modulo Customers.
+- Ordini di prelievo di esempio in tutti gli stati.
+
+### Modificato
+- Parti comuni agli ordini estratte in `Core\Orders` (stato, flusso con storico ed eventi,
+  numerazione, bozza unica, risorse ed elenchi); gli ordini di rifornimento le usano senza
+  cambiare comportamento.
+- Le operazioni di magazzino degli ordini condividono un'unica procedura (`StockService`).
+
 ## [web 0.5.0] – 2026-12-23
 
 ### Aggiunto

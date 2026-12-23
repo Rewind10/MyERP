@@ -2,11 +2,11 @@
 
 namespace App\Modules\Replenishment\Database\Seeders;
 
+use App\Core\Orders\OrderDrafts;
 use App\Core\Support\Quantity;
 use App\Modules\Catalog\Contracts\ArticleDirectory;
 use App\Modules\Identity\Contracts\UserDirectory;
 use App\Modules\Replenishment\Actions\AcceptOrder;
-use App\Modules\Replenishment\Actions\CreateDraft;
 use App\Modules\Replenishment\Actions\ReceiveOrder;
 use App\Modules\Replenishment\Actions\RejectOrder;
 use App\Modules\Replenishment\Actions\ShipOrder;
@@ -53,7 +53,7 @@ class ReplenishmentSeeder extends Seeder
 
         foreach ($agents as $index => $agent) {
             $stage = self::STAGES[$index % count(self::STAGES)];
-            $order = app(CreateDraft::class)->execute($agent->id, null);
+            $order = app(OrderDrafts::class)->create(ReplenishmentOrder::class, $agent->id, []);
 
             // Fino a tre articoli a caso tra quelli assegnati all'agent.
             $assigned = array_keys($articles->assignedTo($agent->id));

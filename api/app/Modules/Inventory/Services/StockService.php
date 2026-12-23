@@ -87,26 +87,7 @@ class StockService implements StockLedger
      */
     public function reserveAtHeadquarters(array $quantities, string $referenceType, int $referenceId, ?int $userId): void
     {
-        DB::transaction(function () use ($quantities, $referenceType, $referenceId, $userId) {
-            $levels = $this->lockLevels(array_keys($quantities), null, null);
-
-            $short = array_keys(array_filter(
-                $quantities,
-                fn (string $quantity, int $articleId) => Quantity::toThousandths($levels[$articleId]->available) < Quantity::toThousandths($quantity),
-                ARRAY_FILTER_USE_BOTH,
-            ));
-            if ($short !== []) {
-                throw new InsufficientStockException($short);
-            }
-
-            foreach ($quantities as $articleId => $quantity) {
-                $this->record($levels[$articleId], 0, Quantity::toThousandths($quantity), StockMovementType::ReplenishmentReserved, [
-                    'reference_type' => $referenceType,
-                    'reference_id' => $referenceId,
-                    'user_id' => $userId,
-                ]);
-            }
-        });
+        $this->move(null, null, $quantities, 'available', 0, 1, StockMovementType::ReplenishmentReserved, $referenceType, $referenceId, $userId);
     }
 
     /**
@@ -114,27 +95,7 @@ class StockService implements StockLedger
      */
     public function shipFromHeadquarters(array $quantities, string $referenceType, int $referenceId, ?int $userId): void
     {
-        DB::transaction(function () use ($quantities, $referenceType, $referenceId, $userId) {
-            $levels = $this->lockLevels(array_keys($quantities), null, null);
-
-            $short = array_keys(array_filter(
-                $quantities,
-                fn (string $quantity, int $articleId) => Quantity::toThousandths($levels[$articleId]->reserved) < Quantity::toThousandths($quantity),
-                ARRAY_FILTER_USE_BOTH,
-            ));
-            if ($short !== []) {
-                throw new InsufficientStockException($short);
-            }
-
-            foreach ($quantities as $articleId => $quantity) {
-                $change = Quantity::toThousandths($quantity);
-                $this->record($levels[$articleId], -$change, -$change, StockMovementType::ReplenishmentShipped, [
-                    'reference_type' => $referenceType,
-                    'reference_id' => $referenceId,
-                    'user_id' => $userId,
-                ]);
-            }
-        });
+        $this->move(null, null, $quantities, 'reserved', -1, -1, StockMovementType::ReplenishmentShipped, $referenceType, $referenceId, $userId);
     }
 
     /**
@@ -142,11 +103,75 @@ class StockService implements StockLedger
      */
     public function receiveAtHub(int $warehouseId, int $agentId, array $quantities, string $referenceType, int $referenceId, ?int $userId): void
     {
-        DB::transaction(function () use ($warehouseId, $agentId, $quantities, $referenceType, $referenceId, $userId) {
+        $this->move($warehouseId, $agentId, $quantities, null, 1, 0, StockMovementType::ReplenishmentReceived, $referenceType, $referenceId, $userId);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function reserveAtHub(int $warehouseId, int $agentId, array $quantities, string $referenceType, int $referenceId, ?int $userId): void
+    {
+        $this->move($warehouseId, $agentId, $quantities, 'available', 0, 1, StockMovementType::PickingReserved, $referenceType, $referenceId, $userId);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function releaseAtHub(int $warehouseId, int $agentId, array $quantities, string $referenceType, int $referenceId, ?int $userId): void
+    {
+        $this->move($warehouseId, $agentId, $quantities, 'reserved', 0, -1, StockMovementType::PickingReleased, $referenceType, $referenceId, $userId);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function shipFromHub(int $warehouseId, int $agentId, array $quantities, string $referenceType, int $referenceId, ?int $userId): void
+    {
+        $this->move($warehouseId, $agentId, $quantities, 'reserved', -1, -1, StockMovementType::PickingShipped, $referenceType, $referenceId, $userId);
+    }
+
+    /**
+     * Operazione comune a ordini di rifornimento e di prelievo: blocca le righe
+     * dell'ubicazione (sede se hub e agent sono vuoti), verifica che la colonna di
+     * controllo copra le quantità e applica a ogni riga le variazioni indicate, con un
+     * movimento per articolo che porta il riferimento all'ordine.
+     *
+     * @param  array<int, string>  $quantities  quantità per id dell'articolo
+     * @param  'available'|'reserved'|null  $coveredBy  colonna che deve coprire le quantità (null: nessun controllo)
+     * @param  int  $onHandSign  segno della variazione di giacenza (−1, 0, +1)
+     * @param  int  $reservedSign  segno della variazione di impegnato (−1, 0, +1)
+     *
+     * @throws InsufficientStockException se la colonna di controllo non copre le quantità
+     */
+    private function move(
+        ?int $warehouseId,
+        ?int $agentId,
+        array $quantities,
+        ?string $coveredBy,
+        int $onHandSign,
+        int $reservedSign,
+        StockMovementType $type,
+        string $referenceType,
+        int $referenceId,
+        ?int $userId,
+    ): void {
+        DB::transaction(function () use ($warehouseId, $agentId, $quantities, $coveredBy, $onHandSign, $reservedSign, $type, $referenceType, $referenceId, $userId) {
             $levels = $this->lockLevels(array_keys($quantities), $warehouseId, $agentId);
 
+            if ($coveredBy !== null) {
+                $short = array_keys(array_filter(
+                    $quantities,
+                    fn (string $quantity, int $articleId) => Quantity::toThousandths((string) $levels[$articleId]->getAttribute($coveredBy)) < Quantity::toThousandths($quantity),
+                    ARRAY_FILTER_USE_BOTH,
+                ));
+                if ($short !== []) {
+                    throw new InsufficientStockException($short);
+                }
+            }
+
             foreach ($quantities as $articleId => $quantity) {
-                $this->record($levels[$articleId], Quantity::toThousandths($quantity), 0, StockMovementType::ReplenishmentReceived, [
+                $change = Quantity::toThousandths($quantity);
+                $this->record($levels[$articleId], $onHandSign * $change, $reservedSign * $change, $type, [
                     'reference_type' => $referenceType,
                     'reference_id' => $referenceId,
                     'user_id' => $userId,

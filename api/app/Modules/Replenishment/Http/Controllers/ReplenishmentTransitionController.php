@@ -2,12 +2,12 @@
 
 namespace App\Modules\Replenishment\Http\Controllers;
 
+use App\Core\Orders\Http\RejectRequest;
 use App\Modules\Replenishment\Actions\AcceptOrder;
 use App\Modules\Replenishment\Actions\ReceiveOrder;
 use App\Modules\Replenishment\Actions\RejectOrder;
 use App\Modules\Replenishment\Actions\ShipOrder;
 use App\Modules\Replenishment\Actions\SubmitOrder;
-use App\Modules\Replenishment\Http\Requests\RejectRequest;
 use App\Modules\Replenishment\Http\Resources\ReplenishmentOrderResource;
 use App\Modules\Replenishment\Models\ReplenishmentOrder;
 use Illuminate\Auth\Access\AuthorizationException;

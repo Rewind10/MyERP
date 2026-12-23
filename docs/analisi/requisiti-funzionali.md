@@ -113,6 +113,13 @@ bozza → inviato → in preparazione → preparato → spedito al customer
 - Ogni agent può avere **una sola bozza**.
 - L'agent indica il **customer** di destinazione.
 - Dopo l'invio l'ordine passa all'operator del magazzino, che lo lavora; può rifiutarlo solo finché è in stato "inviato".
+- L'agent sceglie solo tra i propri clienti attivi; l'indirizzo di spedizione viene copiato
+  nell'ordine e aggiornato all'invio. Dopo l'invio l'agent non può annullare l'ordine.
+- Si possono prelevare anche articoli non più assegnati all'agent, purché ne abbia disponibile;
+  ogni riga non può superare il disponibile dell'agent nel suo hub.
+- Numero `PRE-2026-00001`, assegnato all'invio; motivo del rifiuto facoltativo.
+- Nella demo la spedizione è sempre completa (in produzione andrebbero gestite le spedizioni
+  parziali). L'admin consulta gli ordini di prelievo senza intervenire.
 
 ## Modello dello stock
 

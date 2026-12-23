@@ -18,6 +18,10 @@ api/
 │  │  │  └─ Exceptions/
 │  │  ├─ Http/ApiExceptionRenderer.php  Formato uniforme degli errori (ADR 0015)
 │  │  ├─ Exceptions/DomainException.php Base delle eccezioni di dominio (codice stabile, 409)
+│  │  ├─ Orders/                    Parti comuni agli ordini (rifornimenti, prelievi): modelli
+│  │  │                             base, interfaccia degli stati, OrderWorkflow (blocco, passaggio,
+│  │  │                             storico, evento, numerazione), OrderDrafts (bozza unica e
+│  │  │                             modificabile), eccezioni, risorse ed elenchi comuni
 │  │  ├─ Support/Quantity.php        Aritmetica esatta sulle quantità (millesimi interi)
 │  │  ├─ Validation/QuantityForUnit.php  Quantità nei decimali dell'unità di misura
 │  │  ├─ Database/Migrations/        Tabella settings
@@ -81,8 +85,9 @@ Route → Middleware (auth, ruolo) → Controller → Form Request (validazione)
 | `Identity\Contracts\UserDirectory` | Identity | Inventory, Catalog, Customers | Utenti attivi in un magazzino, agent attivi, dati essenziali degli agent per id (`AgentSummary`) |
 | `Inventory\Contracts\WarehouseDirectory` | Inventory | Catalog, Customers | Nomi dei magazzini degli agent (assegnazioni, agent dei customer) |
 | `Inventory\Contracts\StockDirectory` | Inventory | Catalog | Giacenze della sede e degli agent (`StockLevelSummary`), disponibile della sede, movimenti di un articolo, sottoquery del disponibile |
-| `Inventory\Contracts\StockLedger` | Inventory | Replenishment | Impegno e uscita della merce in sede, carico nella giacenza di un agent, con il riferimento all'ordine |
+| `Inventory\Contracts\StockLedger` | Inventory | Replenishment, Fulfillment | Impegno e uscita della merce in sede, carico nella giacenza di un agent, con il riferimento all'ordine |
 | `Replenishment\Contracts\ReplenishmentDirectory` | Replenishment | Catalog | Merce in arrivo agli agent (ordini inviati, accettati e spediti) |
+| `Customers\Contracts\CustomerDirectory` | Customers | Fulfillment | Cliente attivo e associato all'agent, dati e indirizzo dei clienti (`CustomerSummary`) |
 | `Catalog\Contracts\ArticleDirectory` | Catalog | Inventory, Replenishment | Dati essenziali degli articoli (`ArticleSummary`), articoli assegnati, sottoquery di ricerca e ordinamento per codice |
 
 Ricerche e ordinamenti su dati di un altro modulo usano sottoquery fornite dal contratto
@@ -93,10 +98,14 @@ Le giacenze cambiano solo tramite `Inventory\Services\StockService` (ADR 0006): 
 righe bloccate con `SELECT … FOR UPDATE` in ordine di id e movimento registrato insieme alla
 variazione. Gli altri moduli lo usano tramite il contratto `StockLedger`.
 
-Gli ordini cambiano stato solo con le Actions del modulo (ADR 0007), che passano da
-`Replenishment\Services\OrderWorkflow`: blocco dell'ordine, verifica del passaggio (enum
-`ReplenishmentStatus`), storico in `replenishment_status_changes` ed evento di dominio inviato
-dopo il commit (ADR 0008; gli ascoltatori arrivano con il passo 7).
+Gli ordini cambiano stato solo con le Actions dei moduli (ADR 0007), che passano da
+`Core\Orders\OrderWorkflow`: blocco dell'ordine, verifica del passaggio (enum degli stati che
+implementano `Core\Orders\OrderStatus`), storico nella tabella dei cambi di stato del modulo ed
+evento di dominio inviato dopo il commit (ADR 0008; gli ascoltatori arrivano con il passo 7).
+Bozza unica, numerazione per anno, regole della bozza modificabile, risorse ed elenchi sono
+comuni (`Core\Orders`); ogni modulo aggiunge solo stati, limiti, visibilità e azioni proprie.
+`Core\Orders` legge agent, hub e articoli tramite i contratti pubblici di Identity, Inventory
+e Catalog.
 
 Le chiavi esterne tra tabelle di moduli diversi (es. `user_profiles.warehouse_id`,
 `article_assignments.agent_id`) garantiscono
@@ -128,5 +137,7 @@ usano `Core\Database\Like::contains()`, che rende letterali i caratteri jolly di
 | Inventory – magazzini | Completato |
 | Inventory – giacenze, movimenti, rettifiche inventariali della sede | Completato |
 | Replenishment – ordini di rifornimento, doppio limite, stati con storico ed eventi | Completato |
+| Core – parti comuni agli ordini (`Core\Orders`) | Completato |
+| Fulfillment – ordini di prelievo verso i clienti, impegno e uscita dalla giacenza dell'agent | Completato |
 | Catalog – categorie, unità di misura, articoli, assegnazioni agli agent | Completato |
 | Customers – customer, partita IVA, associazione agli agent | Completato |

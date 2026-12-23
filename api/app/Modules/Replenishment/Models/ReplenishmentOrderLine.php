@@ -2,33 +2,16 @@
 
 namespace App\Modules\Replenishment\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Model;
+use App\Core\Orders\Models\OrderLine;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
- * Riga di un ordine di rifornimento: articolo e quantità richiesta.
+ * Riga di un ordine di rifornimento: articolo e quantità richiesta (colonne in OrderLine).
  *
- * @property int $id
- * @property int $order_id
- * @property int $article_id
- * @property string $quantity
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
  * @property-read ReplenishmentOrder $order
  */
-#[Fillable(['order_id', 'article_id', 'quantity'])]
-class ReplenishmentOrderLine extends Model
+class ReplenishmentOrderLine extends OrderLine
 {
-    /**
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return ['quantity' => 'decimal:3'];
-    }
-
     /**
      * @return BelongsTo<ReplenishmentOrder, $this>
      */

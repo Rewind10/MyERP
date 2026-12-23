@@ -72,5 +72,13 @@ class IdentityServiceProvider extends ModuleServiceProvider
         Gate::define('create-replenishment', fn (User $user) => $user->hasRole(UserRole::Agent));
         Gate::define('manage-replenishment', fn (User $user) => $user->hasRole(UserRole::Admin));
         Gate::define('receive-replenishment', fn (User $user) => $user->hasRole(UserRole::Operator));
+
+        // Ordini di prelievo: l'agent crea e invia i propri, l'operator li lavora nel proprio
+        // hub, l'admin li consulta.
+        Gate::define('view-picking', fn (User $user) => $user->hasRole(UserRole::Admin)
+            || $user->hasRole(UserRole::Agent)
+            || $user->hasRole(UserRole::Operator));
+        Gate::define('create-picking', fn (User $user) => $user->hasRole(UserRole::Agent));
+        Gate::define('process-picking', fn (User $user) => $user->hasRole(UserRole::Operator));
     }
 }

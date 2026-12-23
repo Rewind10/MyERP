@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Modules\Replenishment\Http\Requests;
+namespace App\Core\Orders\Http;
 
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Rifiuto di un ordine: motivo facoltativo, al massimo 500 caratteri.
+ * Rifiuto di un ordine (di ogni tipo): motivo facoltativo, al massimo 500 caratteri.
  */
 class RejectRequest extends FormRequest
 {
@@ -37,6 +37,6 @@ class RejectRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return ['reason' => __('replenishment.attributes.reason')];
+        return ['reason' => __('orders.attributes.reason')];
     }
 }

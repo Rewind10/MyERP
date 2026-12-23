@@ -14,7 +14,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 3 | Anagrafiche: utenti, magazzini, articoli, customer | Completato (0.3.0) |
 | 4 | Stock e movimenti di magazzino | Completato (0.4.0) |
 | 5 | Ordini di rifornimento | Completato (0.5.0) |
-| 6 | Ordini di prelievo | Da fare |
+| 6 | Ordini di prelievo | In corso (6a API 0.6.0 completata) |
 | 7 | Notifiche, code e job schedulato | Da fare |
 | 8 | CI con GitHub Actions e SAST | Da fare |
 | 9 | Deploy su Serverplan: branch `release-api` e `release-web`, script di rilascio, guida (ADR 0013, 0016) | Da fare |
@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-23 (web 0.5.0, API 0.5.0: passi 1-5 completati).
+Ultimo aggiornamento: 2026-12-23 (web 0.5.0, API 0.6.0: passi 1-5 completati, passo 6a completato).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -158,9 +158,19 @@ e schede della dashboard per gli ordini. Sviluppo in due parti: 5a API, 5b front
   bozza con gli articoli e la quantità ancora ordinabile; dettaglio con azioni consentite,
   riepilogo, note e cronologia; colonna "In arrivo" in "I miei articoli"; schede della dashboard.
 
+Decisioni del passo 6 approvate (2026-12-23): numero `PRE-<anno>-<progressivo>`; indirizzo di
+spedizione copiato nell'ordine; motivo del rifiuto facoltativo; nessun annullamento dopo
+l'invio; spedizione sempre completa (demo); parti comuni agli ordini estratte nel Core e nei
+componenti condivisi del front-end, con l'adattamento dei rifornimenti. Due parti: 6a API, 6b web.
+
+- Passo 6a (API 0.6.0): `Core\Orders` con le parti comuni (modelli base, `OrderWorkflow`,
+  `OrderDrafts`, eccezioni, risorse ed elenchi) e rifornimenti adattati; modulo Fulfillment
+  con ordini, righe e storico; impegno all'invio, rilascio al rifiuto e uscita alla spedizione
+  tramite `StockLedger`; contratto `CustomerDirectory`; ordini di esempio.
+
 Prossime attività:
-1. Passo 6 – Ordini di prelievo (agent → hub → cliente): proposta da approvare prima di
-   scrivere codice.
+1. Passo 6b (web 0.6.0): componenti condivisi degli ordini e rifornimenti adattati; voce
+   "Prelievi" per agent, operator e admin; schede della dashboard.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

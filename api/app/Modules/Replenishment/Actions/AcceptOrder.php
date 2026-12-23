@@ -2,12 +2,12 @@
 
 namespace App\Modules\Replenishment\Actions;
 
+use App\Core\Orders\OrderWorkflow;
 use App\Modules\Inventory\Contracts\StockLedger;
 use App\Modules\Inventory\Exceptions\InsufficientStockException;
 use App\Modules\Replenishment\Enums\ReplenishmentStatus;
 use App\Modules\Replenishment\Exceptions\LimitExceededException;
 use App\Modules\Replenishment\Models\ReplenishmentOrder;
-use App\Modules\Replenishment\Services\OrderWorkflow;
 use App\Modules\Replenishment\Services\ReplenishmentLimits;
 use Illuminate\Support\Facades\DB;
 
@@ -36,7 +36,7 @@ class AcceptOrder
             $order = $this->workflow->lockFor($order, ReplenishmentStatus::Accepted);
             $this->limits->assertWithin($order);
 
-            $this->stock->reserveAtHeadquarters($order->quantities(), ReplenishmentOrder::REFERENCE_TYPE, $order->id, $userId);
+            $this->stock->reserveAtHeadquarters($order->quantities(), ReplenishmentOrder::referenceType(), $order->id, $userId);
 
             return $this->workflow->transition($order, ReplenishmentStatus::Accepted, $userId);
         });

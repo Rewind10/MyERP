@@ -40,4 +40,31 @@ interface StockLedger
      * @param  array<int, string>  $quantities
      */
     public function receiveAtHub(int $warehouseId, int $agentId, array $quantities, string $referenceType, int $referenceId, ?int $userId): void;
+
+    /**
+     * Impegna le quantità nella giacenza di un agent nel suo hub (impegnato +).
+     *
+     * @param  array<int, string>  $quantities
+     *
+     * @throws InsufficientStockException se il disponibile dell'agent non basta
+     */
+    public function reserveAtHub(int $warehouseId, int $agentId, array $quantities, string $referenceType, int $referenceId, ?int $userId): void;
+
+    /**
+     * Libera le quantità impegnate nella giacenza di un agent (impegnato −).
+     *
+     * @param  array<int, string>  $quantities
+     *
+     * @throws InsufficientStockException se l'impegnato non copre le quantità
+     */
+    public function releaseAtHub(int $warehouseId, int $agentId, array $quantities, string $referenceType, int $referenceId, ?int $userId): void;
+
+    /**
+     * Fa uscire dall'hub le quantità già impegnate di un agent (giacenza − e impegnato −).
+     *
+     * @param  array<int, string>  $quantities
+     *
+     * @throws InsufficientStockException se l'impegnato non copre le quantità
+     */
+    public function shipFromHub(int $warehouseId, int $agentId, array $quantities, string $referenceType, int $referenceId, ?int $userId): void;
 }

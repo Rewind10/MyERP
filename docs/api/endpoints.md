@@ -130,8 +130,8 @@ se è inferiore all'impegnato.
 
 Le quantità (`on_hand`, `reserved`, `available`, variazioni) sono stringhe con tre decimali.
 Tipi di movimento: `initial_load` (dati di esempio), `adjustment`, `replenishment_reserved`,
-`replenishment_shipped`, `replenishment_received` (con il riferimento all'ordine); quelli dei
-prelievi arrivano con il passo 6.
+`replenishment_shipped`, `replenishment_received`, `picking_reserved`, `picking_released`,
+`picking_shipped` (con il riferimento all'ordine).
 
 ## Ordini di rifornimento (modulo Replenishment)
 
@@ -161,6 +161,33 @@ indica `max_stock`, `on_hand`, `incoming` (ordini inviati, accettati e spediti),
 `headquarters_available` e `max_orderable`. Errori: 409 `invalid_transition`,
 `order_not_editable`, `order_empty`, `agent_without_warehouse`, `insufficient_stock`,
 `replenishment_limit_exceeded` (con le righe da correggere in `details.lines`).
+
+## Ordini di prelievo (modulo Fulfillment)
+
+Permessi: `view-picking` (admin, agent, operator), `create-picking` (agent), `process-picking`
+(operator). Visibilità: l'agent vede i propri ordini (bozza compresa), l'operator quelli del
+proprio hub tranne le bozze, l'admin tutti tranne le bozze, in sola lettura; un ordine non
+visibile risponde 404. Filtri, ordinamenti e forma della risposta come per i rifornimenti.
+
+| Metodo | Percorso | Ruoli | Descrizione | Stato |
+| --- | --- | --- | --- | --- |
+| GET | `/picking-orders` | admin, agent, operator | Elenco. Filtri comuni agli ordini più `customer_id` | Implementato |
+| GET | `/picking-orders/{id}` | admin, agent, operator | Dettaglio con righe (nella bozza con il disponibile dell'agent) e storico | Implementato |
+| POST | `/picking-orders` | agent | Nuova bozza (`customer_id` attivo e associato all'agent, `notes`) (201); 409 `draft_already_exists` | Implementato |
+| PUT | `/picking-orders/{id}` | agent | Cliente e note della bozza | Implementato |
+| DELETE | `/picking-orders/{id}` | agent | Eliminazione della bozza (204) | Implementato |
+| POST | `/picking-orders/{id}/lines` | agent | Nuova riga (`article_id` con disponibile nella giacenza dell'agent, `quantity`) | Implementato |
+| PUT, DELETE | `/picking-orders/{id}/lines/{lineId}` | agent | Modifica della quantità, rimozione | Implementato |
+| POST | `/picking-orders/{id}/submit` | agent | Invio: numero `PRE-<anno>-<progressivo>`, indirizzo copiato dal cliente, merce impegnata | Implementato |
+| POST | `/picking-orders/{id}/start` | operator | Avvio della preparazione | Implementato |
+| POST | `/picking-orders/{id}/prepare` | operator | Ordine preparato | Implementato |
+| POST | `/picking-orders/{id}/ship` | operator | Spedizione completa al cliente: la merce esce dall'hub | Implementato |
+| POST | `/picking-orders/{id}/reject` | operator | Rifiuto (solo se inviato), con `reason` facoltativo: la merce torna disponibile | Implementato |
+
+Ogni ordine riporta il cliente con l'indirizzo di spedizione (`customer`) e le azioni consentite
+(`edit`, `delete`, `submit`, `start`, `prepare`, `ship`, `reject`). Errori: 409
+`picking_limit_exceeded` (righe in `details.lines` con `requested` e `available`),
+`customer_not_available`, più quelli comuni agli ordini.
 
 ## Customer (modulo Customers)
 

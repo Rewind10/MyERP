@@ -2,6 +2,8 @@
 
 namespace App\Modules\Replenishment\Enums;
 
+use App\Core\Orders\OrderStatus;
+
 /**
  * Stati dell'ordine di rifornimento e passaggi consentiti (ADR 0007).
  *
@@ -11,7 +13,7 @@ namespace App\Modules\Replenishment\Enums;
  * Il valore stringa è quello salvato nella colonna replenishment_orders.status e
  * restituito dalle API.
  */
-enum ReplenishmentStatus: string
+enum ReplenishmentStatus: string implements OrderStatus
 {
     /** Bozza dell'agent: modificabile ed eliminabile (una sola per agent). */
     case Draft = 'draft';
@@ -48,11 +50,19 @@ enum ReplenishmentStatus: string
     }
 
     /**
-     * Indica se il passaggio a `$next` è consentito.
+     * {@inheritDoc}
      */
-    public function canTransitionTo(self $next): bool
+    public function canTransitionTo(OrderStatus $next): bool
     {
         return in_array($next, $this->transitions(), true);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function isDraft(): bool
+    {
+        return $this === self::Draft;
     }
 
     /**
@@ -67,7 +77,7 @@ enum ReplenishmentStatus: string
     }
 
     /**
-     * Colonna con la data del passaggio a questo stato (null per la bozza).
+     * {@inheritDoc}
      */
     public function timestampColumn(): ?string
     {

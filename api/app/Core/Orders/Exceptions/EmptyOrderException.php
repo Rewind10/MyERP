@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Replenishment\Exceptions;
+namespace App\Core\Orders\Exceptions;
 
 use App\Core\Exceptions\DomainException;
 

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Modules\Replenishment\Exceptions;
+namespace App\Core\Orders\Exceptions;
 
 use App\Core\Exceptions\DomainException;
 
 /**
- * L'agent ha già una bozza di ordine di rifornimento: se ne può avere una sola.
+ * L'agent ha già una bozza di questo tipo di ordine: se ne può avere una sola.
  */
 class DraftAlreadyExistsException extends DomainException
 {

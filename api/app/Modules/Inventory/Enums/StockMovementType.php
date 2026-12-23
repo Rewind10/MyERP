@@ -5,8 +5,6 @@ namespace App\Modules\Inventory\Enums;
 /**
  * Tipi di movimento di magazzino (ADR 0006). Il valore stringa è quello salvato nella
  * colonna stock_movements.type e restituito dalle API.
- *
- * I tipi legati agli ordini di prelievo si aggiungono con il passo 6.
  */
 enum StockMovementType: string
 {
@@ -24,4 +22,13 @@ enum StockMovementType: string
 
     /** Ordine di rifornimento ricevuto: merce entrata nella giacenza dell'agent nell'hub. */
     case ReplenishmentReceived = 'replenishment_received';
+
+    /** Ordine di prelievo inviato: merce impegnata nella giacenza dell'agent (impegnato +). */
+    case PickingReserved = 'picking_reserved';
+
+    /** Ordine di prelievo rifiutato: merce liberata nella giacenza dell'agent (impegnato −). */
+    case PickingReleased = 'picking_released';
+
+    /** Ordine di prelievo spedito al cliente: merce uscita dall'hub (giacenza − e impegnato −). */
+    case PickingShipped = 'picking_shipped';
 }

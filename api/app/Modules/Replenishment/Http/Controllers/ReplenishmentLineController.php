@@ -2,17 +2,16 @@
 
 namespace App\Modules\Replenishment\Http\Controllers;
 
+use App\Core\Orders\Http\OrderLines;
 use App\Modules\Replenishment\Http\Requests\LineRequest;
 use App\Modules\Replenishment\Http\Resources\ReplenishmentOrderResource;
-use App\Modules\Replenishment\Http\Support\EditableDraft;
 use App\Modules\Replenishment\Models\ReplenishmentOrder;
 use App\Modules\Replenishment\Models\ReplenishmentOrderLine;
 use Illuminate\Http\Request;
 
 /**
- * Righe della bozza: aggiunta, modifica della quantità, rimozione. Solo l'agent che ha
- * creato la bozza (EditableDraft). Ogni risposta è il dettaglio aggiornato dell'ordine,
- * con i limiti ricalcolati.
+ * Righe della bozza: aggiunta, modifica della quantità, rimozione (regole comuni in
+ * OrderLines). Ogni risposta è il dettaglio aggiornato dell'ordine, con i limiti ricalcolati.
  */
 class ReplenishmentLineController
 {
@@ -21,12 +20,7 @@ class ReplenishmentLineController
      */
     public function store(LineRequest $request, ReplenishmentOrder $order): ReplenishmentOrderResource
     {
-        EditableDraft::assert($order, $request->user());
-        $order->lines()->create([
-            'article_id' => $request->integer('article_id'),
-            'quantity' => $request->validated('quantity'),
-        ]);
-        $order->touch();
+        OrderLines::add($order, $request->user(), $request->integer('article_id'), $request->validated('quantity'));
 
         return ReplenishmentOrderController::detail($order);
     }
@@ -36,9 +30,7 @@ class ReplenishmentLineController
      */
     public function update(LineRequest $request, ReplenishmentOrder $order, ReplenishmentOrderLine $line): ReplenishmentOrderResource
     {
-        EditableDraft::assert($order, $request->user());
-        $line->update(['quantity' => $request->validated('quantity')]);
-        $order->touch();
+        OrderLines::update($order, $line, $request->user(), $request->validated('quantity'));
 
         return ReplenishmentOrderController::detail($order);
     }
@@ -48,9 +40,7 @@ class ReplenishmentLineController
      */
     public function destroy(Request $request, ReplenishmentOrder $order, ReplenishmentOrderLine $line): ReplenishmentOrderResource
     {
-        EditableDraft::assert($order, $request->user());
-        $line->delete();
-        $order->touch();
+        OrderLines::remove($order, $line, $request->user());
 
         return ReplenishmentOrderController::detail($order);
     }

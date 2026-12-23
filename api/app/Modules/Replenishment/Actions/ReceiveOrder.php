@@ -2,10 +2,10 @@
 
 namespace App\Modules\Replenishment\Actions;
 
+use App\Core\Orders\OrderWorkflow;
 use App\Modules\Inventory\Contracts\StockLedger;
 use App\Modules\Replenishment\Enums\ReplenishmentStatus;
 use App\Modules\Replenishment\Models\ReplenishmentOrder;
-use App\Modules\Replenishment\Services\OrderWorkflow;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -29,7 +29,7 @@ class ReceiveOrder
                 $order->warehouse_id,
                 $order->agent_id,
                 $order->quantities(),
-                ReplenishmentOrder::REFERENCE_TYPE,
+                ReplenishmentOrder::referenceType(),
                 $order->id,
                 $userId,
             );
