@@ -20,7 +20,7 @@ Dettagli in [requisiti funzionali](docs/analisi/requisiti-funzionali.md).
 | Front-end | Vue 3 (Composition API), TypeScript, PrimeVue 4 (tema Aura), Pinia, vue-i18n, Axios |
 | Back-end | Laravel 13, PHP, Sanctum, Horizon |
 | Database e code | MySQL 8.4, Redis (in sviluppo) |
-| Infrastruttura | Docker (sviluppo), GitHub Actions, hosting condiviso Serverplan (demo) |
+| Infrastruttura | Docker (sviluppo), hosting condiviso Serverplan (demo) |
 | Test | Pest, Vitest |
 
 ## Struttura del repository
@@ -38,7 +38,7 @@ MyERP/
 │  ├─ api/               Catalogo degli endpoint
 │  ├─ database/          Modello dati, indici, piani di esecuzione
 │  └─ roadmap.md         Stato di avanzamento
-└─ .github/workflows/    Pipeline CI/CD
+└─ .github/workflows/    Pipeline CI/CD (non prevista per la demo, vedi roadmap)
 ```
 
 ## Avvio rapido (sviluppo)
@@ -95,10 +95,12 @@ Indice completo in [docs/README.md](docs/README.md).
 
 ## Stato del progetto
 
-Versione **0.6.0** delle API e **0.7.0** del front-end: login completo, sezione Impostazioni e
+Versione **0.6.0** delle API e **0.7.1** del front-end: login completo, sezione Impostazioni e
 anagrafiche (utenti, hub, catalogo con assegnazioni agli agent, clienti), con la grafica
 rivista nelle versioni 0.3.1–0.3.4 del front-end (passi 1, 2 e 3); la versione 0.4.0 aggiunge
 giacenze, movimenti, rettifiche inventariali della sede e schede numeriche nella dashboard (passo 4);
 la versione 0.5.0 aggiunge gli ordini di rifornimento (passo 5), la 0.6.0 gli ordini di
-prelievo (passo 6); il front-end 0.7.0 le notifiche dimostrative (passo 7, ridotto per la demo).
-Prossimo blocco: giacenze e movimenti. Dettagli in [roadmap](docs/roadmap.md).
+prelievo (passo 6); il front-end 0.7.0 le notifiche dimostrative (passo 7, ridotto per la demo) e la 0.7.1 la pagina
+pubblica "Tecnologie e architettura" (`/about`), che descrive progetto, struttura e scelte tecniche.
+Il passo 8 (CI) non è previsto per la demo. Prossimo blocco: rilascio della demo (passo 9).
+Dettagli in [roadmap](docs/roadmap.md).

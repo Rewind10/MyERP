@@ -16,7 +16,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 5 | Ordini di rifornimento | Completato (0.5.0) |
 | 6 | Ordini di prelievo | Completato (0.6.0) |
 | 7 | Notifiche, code e job schedulato | Completato in forma ridotta per la demo (web 0.7.0) |
-| 8 | CI con GitHub Actions e SAST | Da fare |
+| 8 | CI con GitHub Actions e SAST | Non previsto per la demo |
 | 9 | Deploy su Serverplan: branch `release-api` e `release-web`, script di rilascio, guida (ADR 0013, 0016) | Da fare |
 
 Gli endpoint vengono aggiunti a [api/endpoints.md](api/endpoints.md) man mano che sono sviluppati.
@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-23 (web 0.7.0, API 0.6.0: passi 1-6 completati, passo 7 ridotto per la demo).
+Ultimo aggiornamento: 2026-12-23 (web 0.7.1, API 0.6.0: passi 1-6 completati, passo 7 ridotto per la demo, passo 8 non previsto).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -183,11 +183,19 @@ sviluppo e cron con `schedule:run` in produzione.
 
 - Web 0.7.0: campanella con le notifiche dimostrative (destinatari per ruolo come da requisiti,
   stato "letta" nel browser, aggiornamento ogni minuto) e finestra del flusso di produzione.
+- Web 0.7.1: pagina pubblica "Tecnologie e architettura" (`/about`, modulo `about`) con sette
+  sezioni, schemi, tabelle ed esempi di codice reale; link dal login e dal menu utente.
+
+Decisione del passo 8 (2026-12-23): non previsto per la demo, che avrà un'unica installazione
+aggiornata a mano. I controlli (Pest, Larastan, Pint, type-check, lint, Vitest) si eseguono in
+locale prima di ogni rilascio. In caso di messa in produzione servirebbe un flusso GitHub Actions
+su ogni push e pull request con: i controlli delle API su un MySQL di servizio, quelli del
+front-end con la build, l'analisi di sicurezza del codice (SAST) e delle dipendenze
+(`composer audit`, `npm audit`), e il blocco dell'unione in `main` se un controllo fallisce.
 
 Prossime attività:
-1. Web 0.7.1: pagina pubblica "Tecnologie e architettura" (link dal login e dall'area riservata),
-   divisa in sezioni con brevi esempi di codice; anteprima di una sezione da approvare prima.
-2. Passo 8 – CI con GitHub Actions e SAST.
+1. Passo 9 – Rilascio della demo (1.0.0): branch `release-api` e `release-web`, script di
+   rilascio e guida (ADR 0013, 0016), da proporre prima di iniziare.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

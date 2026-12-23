@@ -9,6 +9,25 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.7.1] – 2026-12-23
+
+### Aggiunto
+- Pagina pubblica **Tecnologie e architettura** (`/about`), raggiungibile dal login e dal menu
+  utente dell'area riservata. Sette sezioni con indirizzo
+  proprio: Panoramica, Front-end, Back-end, Dati e giacenze, Ordini, Sicurezza, Qualità e
+  rilascio. Ogni sezione ha un'introduzione e blocchi con schemi, tabelle, strutture delle
+  cartelle ed esempi di codice reale colorati, con i punti chiave su due colonne; il menu
+  laterale mostra l'indice dei blocchi della sezione aperta.
+- Layout `public` (`PublicLayout`) per le pagine pubbliche di contenuto: logo e titolo, ritorno
+  all'accesso o all'applicazione in base alla sessione, controlli del tema.
+- Login su due colonne: accanto al riquadro di accesso il pannello "Architettura e stack
+  tecnologico" (`auth/components/ProjectPanel.vue`) con descrizione, punti di forza, tecnologie
+  e collegamento alla pagina; sul telefono il pannello va sotto l'accesso.
+- Variabile facoltativa `VITE_REPOSITORY_URL` per l'indirizzo del repository mostrato nella pagina.
+
+### Modificato
+- Piè di pagina dei layout pubblici estratto in `shared/components/LayoutFooter.vue`.
+
 ## [web 0.7.0] – 2026-12-23
 
 ### Aggiunto

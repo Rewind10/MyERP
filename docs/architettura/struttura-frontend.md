@@ -35,7 +35,9 @@ web/
 │  │  ├─ navigation/pageTitle.ts    Titolo dinamico dell'ultimo livello del percorso
 │  │  └─ theme/useTheme.ts          Modalità chiara/scura e colore principale (localStorage)
 │  ├─ layouts/
-│  │  ├─ AuthLayout.vue             Pagine pubbliche (login), con versione nel piè di pagina
+│  │  ├─ AuthLayout.vue             Pagine di accesso (login, cambio password)
+│  │  ├─ PublicLayout.vue           Pagine pubbliche di contenuto (Tecnologie e architettura):
+│  │  │                             logo e titolo, ritorno all'accesso o all'app, tema
 │  │  └─ AppLayout.vue              Area riservata: menu utente con avatar, breadcrumb (meta.title),
 │  │                                menu laterale a gruppi comprimibile, versione dell'app
 │  ├─ modules/
@@ -47,7 +49,7 @@ web/
 │  │     ├─ types/                  Tipi TypeScript
 │  │     ├─ __tests__/              Test Vitest del modulo
 │  │     └─ routes.ts               Rotte del modulo con meta { public, roles, layout }
-│  ├─ shared/components/            Componenti comuni: AppLogo, UserAvatar, PageHeader, SectionCard,
+│  ├─ shared/components/            Componenti comuni: AppLogo, LayoutFooter, UserAvatar, PageHeader, SectionCard,
 │  │                                StatusTag, RoleTag, RowActionsMenu, AppDataTable, ThemeControls,
 │  │                                TopProgressBar, forms/ (FormField), detail/ (DetailHeader,
 │  │                                DetailFields), skeletons/ (SkeletonForm, SkeletonTable)
@@ -61,7 +63,7 @@ web/
 │  ├─ shared/utils.ts               Funzioni di utilità (es. iniziali per gli avatar)
 │  ├─ locales/it/                   Un file JSON per area: common, auth, errors, settings…
 │  └─ assets/styles/                Stili globali SCSS (vedi "Stili")
-└─ env.d.ts                         Tipi dei meta delle rotte
+└─ env.d.ts                         Tipi dei meta delle rotte e delle variabili d'ambiente
 ```
 
 ## Gestione della sessione (ADR 0004)
@@ -240,3 +242,37 @@ e `ProductionFlowDialog` descrive il flusso previsto in produzione (ADR 0008, 00
 | warehouses (Magazzini: solo `admin`) | Completato |
 | catalog (Articoli, Categorie, Unità di misura, Assegnazioni: `admin`; I miei articoli: `agent`) | Completato |
 | customers (Customer: `agent` crea e vede i propri, `admin` vede tutti e gestisce stato e agent associati) | Completato |
+| about (pagina pubblica "Tecnologie e architettura", `/about`) | Completato |
+
+## Pagina "Tecnologie e architettura" (modulo `about`)
+
+Pagina pubblica, raggiungibile senza accesso, che descrive il progetto per sezioni
+(`/about/overview`, `/about/frontend`, `/about/backend`, `/about/data`, `/about/orders`,
+`/about/security`, `/about/quality`). Link dal pannello di presentazione accanto al login
+(`modules/auth/components/ProjectPanel.vue`, testi in `auth.project.*`) e dal menu utente
+dell'area riservata.
+
+```
+modules/about/
+├─ sections.ts             Unica fonte della struttura: sezioni, blocchi, icone, tonalità
+├─ routes.ts               Una rotta figlia per sezione (meta public, layout "public")
+├─ config.ts               Indirizzo del repository (VITE_REPOSITORY_URL) e della documentazione
+├─ pages/AboutPage.vue     Menu delle sezioni con l'indice dei blocchi + sezione corrente
+├─ pages/sections/         Un componente per sezione: compone i blocchi
+├─ components/             AboutHero, AboutBlock, AboutText, AboutCode, AboutTree, AboutTable,
+│                          AboutSteps, AboutDocs, AboutDiagram
+├─ components/diagrams/    Schemi SVG e HTML (moduli, livelli, giacenze, stati degli ordini…)
+├─ content/                Esempi di codice per sezione (estratti dal codice reale, ridotti)
+├─ composables/            useAboutContent: elenchi e righe dalle traduzioni
+└─ utils/highlight.ts      Evidenziazione della sintassi, senza librerie esterne
+```
+
+- **Testi**: tutti in `locales/it/about.json`, sotto la chiave della sezione e del blocco
+  (`about.<sezione>.<blocco>.nav|title|text|points`). Paragrafi e punti sono elenchi; la
+  formattazione ammessa è `**grassetto**` e `` `codice` ``, resa da `AboutText` senza `v-html`.
+- **Blocchi**: `AboutBlock` disegna intestazione, contenuto (slot, a tutta larghezza) e punti
+  chiave su due colonne. Per aggiungerne uno: voce in `sections.ts`, testi, blocco nella sezione.
+- **Codice**: gli esempi vanno a capo invece di scorrere; le descrizioni accanto ai percorsi
+  sono in `about.code.*`. Se il codice originale cambia, l'esempio va aggiornato.
+- **Stati degli ordini**: disegnati con `OrderStatusTag` e la configurazione reale dei moduli
+  rifornimenti e prelievi, così restano allineati all'applicazione.
