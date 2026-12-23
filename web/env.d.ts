@@ -32,6 +32,8 @@ declare global {
   interface ImportMetaEnv {
     /** Indirizzo del repository mostrato nella pagina "Tecnologie e architettura" (facoltativo). */
     readonly VITE_REPOSITORY_URL?: string
+    /** Indirizzo delle API, se su un altro dominio (produzione); in sviluppo "/api/v1". */
+    readonly VITE_API_BASE_URL?: string
   }
 
   /** Versione dell'applicazione (da package.json), iniettata da Vite. */

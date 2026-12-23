@@ -1,5 +1,5 @@
 import { http } from '@/core/http/apiClient'
-import type { AuthTokenResponse, User } from '../types/auth'
+import type { AuthTokenResponse, DemoAccount, DemoAccounts, User } from '../types/auth'
 
 /**
  * Chiamate HTTP del modulo di autenticazione.
@@ -13,6 +13,32 @@ export const authApi = {
     const { data } = await http.post<{ data: AuthTokenResponse }>(
       '/auth/login',
       { email, password },
+      { skipAuthRefresh: true },
+    )
+    return data.data
+  },
+
+  /**
+   * GET /auth/demo-accounts: account proposti in "Accedi come…" (vuoto senza modalità demo).
+   * Chiamata silenziosa: la pagina di login non mostra la barra di avanzamento.
+   */
+  async demoAccounts(): Promise<DemoAccounts> {
+    const { data } = await http.get<{ data: DemoAccounts }>('/auth/demo-accounts', {
+      skipAuthRefresh: true,
+      silent: true,
+    })
+    return data.data
+  },
+
+  /**
+   * POST /auth/demo-login: accesso senza password con l'account demo del ruolo.
+   *
+   * @throws ApiError 404 demo_unavailable, 429 too_many_requests
+   */
+  async demoLogin(role: DemoAccount['role']): Promise<AuthTokenResponse> {
+    const { data } = await http.post<{ data: AuthTokenResponse }>(
+      '/auth/demo-login',
+      { role },
       { skipAuthRefresh: true },
     )
     return data.data

@@ -33,6 +33,19 @@ export interface User {
   created_at: string | null
 }
 
+/** Account demo proposto nella pagina di login ("Accedi come…"): mai il super admin. */
+export interface DemoAccount {
+  role: Exclude<UserRole, 'su'>
+  /** Nome e cognome dell'utente demo. */
+  name: string
+}
+
+/** Risposta di GET /auth/demo-accounts: elenco vuoto con la modalità demo spenta. */
+export interface DemoAccounts {
+  enabled: boolean
+  accounts: DemoAccount[]
+}
+
 /** Risposta di login e refresh: il refresh token non compare, viaggia nel cookie. */
 export interface AuthTokenResponse {
   access_token: string

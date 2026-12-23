@@ -5,7 +5,7 @@ import { clearAccessToken, setAccessToken } from '@/core/auth/accessToken'
 import { emitSessionExpired } from '@/core/auth/sessionEvents'
 import { clearSessionHint, hasSessionHint, setSessionHint } from '@/core/auth/sessionHint'
 import { authApi } from '../api/authApi'
-import type { AuthTokenResponse, User } from '../types/auth'
+import type { AuthTokenResponse, DemoAccount, User } from '../types/auth'
 
 /**
  * Anticipo del rinnovo rispetto alla scadenza dell'access token (secondi).
@@ -114,6 +114,15 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   /**
+   * Accesso con l'account demo di un ruolo ("Accedi come…", solo con la modalità demo).
+   *
+   * @throws ApiError con code demo_unavailable, account_disabled, too_many_requests
+   */
+  async function demoLogin(role: DemoAccount['role']): Promise<void> {
+    applyTokens(await authApi.demoLogin(role))
+  }
+
+  /**
    * Logout: revoca i token sul back-end e pulisce la sessione locale.
    * La sessione locale viene pulita anche se la chiamata fallisce.
    */
@@ -167,6 +176,7 @@ export const useAuthStore = defineStore('auth', () => {
     initialized,
     isAuthenticated,
     login,
+    demoLogin,
     logout,
     refresh,
     changePassword,

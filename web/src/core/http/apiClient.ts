@@ -45,11 +45,14 @@ export function setRefreshHandler(handler: RefreshHandler): void {
 /**
  * Client HTTP verso le API (prefisso /api/v1, ADR 0015).
  *
+ * - baseURL: in sviluppo "/api/v1", inoltrato da Vite al back-end; in produzione l'indirizzo
+ *   completo delle API su un altro sottodominio, da VITE_API_BASE_URL (web/.env.production).
+ *
  * - withCredentials: necessario perché il browser invii il cookie del refresh token.
  * - Accept JSON: il back-end risponde sempre in JSON, anche agli errori.
  */
 export const http = axios.create({
-  baseURL: '/api/v1',
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v1',
   withCredentials: true,
   headers: { Accept: 'application/json' },
 })

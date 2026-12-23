@@ -10,15 +10,19 @@ import Password from 'primevue/password'
 import Message from 'primevue/message'
 
 import AppLogo from '@/shared/components/AppLogo.vue'
+import DemoLoginButtons from '../components/DemoLoginButtons.vue'
 import ProjectPanel from '../components/ProjectPanel.vue'
 import { errorMessage } from '@/core/http/errorMessage'
 import { useSplashStore } from '@/core/splash/splashStore'
 import { useAuthStore } from '../stores/authStore'
+import type { DemoAccount } from '../types/auth'
 
 /**
  * Pagina di login.
  *
- * Dopo il login l'utente torna alla pagina richiesta in origine (query "redirect"),
+ * Accesso con email e password oppure, con la modalità demo attiva sul back-end, con i
+ * pulsanti "Accedi come…" (DemoLoginButtons). In entrambi i casi l'utente torna alla
+ * pagina richiesta in origine (query "redirect"),
  * altrimenti alla dashboard. Gli errori del back-end sono mostrati tramite il loro
  * codice (es. invalid_credentials, login_locked) tradotto in locales/it/errors.json.
  *
@@ -47,17 +51,37 @@ async function submit(): Promise<void> {
     return
   }
 
+  const ok = await enter(() => auth.login(email.value.trim(), password.value))
+  if (!ok) {
+    password.value = ''
+  }
+}
+
+/** Accesso con l'account demo del ruolo scelto ("Accedi come…"). */
+async function demoLogin(role: DemoAccount['role']): Promise<void> {
+  error.value = null
+  await enter(() => auth.demoLogin(role))
+}
+
+/**
+ * Esegue un accesso (con password o demo) e, se riesce, apre la pagina richiesta in
+ * origine (query "redirect") o la dashboard; in caso di errore lo mostra nel modulo.
+ *
+ * @returns true se l'accesso è riuscito
+ */
+async function enter(access: () => Promise<void>): Promise<boolean> {
   loading.value = true
   try {
     await splash.run('login', async () => {
-      await auth.login(email.value.trim(), password.value)
+      await access()
       const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/'
       // Solo percorsi interni: evita redirect verso siti esterni (open redirect).
       await router.replace(redirect.startsWith('/') && !redirect.startsWith('//') ? redirect : '/')
     })
+    return true
   } catch (e) {
     error.value = errorMessage(e, t, te)
-    password.value = ''
+    return false
   } finally {
     loading.value = false
   }
@@ -123,6 +147,8 @@ async function submit(): Promise<void> {
           fluid
         />
       </form>
+
+      <DemoLoginButtons :disabled="loading" @select="demoLogin" />
     </div>
 
     <ProjectPanel />
