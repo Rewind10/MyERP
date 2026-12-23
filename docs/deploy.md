@@ -4,7 +4,7 @@ Guida operativa per pubblicare MyERP sull'hosting condiviso (cPanel) con due sot
 
 | Sottodominio | Contenuto | Branch | Cartella sul server | Cartella pubblica |
 | --- | --- | --- | --- | --- |
-| `myerp-api.appsphere.it` | API Laravel | `release-api` | `~/myerp-api.appsphere.it` | `~/myerp-api.appsphere.it/public` |
+| `myerp-api.appsphere.it` | API Laravel | `release-api` | `~/myerp-api.appsphere.it` | `~/myerp-api.appsphere.it` (inoltro a `public/`, vedi 2.3) |
 | `myerp.appsphere.it` | Front-end compilato | `release-web` | `~/myerp.appsphere.it` | `~/myerp.appsphere.it` |
 
 Decisioni di riferimento: ADR 0013 (hosting condiviso) e 0016 (branch di rilascio separati).
@@ -44,11 +44,35 @@ Il repository è pubblico: il clone via HTTPS non richiede chiavi.
 
 ### 2.3 Sottodomini
 Da cPanel, **Domini → Crea un nuovo dominio**, deselezionando la cartella condivisa:
-- `myerp-api.appsphere.it` → cartella `myerp-api.appsphere.it/public`
+- `myerp-api.appsphere.it` → cartella `myerp-api.appsphere.it`
 - `myerp.appsphere.it` → cartella `myerp.appsphere.it`
 
+La cartella pubblica delle API è la cartella principale del clone: un `.htaccess` (fuori dal
+branch di rilascio, creato a mano una sola volta) inoltra ogni richiesta a `public/` e nega
+l'accesso a file nascosti (`.env`), cartelle e file dell'applicazione anche se la riscrittura
+non fosse attiva. In alternativa, più robusta, la cartella pubblica può puntare direttamente a
+`myerp-api.appsphere.it/public` (in quel caso il `.htaccess` principale non serve).
+
+```apache
+Options -Indexes
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+RedirectMatch 404 ^/(app|bootstrap|config|database|lang|resources|routes|storage|tests|vendor)(/|$)
+RedirectMatch 404 ^/(artisan|composer\.json|composer\.lock|phpunit\.xml|phpstan\.neon|pint\.json|README\.md)$
+
+RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]
+```
+
+Verifica: `/up` risponde 200; `/.env`, `/vendor/autoload.php`, `/composer.json` rispondono 403 o 404.
+
 Poi:
-- **MultiPHP Manager**: PHP 8.4 per `myerp-api.appsphere.it`;
+- **MultiPHP Manager**: PHP 8.4 per `myerp-api.appsphere.it` (il PHP da terminale è già 8.4, ma
+  il sito usa la versione predefinita dell'account finché non viene cambiata; Laravel 13 richiede
+  PHP 8.4). cPanel aggiunge al `.htaccess` principale il blocco "SP php handler";
 - **SSL/TLS Status**: certificato (AutoSSL) per entrambi i sottodomini. Il cookie della sessione
   viaggia solo in HTTPS.
 
@@ -131,6 +155,8 @@ vengono annullate in automatico: un ritorno indietro che le coinvolge va valutat
 | Sintomo | Causa probabile |
 | --- | --- |
 | Errore 500 subito dopo l'installazione | `.env` mancante o `APP_KEY` vuota; dettagli in `storage/logs/` |
+| "Composer detected issues in your platform: PHP >= 8.4.1" | Sottodominio con una versione di PHP diversa: impostare PHP 8.4 nel MultiPHP Manager |
+| `/up` risponde Not Found di Apache | Cartella pubblica errata o `.htaccess` mancante (punto 2.3) |
 | Il login riesce ma al ricaricamento si torna all'accesso | Certificato HTTPS mancante o `AUTH_COOKIE_SECURE` non coerente |
 | Errore CORS nella console del browser | `CORS_ALLOWED_ORIGINS` diverso dall'indirizzo del front-end, o `config:cache` non ripetuto |
 | Pagina 404 aprendo un indirizzo interno (es. `/about`) | `.htaccess` del front-end mancante o `mod_rewrite` non attivo |

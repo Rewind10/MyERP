@@ -1,8 +1,24 @@
 # MyERP
 
-MyERP gestisce lo stock di una sede centrale e di magazzini condivisi da più agent, con due flussi:
-**ordini di rifornimento** (agent → sede) e **ordini di prelievo** (agent → magazzino → customer).
-Dettagli in [requisiti funzionali](docs/analisi/requisiti-funzionali.md).
+Gestionale web per la distribuzione di merce da una **sede centrale** a una rete di **hub**
+territoriali, dove gli agent gestiscono la propria giacenza e servono i propri clienti.
+Copre il ciclo completo della merce con due flussi: **ordini di rifornimento** (agent → sede) e
+**ordini di prelievo** (agent → hub → cliente), con giacenze sempre coerenti e movimenti tracciati.
+
+Front-end in **Vue 3 + TypeScript** e API REST in **Laravel 13**, entrambi organizzati per moduli
+di dominio.
+
+## Demo online
+
+**[https://myerp.appsphere.it](https://myerp.appsphere.it)**
+
+- Nessuna registrazione: nella pagina di accesso si entra con i pulsanti **"Accedi come…"**
+  (Admin, Agent, Operator).
+- Dati di fantasia, ripristinati ogni notte: si può provare liberamente ogni funzione.
+- La pagina **[Tecnologie e architettura](https://myerp.appsphere.it/about)** descrive struttura
+  del progetto e scelte tecniche, con schemi ed esempi di codice.
+
+Dettagli funzionali in [requisiti funzionali](docs/analisi/requisiti-funzionali.md).
 
 ## Ruoli
 
@@ -18,8 +34,8 @@ Dettagli in [requisiti funzionali](docs/analisi/requisiti-funzionali.md).
 | Area | Tecnologie |
 | --- | --- |
 | Front-end | Vue 3 (Composition API), TypeScript, PrimeVue 4 (tema Aura), Pinia, vue-i18n, Axios |
-| Back-end | Laravel 13, PHP, Sanctum, Horizon |
-| Database e code | MySQL 8.4, Redis (in sviluppo) |
+| Back-end | Laravel 13, PHP 8.4, Sanctum |
+| Database e code | MySQL 8.4 (MariaDB 11 in produzione), Redis (in sviluppo) |
 | Infrastruttura | Docker (sviluppo), hosting condiviso Serverplan (demo) |
 | Test | Pest, Vitest |
 
@@ -95,8 +111,8 @@ Indice completo in [docs/README.md](docs/README.md).
 
 ## Stato del progetto
 
-Versione **1.0.0** di API e front-end, pubblicata come demo su https://myerp.appsphere.it
-(accesso con i pulsanti "Accedi come…"). Rilascio e installazione: [docs/deploy.md](docs/deploy.md).
+Versione **1.0.1** delle API e **1.0.0** del front-end, pubblicata come demo su
+https://myerp.appsphere.it (accesso con i pulsanti "Accedi come…"). Rilascio e installazione: [docs/deploy.md](docs/deploy.md).
 
 Storia delle versioni: login completo, sezione Impostazioni e
 anagrafiche (utenti, hub, catalogo con assegnazioni agli agent, clienti), con la grafica
