@@ -30,7 +30,7 @@ return [
     |
     */
 
-    'version' => '0.6.0',
+    'version' => '1.0.0',
 
     'settings' => [
 
@@ -92,6 +92,27 @@ return [
         'path' => '/api/v1/auth',
         'secure' => (bool) env('AUTH_COOKIE_SECURE', false),
         'domain' => env('AUTH_COOKIE_DOMAIN'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Modalità demo
+    |--------------------------------------------------------------------------
+    |
+    | Attiva solo sull'installazione dimostrativa (DEMO_MODE=true nel .env del server):
+    | - "Accedi come…" nella pagina di login, per i ruoli elencati in DEMO_ROLES, con gli
+    |   utenti principali creati dal seeder (seed_users); nessuna password nel front-end;
+    | - gli account demo non si possono modificare (password, stato, dati), così un
+    |   visitatore non può lasciare fuori quelli successivi;
+    | - il comando myerp:demo-reset ricrea database e dati di esempio (cron notturno).
+    | throttle_per_minute: accessi demo consentiti per IP in un minuto.
+    |
+    */
+
+    'demo' => [
+        'enabled' => (bool) env('DEMO_MODE', false),
+        'roles' => array_values(array_filter(array_map('trim', explode(',', (string) env('DEMO_ROLES', 'admin,agent,operator'))))),
+        'throttle_per_minute' => (int) env('DEMO_THROTTLE_PER_MINUTE', 10),
     ],
 
     /*

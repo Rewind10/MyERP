@@ -2,6 +2,7 @@
 
 namespace App\Core\Providers;
 
+use App\Core\Console\DemoResetCommand;
 use App\Core\Settings\Contracts\Settings;
 use App\Core\Settings\DatabaseSettings;
 use Illuminate\Support\Facades\Route;
@@ -29,13 +30,18 @@ class CoreServiceProvider extends ServiceProvider
     }
 
     /**
-     * Carica migrazioni e rotte del Core.
+     * Carica migrazioni, comandi e rotte del Core.
      *
      * Le rotte usano lo stesso prefisso dei moduli (ModuleServiceProvider::API_PREFIX).
      */
     public function boot(): void
     {
         $this->loadMigrationsFrom(dirname(__DIR__).'/Database/Migrations');
+
+        // Comandi artisan del Core (fuori da app/Console, non trovati in automatico).
+        if ($this->app->runningInConsole()) {
+            $this->commands([DemoResetCommand::class]);
+        }
 
         if (! $this->app->routesAreCached()) {
             Route::prefix(ModuleServiceProvider::API_PREFIX)

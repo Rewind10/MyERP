@@ -22,6 +22,13 @@ Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('login');
     Route::post('/refresh', [AuthController::class, 'refresh'])->name('refresh');
 
+    // Modalità demo ("Accedi come…"): elenco degli account e accesso senza password,
+    // con un numero limitato di accessi per IP (config myerp.demo).
+    Route::get('/demo-accounts', [AuthController::class, 'demoAccounts'])->name('demo-accounts');
+    Route::post('/demo-login', [AuthController::class, 'demoLogin'])
+        ->middleware('throttle:'.(int) config('myerp.demo.throttle_per_minute').',1')
+        ->name('demo-login');
+
     // Richiedono un access token valido (header Authorization: Bearer).
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

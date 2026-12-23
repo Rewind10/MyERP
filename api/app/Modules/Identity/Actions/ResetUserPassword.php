@@ -2,7 +2,9 @@
 
 namespace App\Modules\Identity\Actions;
 
+use App\Modules\Identity\Exceptions\DemoAccountLockedException;
 use App\Modules\Identity\Models\User;
+use App\Modules\Identity\Services\DemoAccounts;
 use App\Modules\Identity\Services\TokenService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -15,13 +17,20 @@ use Illuminate\Support\Str;
  */
 class ResetUserPassword
 {
-    public function __construct(private readonly TokenService $tokens) {}
+    public function __construct(
+        private readonly TokenService $tokens,
+        private readonly DemoAccounts $demoAccounts,
+    ) {}
 
     /**
      * @return string password temporanea in chiaro
+     *
+     * @throws DemoAccountLockedException se l'utente è un account demo
      */
     public function execute(User $user): string
     {
+        $this->demoAccounts->assertModifiable($user);
+
         $temporaryPassword = Str::password(12);
 
         DB::transaction(function () use ($user, $temporaryPassword) {

@@ -22,6 +22,8 @@ return [
     'invalid_credentials' => 'Email o password non corrette.',
     'account_disabled' => 'L\'account è disattivato. Contatta l\'amministratore.',
     'login_locked' => 'Troppi tentativi di accesso. Riprova tra :minutes minuti.',
+    'demo_account_locked' => 'Nella versione demo questo account non può essere modificato.',
+    'demo_unavailable' => 'L\'accesso dimostrativo non è disponibile.',
     'invalid_refresh_token' => 'La sessione è scaduta. Effettua di nuovo l\'accesso.',
     'password_change_required' => 'Devi cambiare la password temporanea prima di continuare.',
 
