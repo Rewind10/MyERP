@@ -15,7 +15,8 @@
     "note": "Nota",
     "noteAndUser": "Nota e operatore",
     "date": "Data",
-    "updatedAt": "Aggiornato il"
+    "updatedAt": "Aggiornato il",
+    "incoming": "In arrivo"
   },
   "location": {
     "headquarters": "Sede centrale",
@@ -38,11 +39,15 @@
     "allTypes": "Tutti i tipi",
     "allReasons": "Tutte le causali",
     "period": "Periodo",
-    "system": "Sistema"
+    "system": "Sistema",
+    "reservedChange": "{quantity} impegnati"
   },
   "types": {
     "initial_load": "Carico iniziale",
-    "adjustment": "Rettifica inventariale"
+    "adjustment": "Rettifica inventariale",
+    "replenishment_reserved": "Impegno per rifornimento",
+    "replenishment_shipped": "Spedizione rifornimento",
+    "replenishment_received": "Ricevimento rifornimento"
   },
   "reasons": {
     "physical_count": "Inventario fisico",

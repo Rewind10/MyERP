@@ -9,6 +9,22 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 0.5.0] – 2026-12-23
+
+### Aggiunto
+- Gruppo di menu **Ordini** con la voce **Rifornimenti**: elenco degli ordini con ricerca per
+  numero e filtro per stato (anche "In corso"); per l'admin filtri per agent e hub.
+- **Agent**: "Nuovo ordine" apre la bozza (o quella già esistente); aggiunta e modifica degli
+  articoli con la quantità ancora ordinabile, righe oltre il limite evidenziate, note, invio
+  alla sede ed eliminazione della bozza.
+- **Admin**: accettazione, rifiuto con motivo facoltativo e spedizione; **operator**: conferma
+  del ricevimento. Ogni azione chiede conferma e compare solo quando è consentita.
+- Dettaglio dell'ordine con stato, articoli, riepilogo delle date, note e cronologia dei passaggi.
+- "I miei articoli": colonna **In arrivo** con la merce degli ordini in corso.
+- Movimenti: nuovi tipi per impegno, spedizione e ricevimento dei rifornimenti.
+- Dashboard: ordini da valutare e da spedire (admin), ordini in corso (agent), ordini da
+  ricevere (operator).
+
 ## [API 0.5.0] – 2026-12-22
 
 ### Aggiunto

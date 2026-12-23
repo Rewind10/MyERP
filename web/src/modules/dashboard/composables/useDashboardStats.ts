@@ -3,6 +3,8 @@ import type { RouteLocationRaw } from 'vue-router'
 
 import type { UserRole } from '@/modules/auth/types/auth'
 import { articlesApi, assignmentsApi } from '@/modules/catalog/api/catalogApi'
+import { replenishmentApi } from '@/modules/replenishment/api/replenishmentApi'
+import { IN_PROGRESS_STATUSES } from '@/modules/replenishment/types/replenishment'
 import { stockApi } from '@/modules/stock/api/stockApi'
 import type { ListQuery, Paginated } from '@/shared/types/pagination'
 
@@ -38,7 +40,7 @@ function daysAgo(days: number): string {
   return `${date.getFullYear()}-${month}-${day}`
 }
 
-/** Schede per ruolo; i ruoli senza schede non ne mostrano. */
+/** Schede per ruolo (admin, agent, operator); il su non ne ha. */
 function definitionsFor(role: UserRole): StatDefinition[] {
   if (role === 'admin') {
     const from = daysAgo(RECENT_DAYS - 1)
@@ -67,6 +69,22 @@ function definitionsFor(role: UserRole): StatDefinition[] {
         filters: { type: 'adjustment', date_from: from },
         to: { name: 'stock-movements', query: { type: 'adjustment', date_from: from, date_to: daysAgo(0) } },
       },
+      {
+        key: 'ordersToReview',
+        icon: 'pi pi-inbox',
+        tone: 'blue',
+        count: replenishmentApi.list,
+        filters: { status: 'submitted' },
+        to: { name: 'replenishment-orders', query: { status: 'submitted' } },
+      },
+      {
+        key: 'ordersToShip',
+        icon: 'pi pi-truck',
+        tone: 'orange',
+        count: replenishmentApi.list,
+        filters: { status: 'accepted' },
+        to: { name: 'replenishment-orders', query: { status: 'accepted' } },
+      },
     ]
   }
   if (role === 'agent') {
@@ -86,6 +104,26 @@ function definitionsFor(role: UserRole): StatDefinition[] {
         count: assignmentsApi.mine,
         filters: { out_of_stock: '1' },
         to: { name: 'my-articles', query: { out_of_stock: '1' } },
+      },
+      {
+        key: 'ordersInProgress',
+        icon: 'pi pi-truck',
+        tone: 'orange',
+        count: replenishmentApi.list,
+        filters: { status: IN_PROGRESS_STATUSES.join(',') },
+        to: { name: 'replenishment-orders', query: { status: IN_PROGRESS_STATUSES.join(',') } },
+      },
+    ]
+  }
+  if (role === 'operator') {
+    return [
+      {
+        key: 'ordersToReceive',
+        icon: 'pi pi-box',
+        tone: 'orange',
+        count: replenishmentApi.list,
+        filters: { status: 'shipped' },
+        to: { name: 'replenishment-orders', query: { status: 'shipped' } },
       },
     ]
   }

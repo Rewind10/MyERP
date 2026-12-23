@@ -99,6 +99,17 @@ export const navigation: NavigationGroup[] = [
     ],
   },
   {
+    label: 'common.menu.groups.orders',
+    items: [
+      {
+        label: 'common.menu.replenishment',
+        icon: 'pi pi-truck',
+        to: { name: 'replenishment-orders' },
+        roles: ['admin', 'agent', 'operator'],
+      },
+    ],
+  },
+  {
     label: 'common.menu.groups.administration',
     items: [
       { label: 'common.menu.settings', icon: 'pi pi-cog', to: { name: 'settings' }, roles: ['su'] },

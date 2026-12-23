@@ -47,8 +47,14 @@ export interface StockLevel extends StockQuantities {
   updated_at: string | null
 }
 
-/** Tipi di movimento disponibili (quelli degli ordini arriveranno con i passi 5 e 6). */
-export const MOVEMENT_TYPES = ['initial_load', 'adjustment'] as const
+/** Tipi di movimento disponibili (quelli dei prelievi arriveranno con il passo 6). */
+export const MOVEMENT_TYPES = [
+  'initial_load',
+  'adjustment',
+  'replenishment_reserved',
+  'replenishment_shipped',
+  'replenishment_received',
+] as const
 export type MovementType = (typeof MOVEMENT_TYPES)[number]
 
 /** Causali della rettifica inventariale; con "other" la nota è obbligatoria. */

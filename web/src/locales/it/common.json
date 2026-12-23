@@ -42,6 +42,7 @@
       "registry": "Anagrafiche",
       "catalog": "Catalogo",
       "warehouse": "Magazzino",
+      "orders": "Ordini",
       "administration": "Amministrazione"
     },
     "dashboard": "Dashboard",
@@ -54,7 +55,8 @@
     "myArticles": "I miei articoli",
     "customers": "Clienti",
     "stockLevels": "Giacenze",
-    "stockMovements": "Movimenti"
+    "stockMovements": "Movimenti",
+    "replenishment": "Rifornimenti"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -90,7 +92,11 @@
       "outOfStockHeadquarters": "Articoli esauriti in sede",
       "recentAdjustments": "Rettifiche negli ultimi 7 giorni",
       "assignedArticles": "Articoli assegnati",
-      "outOfStockOwn": "Articoli esauriti"
+      "outOfStockOwn": "Articoli esauriti",
+      "ordersToReview": "Ordini da valutare",
+      "ordersToShip": "Ordini da spedire",
+      "ordersInProgress": "Ordini in corso",
+      "ordersToReceive": "Ordini da ricevere"
     }
   },
   "status": {

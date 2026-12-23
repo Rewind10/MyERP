@@ -12,5 +12,12 @@
   "password_change_required": "Devi cambiare la password temporanea prima di continuare.",
   "warehouse_in_use": "All'hub sono assegnati {active_users} utenti attivi: spostarli o disattivarli prima di disattivare l'hub.",
   "stock_below_reserved": "La quantità contata non può essere inferiore alla quantità impegnata dagli ordini in corso.",
-  "adjustment_without_change": "La quantità contata coincide con la giacenza registrata: non c'è nessuna rettifica da registrare."
+  "adjustment_without_change": "La quantità contata coincide con la giacenza registrata: non c'è nessuna rettifica da registrare.",
+  "insufficient_stock": "La giacenza disponibile non è sufficiente per alcuni articoli dell'ordine.",
+  "invalid_transition": "L'operazione non è consentita nello stato attuale dell'ordine.",
+  "draft_already_exists": "Esiste già una bozza di ordine di rifornimento.",
+  "order_not_editable": "L'ordine è già stato inviato e non può più essere modificato.",
+  "order_empty": "L'ordine non contiene articoli: aggiungerne almeno uno prima dell'invio.",
+  "agent_without_warehouse": "L'agent non è assegnato a un hub: non è possibile indicare la destinazione della merce.",
+  "replenishment_limit_exceeded": "Alcuni articoli superano la quantità ordinabile: le righe da correggere sono evidenziate."
 }

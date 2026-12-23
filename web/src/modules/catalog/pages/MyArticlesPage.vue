@@ -21,8 +21,8 @@ import type { Assignment } from '../types/catalog'
 /**
  * Pagina "I miei articoli" (solo agent): articoli che l'agent può ordinare alla sede, in
  * sola lettura. Per ciascuno: giacenza nel proprio hub rispetto alla giacenza massima
- * (con una barra), impegnato dagli ordini in corso e disponibile; "Solo esauriti" mostra
- * quelli da riordinare.
+ * (con una barra), impegnato dagli ordini in corso, merce in arrivo con i rifornimenti
+ * e disponibile; "Solo esauriti" mostra quelli da riordinare.
  * Un articolo disattivato resta in elenco, segnalato, ma non sarà ordinabile.
  */
 const { t } = useI18n()
@@ -48,7 +48,7 @@ const outOfStockOnly = useToggleFilter(table, 'out_of_stock')
       :subtitle="t('catalog.myArticles.subtitle')"
     />
 
-    <AppDataTable :table="table" :skeleton-columns="6">
+    <AppDataTable :table="table" :skeleton-columns="7">
       <template #toolbar>
         <div class="app-filters">
           <IconField class="search">
@@ -101,6 +101,15 @@ const outOfStockOnly = useToggleFilter(table, 'out_of_stock')
           </span>
         </template>
       </Column>
+      <Column :header="t('stock.fields.incoming')">
+        <template #body="{ data }">
+          <span v-if="Number(data.incoming) > 0" class="incoming">
+            <i class="pi pi-truck" aria-hidden="true" />
+            {{ formatQuantity(data.incoming, data.article.unit.decimals, data.article.unit.code) }}
+          </span>
+          <span v-else class="app-muted">—</span>
+        </template>
+      </Column>
       <Column field="available" :header="t('stock.fields.available')" sortable>
         <template #body="{ data }">
           <AvailableQuantity
@@ -135,5 +144,13 @@ const outOfStockOnly = useToggleFilter(table, 'out_of_stock')
 <style scoped lang="scss">
 .toggle {
   height: 2.375rem;
+}
+
+.incoming {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--p-primary-color);
+  font-weight: 600;
 }
 </style>

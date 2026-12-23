@@ -90,12 +90,16 @@ const period = computed<PeriodValue>({
   },
 })
 
-/** Variazione con segno nell'unità dell'articolo ("+12 PZ", "−3,5 KG"). */
+/**
+ * Variazione con segno nell'unità dell'articolo ("+12 PZ", "−3,5 KG"). I movimenti che
+ * cambiano solo l'impegnato (es. accettazione di un rifornimento) lo indicano esplicitamente.
+ */
 function change(movement: StockMovement): string {
   if (!movement.article) return ''
-  const value = Number(movement.on_hand_change)
-  const text = formatQuantity(Math.abs(value), movement.article.unit.decimals, movement.article.unit.code)
-  return `${value > 0 ? '+' : '−'}${text}`
+  const onlyReserved = Number(movement.on_hand_change) === 0
+  const value = Number(onlyReserved ? movement.reserved_change : movement.on_hand_change)
+  const text = `${value > 0 ? '+' : '−'}${formatQuantity(Math.abs(value), movement.article.unit.decimals, movement.article.unit.code)}`
+  return onlyReserved ? t('stock.movements.reservedChange', { quantity: text }) : text
 }
 </script>
 
@@ -209,7 +213,11 @@ function change(movement: StockMovement): string {
 
     <Column :header="t('stock.fields.change')">
       <template #body="{ data }">
-        <strong :class="Number(data.on_hand_change) > 0 ? 'increase' : 'decrease'">
+        <strong
+          :class="
+            Number(data.on_hand_change) === 0 ? 'app-muted' : Number(data.on_hand_change) > 0 ? 'increase' : 'decrease'
+          "
+        >
           {{ change(data) }}
         </strong>
       </template>

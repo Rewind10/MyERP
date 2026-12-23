@@ -193,6 +193,11 @@ rettifica inventariale della sede; `AvailableQuantity` mostra il disponibile ("E
 zero) e `StockGauge` la giacenza di un agent rispetto al massimo. Le schede numeriche della
 dashboard (`useDashboardStats`) contano i totali degli elenchi esistenti con i filtri adatti
 e portano a quegli elenchi.
+
+**Rifornimenti (web 0.5.0).** Il modulo `replenishment` ha un solo elenco e un solo dettaglio per
+tutti i ruoli: i pulsanti dipendono dalle azioni consentite (`actions`) che il back-end indica in
+ogni ordine, eseguite da `useOrderActions` con conferma. `useDraftOrder` apre la bozza dell'agent
+(o quella esistente). Le righe mostrano la quantità ancora ordinabile calcolata dal back-end.
 Durante il ripristino della sessione compare `SplashScreen`: la rete di distribuzione animata
 (sede, hub e clienti con i colli in viaggio), i cui nodi e percorsi si calcolano dai parametri
 `NETWORK` e `TIMING` del componente; segue tema e colore principale, testi in `common.splash`,

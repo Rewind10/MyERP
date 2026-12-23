@@ -89,6 +89,8 @@ export interface Assignment {
   max_stock: string
   /** Giacenza dell'agent nel suo hub (zero se non ne ha ancora). */
   stock: StockQuantities
+  /** Merce in arrivo con gli ordini di rifornimento inviati, accettati e spediti. */
+  incoming: string
   updated_at: string | null
 }
 
