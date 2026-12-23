@@ -9,6 +9,8 @@ Regole comuni (prefisso `/api/v1`, formato risposte ed errori): [ADR 0015](../ad
 | --- | --- | --- | --- | --- |
 | POST | `/auth/login` | pubblico | Login: restituisce l'access token e imposta il cookie del refresh token | Implementato |
 | POST | `/auth/refresh` | pubblico (cookie) | Ruota il refresh token e restituisce un nuovo access token | Implementato |
+| GET | `/auth/demo-accounts` | pubblico | Account demo per "Accedi come…": `{ enabled, accounts: [{ role, name }] }`, vuoto senza modalità demo | Implementato |
+| POST | `/auth/demo-login` | pubblico, limitato per IP | Accesso senza password con l'account demo del ruolo (`role`: admin, agent, operator); stessa risposta del login. 404 `demo_unavailable` senza modalità demo | Implementato |
 | POST | `/auth/logout` | autenticato | Revoca l'access token e la famiglia di refresh token; elimina il cookie | Implementato |
 | GET | `/auth/me` | autenticato | Utente corrente con ruolo, profilo e magazzino | Implementato |
 | POST | `/auth/password` | autenticato | Cambio della propria password (`current_password`, `password`, `password_confirmation`) | Implementato |
@@ -45,6 +47,12 @@ Errore 401 `invalid_refresh_token` (cookie assente, scaduto o revocato; il riuso
 
 Con una password temporanea (`must_change_password: true`) tutte le API diverse da
 `/auth/me`, `/auth/password`, `/auth/refresh` e `/auth/logout` rispondono 403 `password_change_required`.
+
+**Modalità demo** (`DEMO_MODE=true`, config `myerp.demo`): gli account demo sono gli utenti
+principali dei ruoli in `DEMO_ROLES` (mai il super admin). Non si possono modificare: cambio
+password, nuova password temporanea, attivazione/disattivazione e modifica rispondono
+403 `demo_account_locked`. `POST /auth/demo-login` accetta `DEMO_THROTTLE_PER_MINUTE` accessi
+al minuto per IP (poi 429 `too_many_requests`).
 
 ## Utenti (modulo Identity)
 

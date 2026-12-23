@@ -243,6 +243,11 @@ e `ProductionFlowDialog` descrive il flusso previsto in produzione (ADR 0008, 00
 | catalog (Articoli, Categorie, Unità di misura, Assegnazioni: `admin`; I miei articoli: `agent`) | Completato |
 | customers (Customer: `agent` crea e vede i propri, `admin` vede tutti e gestisce stato e agent associati) | Completato |
 | about (pagina pubblica "Tecnologie e architettura", `/about`) | Completato |
+| auth: "Accedi come…" nel login con la modalità demo del back-end (`DemoLoginButtons`) | Completato |
+
+Indirizzo delle API: `/api/v1` in sviluppo (proxy di Vite); in produzione `VITE_API_BASE_URL`
+da `web/.env.production` (API su un altro sottodominio). `public/.htaccess` rimanda a
+`index.html` ogni indirizzo che non è un file, per il router di Vue.
 
 ## Pagina "Tecnologie e architettura" (modulo `about`)
 

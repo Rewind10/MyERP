@@ -17,7 +17,7 @@ Ogni passo completato corrisponde a una versione `0.<passo>.0`; il passo 9 rilas
 | 6 | Ordini di prelievo | Completato (0.6.0) |
 | 7 | Notifiche, code e job schedulato | Completato in forma ridotta per la demo (web 0.7.0) |
 | 8 | CI con GitHub Actions e SAST | Non previsto per la demo |
-| 9 | Deploy su Serverplan: branch `release-api` e `release-web`, script di rilascio, guida (ADR 0013, 0016) | Da fare |
+| 9 | Deploy su Serverplan: branch `release-api` e `release-web`, script di rilascio, guida (ADR 0013, 0016) | Completato (1.0.0) |
 
 Gli endpoint vengono aggiunti a [api/endpoints.md](api/endpoints.md) man mano che sono sviluppati.
 
@@ -43,7 +43,7 @@ Il front-end chiama le API tramite il proxy di Vite.
 - Test Vitest sul servizio di refresh.
 
 ## Punto di ripresa
-Ultimo aggiornamento: 2026-12-23 (web 0.7.1, API 0.6.0: passi 1-6 completati, passo 7 ridotto per la demo, passo 8 non previsto).
+Ultimo aggiornamento: 2026-12-23 (1.0.0 di API e web: demo pronta per la pubblicazione; passo 7 ridotto per la demo, passo 8 non previsto).
 
 Fatto nel passo 1:
 - Ambiente Docker funzionante (PHP 8.4, Nginx, MySQL 8.4 con database di test, Redis, Mailpit, Node);
@@ -193,9 +193,12 @@ su ogni push e pull request con: i controlli delle API su un MySQL di servizio, 
 front-end con la build, l'analisi di sicurezza del codice (SAST) e delle dipendenze
 (`composer audit`, `npm audit`), e il blocco dell'unione in `main` se un controllo fallisce.
 
-Prossime attività:
-1. Passo 9 – Rilascio della demo (1.0.0): branch `release-api` e `release-web`, script di
-   rilascio e guida (ADR 0013, 0016), da proporre prima di iniziare.
+- 1.0.0 (passo 9): due sottodomini (`myerp.appsphere.it`, `myerp-api.appsphere.it`) con CORS e
+  indirizzo delle API configurabile; modalità demo con "Accedi come…" (admin, agent, operator;
+  super admin escluso), account demo non modificabili e ripristino notturno
+  (`myerp:demo-reset` da cron); script `scripts/release.ps1` e guida `docs/deploy.md`.
+
+Prossime attività: nessuna pianificata; eventuali correzioni come versioni 1.0.x.
 
 A ogni passo completato: versione in `web/package.json` e `api/config/myerp.php`, CHANGELOG,
 roadmap e stato dei moduli in `web/src/modules/dashboard/data/modules.ts`.

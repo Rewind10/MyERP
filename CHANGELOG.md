@@ -9,6 +9,43 @@ completato; la correzione sale per interventi senza nuove funzionalità.
 API (`api/config/myerp.php`) e front-end (`web/package.json`) hanno versioni proprie
 perché si rilasciano separatamente (ADR 0016); la versione minore resta allineata al passo.
 
+## [web 1.0.0] – 2026-12-23
+
+### Aggiunto
+- **Accedi come…**: nella pagina di login, con la modalità demo attiva sul back-end, un pulsante
+  per ogni account demo (Admin, Agent, Operator) con il nome dell'utente e la descrizione del
+  ruolo; accesso senza password, con la stessa schermata di avvio del login.
+- Indirizzo delle API configurabile con `VITE_API_BASE_URL` (`web/.env.production` per la demo,
+  API su `myerp-api.appsphere.it`); in sviluppo resta `/api/v1`.
+- `public/.htaccess` per Apache: HTTPS obbligatorio, ogni indirizzo interno restituisce
+  l'applicazione, cache degli asset.
+
+### Modificato
+- Aspetto dei ruoli (colore, icona, tonalità) in `shared/roleAppearance.ts`, usato da `RoleTag`
+  e dai pulsanti "Accedi come…".
+- Login: un'unica funzione per l'accesso con password e quello demo (schermata di avvio,
+  ritorno alla pagina richiesta, errori).
+
+## [API 1.0.0] – 2026-12-23
+
+### Aggiunto
+- **Modalità demo** (`DEMO_MODE`, `DEMO_ROLES`, config `myerp.demo`): `GET /auth/demo-accounts`
+  e `POST /auth/demo-login` (accesso senza password con l'utente principale del ruolo, limitato
+  per IP); il super admin non è mai un account demo.
+- Account demo non modificabili con la modalità demo attiva: cambio password, password
+  temporanea, attivazione/disattivazione e modifica rispondono 403 `demo_account_locked`.
+- Comando `php artisan myerp:demo-reset` per il cron notturno: ricrea database e dati demo e
+  svuota la cache; rifiutato senza modalità demo.
+- CORS (`config/cors.php`) con le origini da `CORS_ALLOWED_ORIGINS` e il cookie del refresh
+  token tra i due sottodomini.
+- `.env.production.example` per l'hosting condiviso (cache su file, code sincrone, cookie sicuro).
+
+### Rilascio
+- Script `scripts/release.ps1 -Part api|web`: controlli nei container, build nei branch orfani
+  `release-api` / `release-web`, tag `api-vX.Y.Z` / `web-vX.Y.Z` e push (ADR 0016).
+- Guida `docs/deploy.md`: database, cloni, sottodomini, `.env`, cron, aggiornamenti, ritorno
+  alla versione precedente.
+
 ## [web 0.7.1] – 2026-12-23
 
 ### Aggiunto

@@ -25,8 +25,9 @@ api/
 │  │  ├─ Support/Quantity.php        Aritmetica esatta sulle quantità (millesimi interi)
 │  │  ├─ Validation/QuantityForUnit.php  Quantità nei decimali dell'unità di misura
 │  │  ├─ Database/Migrations/        Tabella settings
+│  │  ├─ Console/DemoResetCommand.php  myerp:demo-reset: ricrea database e dati demo (solo DEMO_MODE)
 │  │  └─ Providers/
-│  │     ├─ CoreServiceProvider.php     Binding di Settings, migrazioni del Core
+│  │     ├─ CoreServiceProvider.php     Binding di Settings, migrazioni e comandi del Core
 │  │     └─ ModuleServiceProvider.php   Provider base dei moduli: carica rotte (/api/v1) e migrazioni
 │  └─ Modules/
 │     └─ <Modulo>/                  Identity, Catalog, Customers, Inventory, Replenishment, Fulfillment, Notifications
@@ -141,3 +142,5 @@ usano `Core\Database\Like::contains()`, che rende letterali i caratteri jolly di
 | Fulfillment – ordini di prelievo verso i clienti, impegno e uscita dalla giacenza dell'agent | Completato |
 | Catalog – categorie, unità di misura, articoli, assegnazioni agli agent | Completato |
 | Customers – customer, partita IVA, associazione agli agent | Completato |
+| Identity – modalità demo: "Accedi come…" (`DemoAccounts`, `DemoLogin`), account demo non modificabili | Completato |
+| Core – ripristino della demo (`myerp:demo-reset`), CORS per il front-end su un altro sottodominio | Completato |

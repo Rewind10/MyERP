@@ -7,6 +7,9 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+!.env.production.example
+# Configurazione di build del front-end: solo indirizzi pubblici, nessun segreto.
+!web/.env.production
 
 # Terraform
 infra/terraform/**/.terraform/

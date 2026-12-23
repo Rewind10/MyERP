@@ -25,7 +25,7 @@ toccare le API, e viceversa.
      `git worktree add --orphan -b release-web ..\MyERP-release-web`;
   2. a ogni rilascio: build (`npm run build` oppure copia di `api/` + `composer install --no-dev --optimize-autoloader`
      nella copia), commit, tag, `git push origin <branch> --tags`.
-  Uno script PowerShell automatizzerà questi passi (roadmap, passo 9).
+  Lo script `scripts/release.ps1 -Part api|web` automatizza questi passi (guida: `docs/deploy.md`).
 - **Sul server** (SSH) due cloni a branch singolo:
   - `git clone --branch release-api --single-branch … myerp-api` → sottodominio API su `myerp-api/public`;
   - `git clone --branch release-web --single-branch … myerp-web` → sottodominio front-end su `myerp-web`.

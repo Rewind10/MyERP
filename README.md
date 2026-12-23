@@ -95,12 +95,15 @@ Indice completo in [docs/README.md](docs/README.md).
 
 ## Stato del progetto
 
-Versione **0.6.0** delle API e **0.7.1** del front-end: login completo, sezione Impostazioni e
+Versione **1.0.0** di API e front-end, pubblicata come demo su https://myerp.appsphere.it
+(accesso con i pulsanti "Accedi come…"). Rilascio e installazione: [docs/deploy.md](docs/deploy.md).
+
+Storia delle versioni: login completo, sezione Impostazioni e
 anagrafiche (utenti, hub, catalogo con assegnazioni agli agent, clienti), con la grafica
 rivista nelle versioni 0.3.1–0.3.4 del front-end (passi 1, 2 e 3); la versione 0.4.0 aggiunge
 giacenze, movimenti, rettifiche inventariali della sede e schede numeriche nella dashboard (passo 4);
 la versione 0.5.0 aggiunge gli ordini di rifornimento (passo 5), la 0.6.0 gli ordini di
 prelievo (passo 6); il front-end 0.7.0 le notifiche dimostrative (passo 7, ridotto per la demo) e la 0.7.1 la pagina
 pubblica "Tecnologie e architettura" (`/about`), che descrive progetto, struttura e scelte tecniche.
-Il passo 8 (CI) non è previsto per la demo. Prossimo blocco: rilascio della demo (passo 9).
-Dettagli in [roadmap](docs/roadmap.md).
+Il passo 8 (CI) non è previsto per la demo; la 1.0.0 (passo 9) aggiunge la modalità demo e il
+rilascio sull'hosting. Dettagli in [roadmap](docs/roadmap.md).

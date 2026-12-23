@@ -16,5 +16,8 @@
 ## API
 - [Catalogo degli endpoint](api/endpoints.md)
 
+## Rilascio
+- [Rilascio e installazione della demo](deploy.md)
+
 ## Database
 _Da compilare._
